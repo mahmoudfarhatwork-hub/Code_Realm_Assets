@@ -7,11 +7,11 @@ import json
 from pathlib import Path
 import sys
 
-from factory.batch import run_cpu_batch
-
 
 def main() -> int:
     root = Path(__file__).resolve().parents[1]
+    sys.path.insert(0, str(root))
+    from factory.batch import run_cpu_batch
     parser = argparse.ArgumentParser(description="Run a continue-on-error CPU Blender asset batch.")
     parser.add_argument("--blender", required=True, help="Blender executable path")
     parser.add_argument("--manifest", action="append", default=[], help="Repository-relative manifest; repeatable")

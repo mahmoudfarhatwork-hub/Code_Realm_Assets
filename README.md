@@ -113,6 +113,23 @@ python -m factory.cli package-approved --output batches/approved-batch.zip
 
 The ZIP includes only the **latest revision** of each asset whose registry status is `approved`, and re-verifies its license state and SHA-256. Failed, raw, rejected, superseded, and unreviewed files are excluded.
 
+## Run a complete CPU batch
+
+The batch runner continues through every manifest, even when one candidate fails. It records the result for each candidate and can create a non-overwriting snapshot under `archive/packages/` containing available raw, failed, rejected, capture, manifest, registry, and report data.
+
+```bash
+python tools/run_cpu_batch.py --blender /path/to/blender
+```
+
+To defer the snapshot until preview captures have finished:
+
+```bash
+python tools/run_cpu_batch.py --blender /path/to/blender --no-capture --no-archive
+python -m factory.cli archive-snapshot --output archive/packages/first-batch.zip --label first-batch
+```
+
+The snapshot is local. GitHub Actions may upload a temporary handoff copy, but that is not permanent remote retention or a backup.
+
 ## Other useful commands
 
 Validate a manifest:

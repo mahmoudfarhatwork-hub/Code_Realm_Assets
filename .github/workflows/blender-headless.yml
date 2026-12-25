@@ -68,15 +68,26 @@ jobs:
           echo "$HOME/blender" >> "$GITHUB_PATH"
       - name: Verify Blender build and glTF exporter
         run: blender --background --disable-autoexec --python tools/blender/doctor.py
-      - name: Generate every supported CPU starter model
+      - name: Generate all CPU candidates and continue after item failures
         shell: bash
         run: |
           set -euo pipefail
-          for manifest in examples/manifests/demo_rock.json examples/manifests/cpu_*.json; do
-            echo "::group::CPU generation: $manifest"
-            python -m factory.cli generate-procedural "$manifest" --no-capture --blender "$HOME/blender/blender"
-            echo "::endgroup::"
-          done
+          batch_id="cpu-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          set +e
+          python tools/run_cpu_batch.py \
+            --blender "$HOME/blender/blender" \
+            --batch-id "$batch_id" \
+            --no-capture \
+            --no-archive
+          batch_exit=$?
+          set -e
+          report="reports/batches/$batch_id.json"
+          test -s "$report"
+          raw_count="$(find archive/raw -type f -path '*/r0001/*.glb' | wc -l)"
+          echo "CRAF_BATCH_ID=$batch_id" >> "$GITHUB_ENV"
+          echo "CRAF_BATCH_EXIT_CODE=$batch_exit" >> "$GITHUB_ENV"
+          echo "CRAF_RAW_ASSET_COUNT=$raw_count" >> "$GITHUB_ENV"
+          echo "CPU_BATCH_RESULT | batch=$batch_id | raw_outputs=$raw_count | exit=$batch_exit"
       - name: Verify generated GLB and registry state
         run: |
           set -euo pipefail
@@ -90,24 +101,26 @@ jobs:
           assert entry["manifest"]["content_sha256"]
           print("CPU procedural rock passed intake, GLB inspection, and SHA-256 verification.")
           PY
-      - name: Render CPU-only four-view capture for every generated model
+      - name: Render CPU-only four-view capture for every preserved raw model
         shell: bash
         run: |
           set -euo pipefail
-          asset_count=0
+          capture_count=0
+          capture_failures=0
           while IFS= read -r input; do
             asset_id="$(basename "$(dirname "$(dirname "$input")")")"
             capture_dir="archive/captures/cpu-smoke-$asset_id"
             echo "::group::CPU evidence capture: $asset_id"
-            python -m factory.cli capture-blender \
+            if python -m factory.cli capture-blender \
               --input "$input" \
               --output-dir "$capture_dir" \
               --resolution 384 \
-              --blender "$HOME/blender/blender"
-            for view in front.png front_right.png right.png back.png; do
-              test -s "$capture_dir/$view"
-            done
-            python - "$capture_dir/capture.json" "$asset_id" <<'PY'
+              --blender "$HOME/blender/blender" &&
+              test -s "$capture_dir/front.png" &&
+              test -s "$capture_dir/front_right.png" &&
+              test -s "$capture_dir/right.png" &&
+              test -s "$capture_dir/back.png" &&
+              python - "$capture_dir/capture.json" "$asset_id" <<'PY'
           import json
           import sys
           from pathlib import Path
@@ -118,17 +131,42 @@ jobs:
           assert len(report["views"]) == 4, report
           print(f"CAPTURE_OK | {sys.argv[2]} | views=4 | resolution=384x384 | engine=Cycles CPU")
           PY
-            asset_count=$((asset_count + 1))
+            then
+              capture_count=$((capture_count + 1))
+            else
+              capture_failures=$((capture_failures + 1))
+              echo "::warning::CAPTURE_FAILED | $asset_id | raw source remains preserved"
+            fi
             echo "::endgroup::"
           done < <(find archive/raw -type f -path '*/r0001/*.glb' | sort)
-          test "$asset_count" -eq 8
+          echo "CRAF_CAPTURE_COUNT=$capture_count" >> "$GITHUB_ENV"
+          echo "CRAF_CAPTURE_FAILURES=$capture_failures" >> "$GITHUB_ENV"
+          echo "CPU_CAPTURE_RESULT | successful=$capture_count | failures=$capture_failures"
+
+      - name: Create a verified immutable batch snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m factory.cli archive-snapshot \
+            --output "archive/packages/$CRAF_BATCH_ID.zip" \
+            --label "$CRAF_BATCH_ID"
+          test -s "archive/packages/$CRAF_BATCH_ID.zip"
+
+      - name: Upload temporary CPU batch snapshot (not permanent remote retention)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CRAF-CPU-Batch-Snapshot
+          path: archive/packages/${{ env.CRAF_BATCH_ID }}.zip
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Upload temporary CPU preview evidence (not a permanent archive)
+        if: ${{ env.CRAF_CAPTURE_COUNT != '0' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: CRAF-CPU-Preview-Evidence
           path: archive/captures/cpu-smoke-*/
-          if-no-files-found: error
+          if-no-files-found: warn
           retention-days: 1
 
       - name: Import every generated GLB in Godot 4.8 headless (CPU)
@@ -151,7 +189,8 @@ jobs:
           mkdir -p "$project_dir/assets"
           cp archive/raw/*/r0001/*.glb "$project_dir/assets/"
           asset_count="$(find "$project_dir/assets" -maxdepth 1 -type f -name '*.glb' | wc -l)"
-          test "$asset_count" -eq 8
+          test "$asset_count" -eq "$CRAF_RAW_ASSET_COUNT"
+          test "$asset_count" -gt 0
 
           cat > "$project_dir/project.godot" <<'EOF'
           config_version=5
@@ -297,6 +336,26 @@ jobs:
           }
           printf '%s\\n' "$test_output"
           grep -Eq "ASSET_IMPORT_RESULT \\| files=100 \\| loaded=100 \\| mesh_nodes=[0-9]+ \\| surfaces=[0-9]+ \\| failed=0" <<< "$test_output"
+
+      - name: Enforce aggregate batch, capture, and engine gates after preserving diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          if [[ "${CRAF_BATCH_EXIT_CODE:-1}" != "0" ]]; then
+            echo "::error::One or more CPU asset candidates failed generation or inspection."
+            failed=1
+          fi
+          if [[ "${CRAF_RAW_ASSET_COUNT:-0}" != "8" ]]; then
+            echo "::error::Expected eight starter assets; got ${CRAF_RAW_ASSET_COUNT:-0}."
+            failed=1
+          fi
+          if [[ "${CRAF_CAPTURE_FAILURES:-8}" != "0" ]]; then
+            echo "::error::One or more preview captures failed; see the preserved batch snapshot."
+            failed=1
+          fi
+          if [[ "$failed" -ne 0 ]]; then exit 1; fi
 
       - name: Validate optional supplied scene
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.blend_path != '' }}

@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import subprocess
 
+from .archive import build_archive_snapshot
 from .glb import inspect_glb
 from .hashing import sha256_file
 from .manifest import load_manifest, resolve_repo_file
@@ -78,6 +79,11 @@ def main(argv: list[str] | None = None) -> int:
     package_cmd.add_argument("--output", required=True, help="new repository-relative ZIP path")
     package_cmd.add_argument("--registry", default="registry/assets.json")
     _add_root(package_cmd)
+
+    archive_cmd = sub.add_parser("archive-snapshot", help="create an immutable checksum-verified snapshot of batch data")
+    archive_cmd.add_argument("--output", required=True, help="new ZIP path under archive/packages/")
+    archive_cmd.add_argument("--label", default="", help="optional batch/release label recorded in the archive index")
+    _add_root(archive_cmd)
 
     job_create = sub.add_parser("job-create", help="add one resumable job to the local queue")
     job_create.add_argument("job_id")
@@ -167,6 +173,10 @@ def main(argv: list[str] | None = None) -> int:
             print(json.dumps(registry.list_assets(), ensure_ascii=False, indent=2))
         elif args.command == "package-approved":
             print(json.dumps(build_approved_package(root, args.output, args.registry),
+                             ensure_ascii=False, indent=2))
+        elif args.command == "archive-snapshot":
+            metadata = {"label": args.label} if args.label else {}
+            print(json.dumps(build_archive_snapshot(root, args.output, metadata=metadata),
                              ensure_ascii=False, indent=2))
         elif args.command == "job-create":
             manifest_path = resolve_repo_file(root, args.input_manifest)

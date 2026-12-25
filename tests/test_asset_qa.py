@@ -144,3 +144,15 @@ def test_invalid_material_reference_is_rejected(tmp_path):
 
     assert report["passed"] is False
     assert any("invalid material" in error for error in report["errors"])
+
+
+def test_accessor_bytes_must_fit_inside_the_referenced_buffer_view(tmp_path):
+    path = tmp_path / "accessor-overflow.glb"
+    document, binary = _document()
+    document["accessors"][0]["count"] = 10
+    _write_glb(path, document, binary)
+
+    report = inspect_glb_geometry(path)
+
+    assert report["passed"] is False
+    assert any("exceeds its bufferView" in error for error in report["errors"])

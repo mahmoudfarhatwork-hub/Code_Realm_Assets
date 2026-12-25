@@ -16,6 +16,11 @@ from .glb import JSON_CHUNK, inspect_glb
 
 _INTEGER_COMPONENT_TYPES = {5121, 5123, 5125}
 _COMPONENT_TYPES = {5120, 5121, 5122, 5123, 5125, 5126}
+_COMPONENT_BYTE_WIDTH = {5120: 1, 5121: 1, 5122: 2, 5123: 2, 5125: 4, 5126: 4}
+_TYPE_COMPONENT_COUNT = {
+    "SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4,
+    "MAT2": 4, "MAT3": 9, "MAT4": 16,
+}
 
 
 def _read_document(path: Path) -> dict[str, Any]:
@@ -88,6 +93,45 @@ def inspect_glb_geometry(path: str | Path) -> dict[str, Any]:
         elif view_index is None and "sparse" not in accessor:
             errors.append(f"{label} accessor has neither bufferView nor sparse data")
             valid = False
+        elif view_index is not None and valid:
+            view = buffer_views[view_index]
+            if not isinstance(view, dict):
+                errors.append(f"{label} bufferView must be an object")
+                valid = False
+            else:
+                accessor_offset = accessor.get("byteOffset", 0)
+                view_length = view.get("byteLength")
+                component_width = _COMPONENT_BYTE_WIDTH[component_type]
+                component_count = _TYPE_COMPONENT_COUNT.get(accessor.get("type"))
+                if (
+                    isinstance(accessor_offset, bool) or not isinstance(accessor_offset, int)
+                    or accessor_offset < 0 or accessor_offset % component_width != 0
+                ):
+                    errors.append(f"{label} accessor byteOffset is invalid or misaligned")
+                    valid = False
+                if isinstance(view_length, bool) or not isinstance(view_length, int) or view_length <= 0:
+                    errors.append(f"{label} bufferView byteLength is invalid")
+                    valid = False
+                if component_count is None:
+                    errors.append(f"{label} accessor has an unsupported type")
+                    valid = False
+                if valid:
+                    element_size = component_width * component_count
+                    stride = view.get("byteStride", element_size)
+                    if isinstance(stride, bool) or not isinstance(stride, int):
+                        errors.append(f"{label} bufferView byteStride must be an integer")
+                        valid = False
+                    elif "byteStride" in view and (stride < 4 or stride > 252 or stride % 4 != 0):
+                        errors.append(f"{label} bufferView byteStride must be a multiple of four from 4 to 252")
+                        valid = False
+                    elif stride < element_size:
+                        errors.append(f"{label} bufferView byteStride is smaller than an accessor element")
+                        valid = False
+                    if valid:
+                        required_end = accessor_offset + stride * (count - 1) + element_size
+                        if required_end > view_length:
+                            errors.append(f"{label} accessor data exceeds its bufferView")
+                            valid = False
         return accessor if valid else None
 
     for mesh_index, mesh in enumerate(meshes):

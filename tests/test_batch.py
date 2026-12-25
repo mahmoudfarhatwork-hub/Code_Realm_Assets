@@ -45,6 +45,7 @@ def test_batch_continues_after_a_generator_failure_and_archives_everything(tmp_p
     report = json.loads(report_path.read_text(encoding="utf-8"))
     assert [item["status"] for item in report["results"]] == ["passed", "failed", "passed"]
     assert report["continue_after_failure"] is True
+    assert report["archive_snapshot_requested"] is True
     with zipfile.ZipFile(tmp_path / result["archive_snapshot"]["output"]) as archive:
         assert result["report_file"] in archive.namelist()
         assert "examples/manifests/cpu_bush.json" in archive.namelist()

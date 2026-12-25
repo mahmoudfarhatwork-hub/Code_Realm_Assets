@@ -145,7 +145,7 @@ def run_cpu_batch(
         "passed_count": passed_count,
         "failed_count": failed_count,
         "results": results,
-        "archive_snapshot_created": False,
+        "archive_snapshot_requested": bool(create_archive),
     }
     report_path = resolve_repo_file(root, f"reports/batches/{identifier}.json")
     _write_json_exclusive(report_path, report)

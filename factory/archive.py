@@ -24,6 +24,7 @@ _SNAPSHOT_ROOTS = (
     "batches",
     "checkpoints",
     "manifests",
+    "examples/manifests",
     "queue/jobs",
     "registry",
     "reports",

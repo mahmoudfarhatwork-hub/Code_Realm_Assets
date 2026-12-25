@@ -315,7 +315,7 @@ jobs:
                   if len(matches) != 1:
                       raise SystemExit(f"Expected exactly one {filename}; found {len(matches)}")
                   data = archive.read(matches[0])
-                  if not data.startswith(b"\\x7fELF"):
+                  if not data.startswith(b"\x7fELF"):
                       raise SystemExit(f"{filename} is not an ELF shared library")
                   (destination / filename).write_bytes(data)
           PY

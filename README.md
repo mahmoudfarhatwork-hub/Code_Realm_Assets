@@ -9,7 +9,7 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 - Strict asset manifests, category-specific quality profiles, and source/license provenance.
 - Immutable raw/failed/rejected/revision/capture archive paths, SHA-256 verification, and an append-only local JSON registry.
 - A working intake → inspect → human review → approved ZIP export flow.
-- Structural GLB v2 inspection, safe repository path resolution, and failed-output preservation.
+- Structural GLB v2 inspection plus geometry QA (mesh/primitive counts, vertices, triangles, attribute coverage, material references, and accessor bounds), safe repository path resolution, and failed-output preservation.
 - A persistent file-per-job queue with explicit transitions, checkpoints, and a bounded retry count.
 - CPU-only procedural Blender geometry for eight static starter models: rock, crate, marker, tree, bush, grass clump, building module, and terrain chunk.
 - Blender headless diagnostics, GLB export, scene checks, and standardized four-view evidence capture using Cycles CPU.

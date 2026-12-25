@@ -9,6 +9,7 @@ A weighted score is informative, not a substitute for mandatory gates. The confi
 - Original file is readable, non-empty, and SHA-256 matches the recorded hash.
 - Runtime extension matches the asset category.
 - GLB v2 container structure is valid when the primary file is GLB.
+- GLB geometry QA validates mesh primitives, POSITION/NORMAL/UV accessor references, triangle counts, material references, and declared bounds. Missing normals, UVs, or materials are reported as coverage warnings rather than silently converted into aesthetic scores.
 - Visual evidence capture attempted; capture backend availability and any failure are recorded. A capture failure does not destroy or silently replace the source.
 - No script embedded in downloaded asset files is executed as part of inspection.
 

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from typing import Any
 
+from .asset_qa import inspect_glb_geometry
 from .capture import capture_asset
 from .glb import inspect_glb
 from .hashing import sha256_file
@@ -126,6 +127,7 @@ def inspect_asset(repo_root: str | Path, manifest_path: str | Path,
     file_path: Path | None = None
     actual_hash = ""
     glb_report: dict[str, Any] | None = None
+    glb_geometry_report: dict[str, Any] | None = None
 
     try:
         manifest.validate(release_ready=True)
@@ -158,7 +160,18 @@ def inspect_asset(repo_root: str | Path, manifest_path: str | Path,
             glb_report = inspect_glb(file_path)
             gates.append({"name": "glb_container_valid", "passed": True, "mandatory": True,
                           "detail": "GLB v2 container and JSON chunk valid"})
-        except (OSError, ValueError) as exc:
+            glb_geometry_report = inspect_glb_geometry(file_path)
+            gates.append({
+                "name": "glb_geometry_valid",
+                "passed": bool(glb_geometry_report["passed"]),
+                "mandatory": True,
+                "detail": (
+                    f"{glb_geometry_report['mesh_count']} meshes, "
+                    f"{glb_geometry_report['vertex_count']} vertices, "
+                    f"{glb_geometry_report['triangle_count']} triangles"
+                ) if glb_geometry_report["passed"] else "; ".join(glb_geometry_report["errors"][:5]),
+            })
+        except (OSError, ValueError, TypeError) as exc:
             gates.append({"name": "glb_container_valid", "passed": False, "mandatory": True, "detail": str(exc)})
 
     license_ok = manifest.license.status in {LicenseStatus.VERIFIED, LicenseStatus.ORIGINAL}
@@ -208,6 +221,7 @@ def inspect_asset(repo_root: str | Path, manifest_path: str | Path,
         "gates": gates,
         "sha256": actual_hash or None,
         "glb": glb_report,
+        "glb_geometry": glb_geometry_report,
         "registry_updated": registry_updated,
         "previous_registry_status": current_status.value if current_status else None,
         "failed_archive_file": failed_archive,

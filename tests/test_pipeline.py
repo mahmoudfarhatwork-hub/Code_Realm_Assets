@@ -3,7 +3,7 @@ from pathlib import Path
 import struct
 import zipfile
 
-from factory.glb import GLB_MAGIC, JSON_CHUNK
+from factory.glb import BIN_CHUNK, GLB_MAGIC, JSON_CHUNK
 from factory.models import AssetStatus
 from factory.pipeline import intake_asset, inspect_asset
 from factory.registry import AssetRegistry
@@ -11,11 +11,37 @@ from factory.release import build_approved_package
 
 
 def _write_glb(path: Path):
-    document = json.dumps({"asset": {"version": "2.0"}, "scenes": [{}], "nodes": []}).encode()
-    document += b" " * ((4 - len(document) % 4) % 4)
-    total = 12 + 8 + len(document)
-    path.write_bytes(struct.pack("<III", GLB_MAGIC, 2, total) +
-                     struct.pack("<II", len(document), JSON_CHUNK) + document)
+    binary = bytes(96)
+    document = {
+        "asset": {"version": "2.0"},
+        "buffers": [{"byteLength": len(binary)}],
+        "bufferViews": [
+            {"buffer": 0, "byteOffset": 0, "byteLength": 36},
+            {"buffer": 0, "byteOffset": 36, "byteLength": 36},
+            {"buffer": 0, "byteOffset": 72, "byteLength": 24},
+        ],
+        "accessors": [
+            {"bufferView": 0, "componentType": 5126, "count": 3, "type": "VEC3",
+             "min": [0, 0, 0], "max": [1, 1, 0]},
+            {"bufferView": 1, "componentType": 5126, "count": 3, "type": "VEC3"},
+            {"bufferView": 2, "componentType": 5126, "count": 3, "type": "VEC2"},
+        ],
+        "materials": [{}],
+        "meshes": [{"primitives": [{"attributes": {
+            "POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2,
+        }, "mode": 4, "material": 0}]}],
+        "nodes": [{"mesh": 0}],
+        "scenes": [{"nodes": [0]}],
+    }
+    document_bytes = json.dumps(document, separators=(",", ":")).encode()
+    document_bytes += b" " * ((4 - len(document_bytes) % 4) % 4)
+    binary += b"\\x00" * ((4 - len(binary) % 4) % 4)
+    chunks = (
+        struct.pack("<II", len(document_bytes), JSON_CHUNK) + document_bytes
+        + struct.pack("<II", len(binary), BIN_CHUNK) + binary
+    )
+    total = 12 + len(chunks)
+    path.write_bytes(struct.pack("<III", GLB_MAGIC, 2, total) + chunks)
 
 
 def _manifest_path():
@@ -36,6 +62,8 @@ def test_intake_inspection_and_approved_export(tmp_path):
     inspected = inspect_asset(repo, manifest_file)
     assert inspected["passed"] is True
     assert inspected["status"] == "passed"
+    assert inspected["glb_geometry"]["passed"] is True
+    assert inspected["glb_geometry"]["triangle_count"] == 1
 
     registry = AssetRegistry(repo / "registry/assets.json")
     registry.update_status("demo-stone-marker", 1, AssetStatus.REVIEW_REQUIRED, "ready for human review")

@@ -24,7 +24,7 @@ def test_batch_continues_after_a_generator_failure_and_archives_everything(tmp_p
 
     def fake_run(command, **kwargs):
         calls.append(command)
-        failed = "cpu_bush.json" in command
+        failed = any("cpu_bush.json" in str(part) for part in command)
         return subprocess.CompletedProcess(
             command, 2 if failed else 0,
             stdout="generation stdout",

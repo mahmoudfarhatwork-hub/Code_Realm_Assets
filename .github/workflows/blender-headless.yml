@@ -144,6 +144,7 @@ jobs:
           godot_bin="$HOME/godot-4.8/Godot_v4.8-stable_linux.x86_64"
           test -f "$godot_bin"
           chmod +x "$godot_bin"
+          echo "GODOT_BIN=$godot_bin" >> "$GITHUB_ENV"
           "$godot_bin" --version
 
           project_dir="$RUNNER_TEMP/craf-godot-import"
@@ -224,6 +225,78 @@ jobs:
 
           "$godot_bin" --headless --editor --path "$project_dir" --import --quit
           "$godot_bin" --headless --path "$project_dir" --script res://asset_import_smoke.gd
+
+      - name: Test generated candidates inside the actual Code Realm project
+        shell: bash
+        run: |
+          set -euo pipefail
+          game_repo="$(python -c 'import json; print(json.load(open("config/game-integration.json", encoding="utf-8"))["repository"])')"
+          game_ref="$(python -c 'import json; print(json.load(open("config/game-integration.json", encoding="utf-8"))["source_commit"])')"
+          test "$game_repo" = "mahmoudfarhatwork-hub/Code_Realm"
+          [[ "$game_ref" =~ ^[0-9a-f]{40,64}$ ]]
+
+          archive="$RUNNER_TEMP/code-realm-project.zip"
+          extract="$RUNNER_TEMP/code-realm-project"
+          mkdir -p "$extract"
+          curl --fail --location --retry 3 "https://codeload.github.com/$game_repo/zip/$game_ref" --output "$archive"
+          unzip -q "$archive" -d "$extract"
+          project_root="$(find "$extract" -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$project_root"
+          test -f "$project_root/project.godot"
+          test -f "$project_root/tests/asset_import_validation.gd"
+
+          candidate_dir="$project_root/assets/models/factory_candidates"
+          mkdir -p "$candidate_dir"
+          cp archive/raw/*/r0001/*.glb "$candidate_dir/"
+          candidate_count="$(find "$candidate_dir" -maxdepth 1 -type f -name '*.glb' | wc -l)"
+          test "$candidate_count" -eq 8
+
+          limbo_archive="$RUNNER_TEMP/limboai-gdextension-4.8.zip"
+          curl --fail --location --retry 3 \
+            "https://github.com/limbonaut/limboai/releases/download/v1.9.0/limboai%2Bv1.9.0.gdextension-4.8.zip" \
+            --output "$limbo_archive"
+          echo "c518d61e2d9e4e8a1224eb2f92181af6ad3f4f407948db5b584e9c1cc435da53  $limbo_archive" | sha256sum --check -
+          python3 - "$limbo_archive" "$project_root" <<'PY'
+          import pathlib
+          import sys
+          import zipfile
+
+          archive_path = pathlib.Path(sys.argv[1])
+          project_root = pathlib.Path(sys.argv[2])
+          required = (
+              "liblimboai.linux.editor.x86_64.so",
+              "liblimboai.linux.template_release.x86_64.so",
+          )
+          destination = project_root / "addons" / "limboai" / "bin"
+          destination.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive_path) as archive:
+              names = archive.namelist()
+              for filename in required:
+                  matches = [name for name in names if pathlib.PurePosixPath(name).name == filename]
+                  if len(matches) != 1:
+                      raise SystemExit(f"Expected exactly one {filename}; found {len(matches)}")
+                  data = archive.read(matches[0])
+                  if not data.startswith(b"\\x7fELF"):
+                      raise SystemExit(f"{filename} is not an ELF shared library")
+                  (destination / filename).write_bytes(data)
+          PY
+
+          import_output="$("$GODOT_BIN" --headless --editor --path "$project_root" --import --quit 2>&1)" || {
+            printf '%s\\n' "$import_output"
+            exit 1
+          }
+          printf '%s\\n' "$import_output"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed to load script' <<< "$import_output"; then
+            echo "Actual Code Realm project import reported script/parser errors." >&2
+            exit 1
+          fi
+
+          test_output="$("$GODOT_BIN" --headless --path "$project_root" --script res://tests/asset_import_validation.gd --quit-after 2400 2>&1)" || {
+            printf '%s\\n' "$test_output"
+            exit 1
+          }
+          printf '%s\\n' "$test_output"
+          grep -Eq "ASSET_IMPORT_RESULT \\| files=100 \\| loaded=100 \\| mesh_nodes=[0-9]+ \\| surfaces=[0-9]+ \\| failed=0" <<< "$test_output"
 
       - name: Validate optional supplied scene
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.blend_path != '' }}

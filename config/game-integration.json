@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "repository": "mahmoudfarhatwork-hub/Code_Realm",
+  "source_commit": "cf3d1dfa47a0aa5b03ae279c27f867e76925a735847f0b833225b81d1f60191d",
+  "integration_test": "tests/asset_import_validation.gd",
+  "purpose": "Pinned Code Realm integration test source; update after PR #14 is merged or intentionally replaced.",
+  "temporary_draft_pin": true
+}

@@ -1,0 +1,41 @@
+name: Manifest Validation
+
+on:
+  pull_request:
+    paths:
+      - "**/manifests/**/*.json"
+      - "examples/manifests/**/*.json"
+      - "schemas/**"
+      - "factory/models.py"
+      - "factory/manifest.py"
+      - "config/quality_profiles/**"
+      - "scripts/validate_manifests.py"
+  workflow_dispatch:
+    inputs:
+      manifest_path:
+        description: Repository-relative JSON manifest path
+        required: true
+        default: examples/manifests/demo_prop.json
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e ".[dev]"
+      - name: Validate every repository manifest
+        run: python scripts/validate_manifests.py
+      - name: Validate requested manifest on manual run
+        if: ${{ github.event_name == 'workflow_dispatch' }}
+        env:
+          MANIFEST_PATH: ${{ inputs.manifest_path }}
+        run: python -m factory.cli validate-manifest "$MANIFEST_PATH"

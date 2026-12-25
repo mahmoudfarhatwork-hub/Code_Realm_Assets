@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+
+# Temporary Blender source backups and local working output
+*.blend1
+*.blend2
+*.blend@*
+*.tmp
+*.log
+*.blend
+/raw/
+/output/
+/outputs/
+/renders/
+/cache/
+/checkpoints/
+/queue/jobs/*.json
+!/queue/jobs/.gitkeep
+
+# Non-release archives are preserved locally, not committed by default
+/archive/approved-staging/**
+!/archive/approved-staging/.gitkeep
+/archive/raw/**
+!/archive/raw/.gitkeep
+/archive/failed/**
+!/archive/failed/.gitkeep
+/archive/rejected/**
+!/archive/rejected/.gitkeep
+/archive/revisions/**
+!/archive/revisions/.gitkeep
+/archive/captures/**
+!/archive/captures/.gitkeep
+
+# Editors / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

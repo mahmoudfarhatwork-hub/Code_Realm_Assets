@@ -1,0 +1,44 @@
+name: Asset Factory CI
+
+on:
+  push:
+    branches: [main, "setup/**", "batch/**", "feature/**", "factory/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: asset-factory-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python-tests:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install package and test tools
+        run: python -m pip install -e ".[dev]"
+      - name: Compile source
+        run: python -m compileall -q factory tools notebooks
+      - name: Run lint
+        run: ruff check factory tests tools notebooks scripts
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Validate example manifest
+        run: python -m factory.cli validate-manifest examples/manifests/demo_prop.json

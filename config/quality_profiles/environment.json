@@ -1,0 +1,12 @@
+{
+  "kind": "environment",
+  "weights": {
+    "terrain_geometry": 15,
+    "materials": 15,
+    "collision_navigation": 20,
+    "godot_compatibility": 10,
+    "performance": 15,
+    "visual_composition": 15,
+    "world_consistency": 10
+  }
+}

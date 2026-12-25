@@ -1,0 +1,10 @@
+{
+  "kind": "material",
+  "weights": {
+    "texture_quality": 25,
+    "pbr_correctness": 25,
+    "resolution_texel_density": 15,
+    "godot_compatibility": 20,
+    "performance": 15
+  }
+}

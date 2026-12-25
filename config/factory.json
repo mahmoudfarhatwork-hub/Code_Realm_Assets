@@ -1,0 +1,61 @@
+{
+  "factory_name": "Code Realm Asset Factory",
+  "schema_version": 1,
+  "project": {
+    "game_repository": "mahmoudfarhatwork-hub/Code_Realm",
+    "asset_repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
+    "godot_target": "4.8",
+    "interchange_format": "glTF 2.0 / GLB",
+    "unit_scale": "meters",
+    "up_axis": "Y",
+    "forward_axis": "-Z"
+  },
+  "tools": {
+    "python": "3.12",
+    "blender": "5.2.5 LTS",
+    "blender_series": "5.2",
+    "generator_adapters_enabled": false,
+    "gpu_worker_enabled": false
+  },
+  "policy": {
+    "paid_services_allowed": false,
+    "human_approval_required": true,
+    "merge_automatically": false,
+    "delete_failed_outputs": false,
+    "allow_direct_main_push_for_batches": false,
+    "public_repository_warning": true
+  },
+  "quality": {
+    "minimum_score_for_human_review": 80,
+    "minimum_score_for_approval_recommendation": 90,
+    "mandatory_license_gate": true,
+    "mandatory_file_integrity_gate": true,
+    "mandatory_godot_compatibility_gate": true
+  },
+  "resource_limits": {
+    "max_cpu_job_minutes": 20,
+    "max_blender_job_minutes": 30,
+    "gpu_jobs_manual_only": true,
+    "checkpoint_interval_minutes": 10,
+    "temporary_artifact_retention_days": 1
+  },
+  "pipeline": {
+    "intake_preserves_raw_first": true,
+    "capture_on_intake": true,
+    "capture_backends": [
+      "blender",
+      "pillow",
+      "ffmpeg"
+    ],
+    "capture_failure_blocks_intake": false,
+    "inspection_requires_sha256": true,
+    "approval_requires_human_review_note": true,
+    "release_includes_latest_approved_only": true
+  },
+  "job_queue": {
+    "backend": "local_file_per_job",
+    "max_attempts": 3,
+    "single_coordinator_only": true,
+    "distributed_workers_enabled": false
+  }
+}

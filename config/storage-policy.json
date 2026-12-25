@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "git": [
+    "source",
+    "schemas",
+    "config",
+    "manifests",
+    "small_reports",
+    "workflow_files",
+    "approved_compact_runtime_assets"
+  ],
+  "ignored_local_archives": [
+    "archive/raw",
+    "archive/failed",
+    "archive/rejected",
+    "archive/revisions",
+    "archive/captures"
+  ],
+  "temporary_ci_artifacts": {
+    "purpose": "job handoff and debugging only",
+    "retention_days": 1,
+    "not_archival": true
+  },
+  "large_binary_assets": {
+    "preferred_format": "GLB for runtime delivery; retain .blend source where appropriate",
+    "provider": null,
+    "provider_status": "not_selected_pending_free-quota-and-terms-verification",
+    "policy": "Do not upload large binaries to normal Git history or enable a remote provider until size limits, retention, bandwidth, access, and terms are verified."
+  },
+  "failed_and_raw_outputs": {
+    "preserve": true,
+    "store_outside_git_history": true,
+    "include_sha256": true,
+    "provider": null
+  },
+  "backup": {
+    "independent_copy_required": true,
+    "restore_test_required": true
+  }
+}

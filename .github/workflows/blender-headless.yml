@@ -1,0 +1,48 @@
+name: Blender Headless Validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      blend_path:
+        description: Optional repository-relative .blend file (leave empty for version/exporter smoke test)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  blender-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      BLENDER_VERSION: "5.2.5"
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Download official Blender LTS archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://download.blender.org/release/Blender5.2"
+          archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl --fail --location --retry 3 "$base/$archive" --output /tmp/blender.tar.xz
+          curl --fail --location --retry 3 "$base/blender-${BLENDER_VERSION}.sha256" --output /tmp/blender.sha256
+          expected="$(awk -v file="$archive" '$2 ~ file {print $1; exit}' /tmp/blender.sha256)"
+          actual="$(sha256sum /tmp/blender.tar.xz | awk '{print $1}')"
+          test -n "$expected" && test "$expected" = "$actual"
+          mkdir -p "$HOME/blender"
+          tar -xJf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+      - name: Check Blender version and glTF exporter
+        run: blender --background --python tools/blender/doctor.py
+      - name: Validate supplied scene when requested
+        if: ${{ inputs.blend_path != '' }}
+        shell: bash
+        env:
+          BLEND_PATH: ${{ inputs.blend_path }}
+        run: |
+          set -euo pipefail
+          test -f "$BLEND_PATH"
+          blender --background "$BLEND_PATH" --python tools/blender/validate_scene.py

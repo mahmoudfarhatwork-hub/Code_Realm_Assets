@@ -1,27 +1,58 @@
-name: Blender Headless Validation
+name: Blender CPU Production Smoke Test
 
 on:
+  push:
+    branches: [main, "setup/**", "batch/**", "feature/**", "factory/**"]
+    paths:
+      - ".github/workflows/blender-headless.yml"
+      - "factory/**"
+      - "tools/blender/**"
+      - "examples/manifests/**"
+      - "pyproject.toml"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/blender-headless.yml"
+      - "factory/**"
+      - "tools/blender/**"
+      - "examples/manifests/**"
+      - "pyproject.toml"
   workflow_dispatch:
     inputs:
       blend_path:
-        description: Optional repository-relative .blend file (leave empty for version/exporter smoke test)
+        description: Optional repository-relative .blend file for additional validation
         required: false
         default: ""
 
 permissions:
   contents: read
 
+concurrency:
+  group: blender-cpu-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
-  blender-smoke:
+  blender-cpu-smoke:
     runs-on: ubuntu-24.04
-    timeout-minutes: 35
+    timeout-minutes: 55
     env:
       BLENDER_VERSION: "5.2.5"
+      OMP_NUM_THREADS: "2"
     steps:
-      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           persist-credentials: false
-      - name: Download official Blender LTS archive
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,images]"
+      - name: Download official Blender LTS archive and verify SHA-256
         shell: bash
         run: |
           set -euo pipefail
@@ -35,14 +66,53 @@ jobs:
           mkdir -p "$HOME/blender"
           tar -xJf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
           echo "$HOME/blender" >> "$GITHUB_PATH"
-      - name: Check Blender version and glTF exporter
-        run: blender --background --python tools/blender/doctor.py
-      - name: Validate supplied scene when requested
-        if: ${{ inputs.blend_path != '' }}
+      - name: Verify Blender build and glTF exporter
+        run: blender --background --disable-autoexec --python tools/blender/doctor.py
+      - name: Generate every supported CPU starter model
+        shell: bash
+        run: |
+          set -euo pipefail
+          for manifest in examples/manifests/demo_rock.json examples/manifests/cpu_*.json; do
+            echo "::group::CPU generation: $manifest"
+            python -m factory.cli generate-procedural "$manifest" --no-capture --blender "$HOME/blender/blender"
+            echo "::endgroup::"
+          done
+      - name: Verify generated GLB and registry state
+        run: |
+          set -euo pipefail
+          python -m factory.cli verify-glb archive/raw/demo-forest-rock/r0001/demo-forest-rock.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          registry = json.loads(Path("registry/assets.json").read_text(encoding="utf-8"))
+          entry = registry["assets"]["demo-forest-rock"][0]
+          assert entry["status"] == "passed", entry["status"]
+          assert entry["manifest"]["content_sha256"]
+          print("CPU procedural rock passed intake, GLB inspection, and SHA-256 verification.")
+          PY
+      - name: Render CPU-only four-view capture
+        run: |
+          set -euo pipefail
+          python -m factory.cli capture-blender             --input archive/raw/demo-forest-rock/r0001/demo-forest-rock.glb             --output-dir archive/captures/cpu-smoke             --resolution 384             --blender "$HOME/blender/blender"
+          test -s archive/captures/cpu-smoke/front.png
+          test -s archive/captures/cpu-smoke/front_right.png
+          test -s archive/captures/cpu-smoke/right.png
+          test -s archive/captures/cpu-smoke/back.png
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("archive/captures/cpu-smoke/capture.json").read_text(encoding="utf-8"))
+          assert report["render_engine"] == "CYCLES"
+          assert report["render_device"] == "CPU"
+          assert len(report["views"]) == 4
+          print("Four evidence views rendered with Cycles CPU.")
+          PY
+      - name: Validate optional supplied scene
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.blend_path != '' }}
         shell: bash
         env:
           BLEND_PATH: ${{ inputs.blend_path }}
         run: |
           set -euo pipefail
           test -f "$BLEND_PATH"
-          blender --background "$BLEND_PATH" --python tools/blender/validate_scene.py
+          blender --background --disable-autoexec "$BLEND_PATH" --python tools/blender/validate_scene.py

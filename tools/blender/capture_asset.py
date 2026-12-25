@@ -1,10 +1,3 @@
-"""Render standardized multi-angle evidence for a .blend or .glb asset.
-
-Usage:
-  blender --background --python capture_asset.py -- --input path/to/asset.glb --output-dir archive/captures/asset
-
-The input file is never overwritten. A .blend file is opened in this process; a GLB is imported.
-"""
 import bpy
 import json
 import math
@@ -27,7 +20,7 @@ def import_asset(path: Path):
     suffix = path.suffix.lower()
     if suffix == ".blend":
         bpy.ops.wm.open_mainfile(filepath=str(path))
-    elif suffix == ".glb" or suffix == ".gltf":
+    elif suffix in {".glb", ".gltf"}:
         bpy.ops.object.select_all(action="SELECT")
         bpy.ops.object.delete(use_global=False)
         bpy.ops.import_scene.gltf(filepath=str(path))
@@ -36,11 +29,12 @@ def import_asset(path: Path):
 
 
 def render_evidence(output_dir: Path, resolution: int):
+    if isinstance(resolution, bool) or not isinstance(resolution, int) or not 128 <= resolution <= 4096:
+        raise ValueError("resolution must be between 128 and 4096")
     scene = bpy.context.scene
     mesh_objects = [obj for obj in scene.objects if obj.type == "MESH" and obj.visible_get()]
     if not mesh_objects:
         raise RuntimeError("scene contains no visible mesh objects")
-
     corners = [obj.matrix_world @ Vector(corner) for obj in mesh_objects for corner in obj.bound_box]
     minimum = Vector((min(p.x for p in corners), min(p.y for p in corners), min(p.z for p in corners)))
     maximum = Vector((max(p.x for p in corners), max(p.y for p in corners), max(p.z for p in corners)))
@@ -53,17 +47,14 @@ def render_evidence(output_dir: Path, resolution: int):
     camera = bpy.data.objects.new("CRAF_Evidence_Camera", camera_data)
     scene.collection.objects.link(camera)
     scene.camera = camera
-    camera_data.lens = 52
     camera_data.clip_start = max(radius / 1000.0, 0.001)
     camera_data.clip_end = max(radius * 100.0, 100.0)
 
-    # Studio lights are created in the temporary render scene only.
-    light_specs = [
+    for name, offset, power, size in [
         ("Key", (1.8, -2.2, 2.4), 1300.0, 1.6),
         ("Fill", (-2.0, -0.8, 1.2), 800.0, 1.8),
         ("Rim", (0.0, 2.4, 1.8), 1100.0, 1.4),
-    ]
-    for name, offset, power, size in light_specs:
+    ]:
         data = bpy.data.lights.new(name, type="AREA")
         data.energy = power
         data.shape = "DISK"
@@ -81,21 +72,19 @@ def render_evidence(output_dir: Path, resolution: int):
         background.inputs["Color"].default_value = (0.055, 0.065, 0.08, 1.0)
         background.inputs["Strength"].default_value = 0.45
 
-    scene.render.engine = "BLENDER_EEVEE_NEXT"
+    scene.render.engine = "CYCLES"
+    scene.cycles.device = "CPU"
+    scene.cycles.samples = 8
+    scene.cycles.use_denoising = True
     scene.render.resolution_x = resolution
     scene.render.resolution_y = resolution
     scene.render.resolution_percentage = 100
     scene.render.image_settings.file_format = "PNG"
     scene.render.film_transparent = False
-    scene.render.resolution_percentage = 100
 
     distances = radius * 3.8
-    views = {
-        "front": 0.0,
-        "front_right": math.radians(45),
-        "right": math.radians(90),
-        "back": math.radians(180),
-    }
+    views = {"front": 0.0, "front_right": math.radians(45),
+             "right": math.radians(90), "back": math.radians(180)}
     for label, angle in views.items():
         camera.location = center + Vector((math.sin(angle) * distances,
                                            -math.cos(angle) * distances,
@@ -107,6 +96,9 @@ def render_evidence(output_dir: Path, resolution: int):
 
     return {
         "blend_version": bpy.app.version_string,
+        "render_engine": scene.render.engine,
+        "render_device": scene.cycles.device,
+        "samples": scene.cycles.samples,
         "mesh_count": len(mesh_objects),
         "bounds_min": list(minimum),
         "bounds_max": list(maximum),

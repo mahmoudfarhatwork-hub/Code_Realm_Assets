@@ -17,6 +17,7 @@ from .release import build_approved_package
 from .jobs import Job, JobQueue, JobStatus
 from .storage import preserve_revision
 from .adapters.blender import run_blender
+from .procedural import generate_from_manifest
 
 
 def _add_root(parser: argparse.ArgumentParser) -> None:
@@ -35,7 +36,7 @@ def main(argv: list[str] | None = None) -> int:
     hash_cmd.add_argument("path")
     _add_root(hash_cmd)
 
-    glb_cmd = sub.add_parser("verify-glb", help="inspect a GLB v2 container")
+    glb_cmd = sub.add_parser("verify-glb", help="inspect a self-contained GLB v2 container")
     glb_cmd.add_argument("path")
     _add_root(glb_cmd)
 
@@ -46,6 +47,15 @@ def main(argv: list[str] | None = None) -> int:
     intake_cmd.add_argument("--no-capture", action="store_true", help="skip best-effort visual evidence capture")
     intake_cmd.add_argument("--blender", default=None, help="optional Blender executable path")
     _add_root(intake_cmd)
+
+    generate_cmd = sub.add_parser(
+        "generate-procedural", help="generate a supported static asset using CPU-only Blender geometry"
+    )
+    generate_cmd.add_argument("manifest", help="repository-relative manifest with metadata.procedural")
+    generate_cmd.add_argument("--registry", default="registry/assets.json")
+    generate_cmd.add_argument("--no-capture", action="store_true", help="skip four-view evidence capture")
+    generate_cmd.add_argument("--blender", default=None, help="optional Blender executable path")
+    _add_root(generate_cmd)
 
     inspect_cmd = sub.add_parser("inspect", help="run mandatory automated checks on an ingested revision")
     inspect_cmd.add_argument("manifest", help="repository-relative manifest path")
@@ -113,6 +123,14 @@ def main(argv: list[str] | None = None) -> int:
                                   capture=not args.no_capture, blender_executable=args.blender)
             print(json.dumps(result, ensure_ascii=False, indent=2))
             return 0 if result["declared_hash_match"] else 2
+        elif args.command == "generate-procedural":
+            result = generate_from_manifest(
+                root, resolve_repo_file(root, args.manifest),
+                capture=not args.no_capture, blender_executable=args.blender,
+                registry_path=args.registry,
+            )
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["success"] else 2
         elif args.command == "inspect":
             result = inspect_asset(root, resolve_repo_file(root, args.manifest), args.registry)
             print(json.dumps(result, ensure_ascii=False, indent=2))

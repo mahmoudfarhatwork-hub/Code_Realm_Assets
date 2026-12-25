@@ -1,7 +1,7 @@
 """Persistable single-coordinator job queue with bounded retries and checkpoints."""
 from __future__ import annotations
 
-from dataclasses import dataclass, asdict
+from dataclasses import dataclass, asdict, replace
 from datetime import datetime, timezone
 from enum import StrEnum
 import json
@@ -71,20 +71,35 @@ class Job:
             new_status = JobStatus(new_status)
         if new_status not in _ALLOWED[self.status]:
             raise ValueError(f"invalid job transition: {self.status.value} -> {new_status.value}")
+        if not isinstance(error, str):
+            raise ValueError("job error must be a string")
+        if checkpoint is not None and not isinstance(checkpoint, str):
+            raise ValueError("checkpoint must be a string or null")
+        if checkpoint:
+            validate_relative_file_path(checkpoint, "checkpoint")
+
+        next_attempt = self.attempt
         if new_status == JobStatus.RUNNING:
-            if self.attempt >= self.max_attempts:
+            if next_attempt >= self.max_attempts:
                 raise ValueError("job retry ceiling reached")
-            self.attempt += 1
-        if new_status == JobStatus.QUEUED and self.status == JobStatus.FAILED and self.attempt >= self.max_attempts:
+            next_attempt += 1
+        if new_status == JobStatus.QUEUED and self.status == JobStatus.FAILED and next_attempt >= self.max_attempts:
             raise ValueError("job retry ceiling reached")
-        if checkpoint is not None:
-            if checkpoint:
-                validate_relative_file_path(checkpoint, "checkpoint")
-            self.checkpoint = checkpoint
-        self.status = new_status
-        self.last_error = error
-        self.updated_at = datetime.now(timezone.utc).isoformat()
-        self.validate()
+
+        candidate = replace(
+            self,
+            status=new_status,
+            checkpoint=self.checkpoint if checkpoint is None else checkpoint,
+            attempt=next_attempt,
+            updated_at=datetime.now(timezone.utc).isoformat(),
+            last_error=error,
+        )
+        candidate.validate()
+        self.status = candidate.status
+        self.checkpoint = candidate.checkpoint
+        self.attempt = candidate.attempt
+        self.updated_at = candidate.updated_at
+        self.last_error = candidate.last_error
 
     def to_dict(self) -> dict[str, Any]:
         self.validate()

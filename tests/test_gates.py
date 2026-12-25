@@ -27,3 +27,10 @@ def test_score_below_review_threshold_is_not_eligible():
     result = evaluate_quality({"geometry": 79}, {"geometry": 100}, [], LicenseStatus.ORIGINAL)
     assert result.gates_passed
     assert not result.eligible_for_human_review
+
+
+def test_boolean_weight_and_threshold_are_rejected():
+    with pytest.raises(ValueError, match="weights"):
+        evaluate_quality({"geometry": 100}, {"geometry": True}, [], LicenseStatus.ORIGINAL)
+    with pytest.raises(ValueError, match="minimum_score_for_review"):
+        evaluate_quality({"geometry": 100}, {"geometry": 100}, [], LicenseStatus.ORIGINAL, True)

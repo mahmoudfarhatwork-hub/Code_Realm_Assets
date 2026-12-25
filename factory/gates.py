@@ -28,8 +28,9 @@ def evaluate_quality(scores: Mapping[str, float], weights: Mapping[str, float], 
                      license_status: LicenseStatus, minimum_score_for_review: float = 80.0) -> QualityResult:
     if not weights:
         raise ValueError("quality weights cannot be empty")
-    if any(not math.isfinite(float(weight)) or float(weight) < 0 for weight in weights.values()):
-        raise ValueError("quality weights must be finite and non-negative")
+    if any(isinstance(weight, bool) or not math.isfinite(float(weight)) or float(weight) < 0
+           for weight in weights.values()):
+        raise ValueError("quality weights must be finite, non-negative numbers")
     if abs(sum(float(value) for value in weights.values()) - 100.0) > 0.01:
         raise ValueError("quality weights must sum to 100")
     if set(scores) != set(weights):
@@ -40,8 +41,15 @@ def evaluate_quality(scores: Mapping[str, float], weights: Mapping[str, float], 
         numeric = float(value)
         if not math.isfinite(numeric) or not 0 <= numeric <= 100:
             raise ValueError(f"score out of range for {key}")
-    if not math.isfinite(float(minimum_score_for_review)) or not 0 <= minimum_score_for_review <= 100:
+    if (isinstance(minimum_score_for_review, bool)
+            or not math.isfinite(float(minimum_score_for_review))
+            or not 0 <= minimum_score_for_review <= 100):
         raise ValueError("minimum_score_for_review must be between 0 and 100")
+    if not isinstance(license_status, LicenseStatus):
+        raise ValueError("license_status must be a LicenseStatus")
+    if not isinstance(gates, list) or any(not isinstance(gate, GateResult) for gate in gates):
+        raise ValueError("gates must be a list of GateResult values")
+
     score = round(sum(float(scores[k]) * float(weights[k]) for k in weights) / 100.0, 2)
     failed = tuple(g.name for g in gates if g.mandatory and not g.passed)
     license_ok = license_status in (LicenseStatus.VERIFIED, LicenseStatus.ORIGINAL)

@@ -155,6 +155,8 @@ class AssetManifest:
             if not isinstance(value, str) or not value.strip():
                 raise ValueError(f"{field_name} is required")
         _validate_reference(self.source_url, "source_url")
+        if not isinstance(self.parent_asset_id, str):
+            raise ValueError("parent_asset_id must be a string")
         if self.parent_asset_id:
             validate_asset_id(self.parent_asset_id)
             if self.parent_asset_id == self.asset_id:

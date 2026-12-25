@@ -44,3 +44,11 @@ def test_queue_rejects_duplicate_job_id(tmp_path):
     queue.enqueue(_job())
     with pytest.raises(FileExistsError):
         queue.enqueue(_job())
+
+
+def test_invalid_transition_arguments_do_not_mutate_job():
+    job = _job()
+    with pytest.raises(ValueError, match="job error"):
+        job.transition(JobStatus.RUNNING, error=123)
+    assert job.status == JobStatus.QUEUED
+    assert job.attempt == 0

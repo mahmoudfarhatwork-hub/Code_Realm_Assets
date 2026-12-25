@@ -25,7 +25,7 @@ def _read_document(path: Path) -> dict[str, Any]:
         chunk_length, chunk_type = struct.unpack("<II", stream.read(8))
         if chunk_type != JSON_CHUNK:
             raise ValueError("GLB first chunk is not JSON")
-        payload = stream.read(chunk_length).rstrip(b" \\t\\r\\n\\x00")
+        payload = stream.read(chunk_length).rstrip(b" ")
     document = json.loads(payload.decode("utf-8"))
     if not isinstance(document, dict):
         raise ValueError("GLB JSON root must be an object")

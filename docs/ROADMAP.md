@@ -13,7 +13,7 @@
 - [x] Blender headless CPU capture/export/scene-validation scripts.
 - [x] Godot 4.8 headless smoke import and instantiation test for all eight generated GLBs.
 - [x] CI matrix for Python 3.11/3.12/3.13 and CPU-only Kaggle contract.
-- [ ] Verify full Python and Blender CPU smoke workflows on the live PR before marking this phase complete.
+- [x] Verify Python 3.11/3.12/3.13, Blender CPU generation/capture, Godot 4.8 headless import, and Kaggle CPU contract workflows on the live PR.
 - [ ] Configure repository rulesets/branch protection and verify them in GitHub settings.
 
 ## Phase 1 — external environment verification

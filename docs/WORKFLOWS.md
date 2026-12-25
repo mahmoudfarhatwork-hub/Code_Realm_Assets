@@ -4,7 +4,7 @@
 
 - `ci.yml`: tests Python 3.11, 3.12, and 3.13; runs Ruff, compile checks, tests, and example-manifest validation. It uses standard Linux runners only.
 - `manifest-validation.yml`: validates all JSON manifests in `examples/manifests/` and `manifests/` against both the JSON Schema and Python model.
-- `blender-headless.yml`: runs automatically on relevant pushes and PR changes. It downloads the pinned Blender 5.2.5 LTS archive, verifies the official SHA-256 sidecar, generates each supported static CPU starter model, validates GLB/registry integrity, and renders one four-view evidence set using Cycles CPU. It can also be manually dispatched to validate an optional `.blend` scene.
+- `blender-headless.yml`: runs automatically on relevant pushes and PR changes. It downloads the pinned Blender 5.2.5 LTS archive, verifies the official SHA-256 sidecar, generates each supported static CPU starter model, validates GLB/registry integrity, renders one four-view evidence set using Cycles CPU, and imports/instantiates all eight generated GLBs in a clean Godot 4.8 headless project. It can also be manually dispatched to validate an optional `.blend` scene.
 - `kaggle-contract.yml`: runs the environment-report contract without GPU access or a generator model.
 
 All jobs are read-only with respect to GitHub repository contents. Workflow smoke outputs are temporary runner files, not a permanent archive. Workflows do not publish generated files into Git, create branches, open PRs, approve assets, or merge code.

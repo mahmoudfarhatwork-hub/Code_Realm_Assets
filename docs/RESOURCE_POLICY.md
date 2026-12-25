@@ -4,7 +4,7 @@
 
 The workflows use only standard `ubuntu-24.04` hosted runners. GitHub documents standard hosted runners in public repositories as free; larger runners are billed even for public repositories. This repo is intended to remain public during the initial CI period. If it is made private, check the account's current included compute/storage quota and billing settings before continuing. Do not switch to larger runners or paid add-ons.
 
-The Blender CPU smoke workflow downloads the official pinned LTS build (approximately 384 MB), verifies its SHA-256 sidecar, and runs CPU-only geometry generation and Cycles CPU capture. It does not request a GPU and does not upload a persistent asset archive.
+The Blender/Godot CPU smoke workflow downloads the official pinned Blender LTS build (approximately 384 MB) and Godot 4.8 Linux binary (approximately 64 MB), verifies both SHA-256 hashes, and runs CPU-only geometry generation, Cycles CPU capture, and headless GLB import. It does not request a GPU and does not upload a persistent asset archive.
 
 ## Codespaces
 

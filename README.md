@@ -14,7 +14,7 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 - CPU-only procedural Blender geometry for eight static starter models: rock, crate, marker, tree, bush, grass clump, building module, and terrain chunk.
 - Blender headless diagnostics, GLB export, scene checks, and standardized four-view evidence capture using Cycles CPU.
 - A manual Kaggle environment probe that does not require a GPU and does not run an unreviewed generator.
-- GitHub Actions CI for Python tests, linting, manifest checks, Blender checks, and the Kaggle worker contract.
+- GitHub Actions CI for Python tests, linting, manifest checks, Blender CPU generation/capture, Godot 4.8 headless GLB import, and the Kaggle worker contract.
 
 ## Verified target versions
 
@@ -64,7 +64,7 @@ python -m factory.cli generate-procedural examples/manifests/demo_rock.json --bl
 
 A manifest selects its model, seed, scale, and detail under metadata.procedural. Generated GLBs pass through raw preservation, SHA-256 registration, automatic inspection, and evidence capture. A successful inspection moves the asset only to passed; it never auto-approves. Human visual review and Godot import remain mandatory.
 
-The automatic Blender workflow generates every supported starter model and renders four evidence views with Cycles CPU. This smoke test verifies the pipeline; it does not certify that blockout geometry is final game art.
+The automatic Blender/Godot workflow generates every supported starter model, validates the GLBs, renders four evidence views with Cycles CPU, and imports all eight generated GLBs in a clean Godot 4.8 headless project. This smoke test verifies basic engine importability; it does not certify that blockout geometry is final game art or that the assets work in the actual Code Realm scenes.
 
 ## Asset lifecycle
 
@@ -158,7 +158,7 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 
 1. The procedural generator creates simple static starter geometry for eight model variants, not final high-quality game art. It does not generate humanoids, animals, complex creatures, finished modular worlds, or production-ready environments.
 2. Automatic character rigging, skinning, retargeting, animation synthesis, foot-contact correction, and deformation QA are not implemented.
-3. Godot 4.8 import/runtime checks are not executed by the Python inspection command. They require the game engine and representative scenes, and remain a separate release gate.
+3. CI confirms basic import/instantiation of the generated static GLBs in a clean Godot 4.8 headless project. Import into the actual Code Realm project, scene/material compatibility, gameplay behavior, navigation/collision, and performance testing remain mandatory release gates.
 4. Non-GLB extensions are checked against a category allowlist; their full native file semantics are not yet deeply validated by the Python inspector.
 5. No permanent remote archive is configured. A hosted/distributed production run must wait for a verified storage choice and recovery test.
 6. The numeric quality profiles define review dimensions and weights, but scores must be entered from real inspections; the system does not invent quality scores.

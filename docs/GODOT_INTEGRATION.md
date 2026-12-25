@@ -9,6 +9,10 @@ Target game repository: `mahmoudfarhatwork-hub/Code_Realm`, currently documented
 - Import each candidate in a disposable Godot test project using the same engine minor version as the game.
 - Validate representative assets in the actual Code Realm scenes before batch approval. A valid GLB container is not evidence of a successful Godot import.
 
+## Automated headless smoke test
+
+The public CPU workflow downloads the official Godot 4.8 Linux x86_64 binary, verifies its SHA-256 digest, then creates a disposable clean project. It imports and instantiates all eight generated GLBs and checks for at least one MeshInstance3D in each scene. This confirms basic engine importability only; it is not a substitute for importing into the actual Code Realm project, checking its materials/settings, or testing the assets in gameplay scenes.
+
 ## Required checks by category
 
 - Character/creature: skeleton mapping, skin weights, joint deformation, animation playback, foot sliding, collision capsule, and scale.

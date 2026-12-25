@@ -11,6 +11,7 @@
 - [x] File-based resumable job state with checkpoint metadata and bounded attempts.
 - [x] CPU-only procedural static starter generator for eight model variants.
 - [x] Blender headless CPU capture/export/scene-validation scripts.
+- [x] Godot 4.8 headless smoke import and instantiation test for all eight generated GLBs.
 - [x] CI matrix for Python 3.11/3.12/3.13 and CPU-only Kaggle contract.
 - [ ] Verify full Python and Blender CPU smoke workflows on the live PR before marking this phase complete.
 - [ ] Configure repository rulesets/branch protection and verify them in GitHub settings.
@@ -18,7 +19,7 @@
 ## Phase 1 — external environment verification
 
 - Install and run Blender 5.2.5 LTS on a disposable worker; record OS, build hash, exporter status, and capture tests.
-- Verify Godot 4.8 import behavior using actual Code Realm scenes and settings.
+- Verify Godot 4.8 import behavior using actual Code Realm scenes and settings; the clean-project headless smoke test is only a basic format/import gate.
 - Decide where large raw/failed/capture assets will live; verify free quota, retention, permissions, bandwidth, and restore path before enabling it.
 - Exit: tested restore and upload/download SHA-256 parity, no paid resources enabled.
 

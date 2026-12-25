@@ -107,6 +107,101 @@ jobs:
           assert len(report["views"]) == 4
           print("Four evidence views rendered with Cycles CPU.")
           PY
+
+      - name: Import every generated GLB in Godot 4.8 headless (CPU)
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot_url="https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          godot_sha256="df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+          curl --fail --location --retry 3 "$godot_url" --output /tmp/godot-4.8.zip
+          printf '%s  %s\n' "$godot_sha256" /tmp/godot-4.8.zip | sha256sum --check -
+          mkdir -p "$HOME/godot-4.8"
+          unzip -q /tmp/godot-4.8.zip -d "$HOME/godot-4.8"
+          godot_bin="$HOME/godot-4.8/Godot_v4.8-stable_linux.x86_64"
+          test -f "$godot_bin"
+          chmod +x "$godot_bin"
+          "$godot_bin" --version
+
+          project_dir="$RUNNER_TEMP/craf-godot-import"
+          mkdir -p "$project_dir/assets"
+          cp archive/raw/*/r0001/*.glb "$project_dir/assets/"
+          asset_count="$(find "$project_dir/assets" -maxdepth 1 -type f -name '*.glb' | wc -l)"
+          test "$asset_count" -eq 8
+
+          cat > "$project_dir/project.godot" <<'EOF'
+          config_version=5
+
+          [application]
+          config/name="CRAF Godot Import Smoke"
+
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          EOF
+
+          cat > "$project_dir/asset_import_smoke.gd" <<'EOF'
+          extends SceneTree
+
+          func _initialize() -> void:
+              call_deferred("_verify_assets")
+
+          func _verify_assets() -> void:
+              var directory := DirAccess.open("res://assets")
+              if directory == null:
+                  push_error("Could not open res://assets")
+                  quit(1)
+                  return
+
+              var files := directory.get_files()
+              files.sort()
+              var checked := 0
+
+              for file_name in files:
+                  if file_name.get_extension().to_lower() != "glb":
+                      continue
+
+                  var resource_path := "res://assets/" + file_name
+                  var resource := ResourceLoader.load(resource_path)
+                  if resource == null:
+                      push_error("Godot failed to import/load: " + file_name)
+                      quit(1)
+                      return
+
+                  var packed_scene := resource as PackedScene
+                  if packed_scene == null:
+                      push_error("Imported GLB is not a PackedScene: " + file_name)
+                      quit(1)
+                      return
+
+                  var instance := packed_scene.instantiate()
+                  if instance == null:
+                      push_error("Could not instantiate imported GLB: " + file_name)
+                      quit(1)
+                      return
+
+                  var mesh_nodes := instance.find_children("*", "MeshInstance3D", true, false)
+                  if mesh_nodes.is_empty():
+                      push_error("Imported GLB has no MeshInstance3D nodes: " + file_name)
+                      instance.free()
+                      quit(1)
+                      return
+
+                  print("GODOT_ASSET_OK ", file_name, " mesh_nodes=", mesh_nodes.size())
+                  instance.free()
+                  checked += 1
+
+              if checked != 8:
+                  push_error("Expected 8 imported GLBs; found " + str(checked))
+                  quit(1)
+                  return
+
+              print("GODOT_IMPORT_SMOKE_SUCCESS count=", checked)
+              quit(0)
+          EOF
+
+          "$godot_bin" --headless --editor --path "$project_dir" --import --quit
+          "$godot_bin" --headless --path "$project_dir" --script res://asset_import_smoke.gd
+
       - name: Validate optional supplied scene
         if: ${{ github.event_name == 'workflow_dispatch' && inputs.blend_path != '' }}
         shell: bash

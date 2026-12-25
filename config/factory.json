@@ -15,7 +15,8 @@
     "blender": "5.2.5 LTS",
     "blender_series": "5.2",
     "generator_adapters_enabled": false,
-    "gpu_worker_enabled": false
+    "gpu_worker_enabled": false,
+    "cpu_procedural_generator_enabled": true
   },
   "policy": {
     "paid_services_allowed": false,

@@ -1,14 +1,15 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "code-realm-asset-factory"
-version = "0.2.0"
+version = "0.3.0"
 description = "Auditable free-first asset production and validation tooling for Code Realm"
 readme = "README.md"
 requires-python = ">=3.11,<3.14"
-license = { text = "Proprietary project tooling; see LICENSE and docs/LICENSING.md" }
+license = "LicenseRef-Proprietary-Code-Realm"
+license-files = ["LICENSE"]
 authors = [{ name = "Code Realm contributors" }]
 dependencies = []
 

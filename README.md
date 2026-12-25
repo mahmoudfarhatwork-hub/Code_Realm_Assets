@@ -2,7 +2,7 @@
 
 A free-first, auditable asset-intake, inspection, review, and release foundation for the **Code Realm** Godot game.
 
-> **Scope:** this package is an operational foundation and asset pipeline. It does not contain a production 3D generator, AI model, permanent remote storage, or a hosted worker. Generation adapters remain disabled until their exact model/code/data licenses and compute requirements have been reviewed.
+> **Scope:** this package includes a deterministic CPU-only Blender generator for a small set of original static starter assets. It is not a production AI generator, character/creature rigging system, animation generator, permanent remote archive, or hosted distributed worker. GPU/model adapters remain disabled until their exact model/code/data licenses and compute requirements have been reviewed.
 
 ## What is implemented
 
@@ -11,7 +11,8 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 - A working intake → inspect → human review → approved ZIP export flow.
 - Structural GLB v2 inspection, safe repository path resolution, and failed-output preservation.
 - A persistent file-per-job queue with explicit transitions, checkpoints, and a bounded retry count.
-- Blender headless utilities for scene checks, GLB export, standardized four-view evidence captures, and version/exporter diagnosis.
+- CPU-only procedural Blender geometry for eight static starter models: rock, crate, marker, tree, bush, grass clump, building module, and terrain chunk.
+- Blender headless diagnostics, GLB export, scene checks, and standardized four-view evidence capture using Cycles CPU.
 - A manual Kaggle environment probe that does not require a GPU and does not run an unreviewed generator.
 - GitHub Actions CI for Python tests, linting, manifest checks, Blender checks, and the Kaggle worker contract.
 
@@ -20,10 +21,10 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 | Component | Configured target | Notes |
 |---|---|---|
 | Python | 3.12 for CI/dev container; package supports 3.11–3.13 | See `pyproject.toml`. |
-| Blender | 5.2.5 LTS | Pinned LTS baseline; the official release archive lists this build. |
+| Blender | 5.2.5 LTS | Pinned and checksum-verified in the CPU smoke workflow. |
 | Godot | 4.8 stable | Matches the current Code Realm project target. |
 | Interchange | glTF 2.0 / GLB | Primary format for 3D runtime assets. |
-| GPU worker | Kaggle, manual and optional | No quota or accelerator availability is guaranteed. |
+| GPU worker | Deferred / disabled | No GPU quota or accelerator is required for current CPU tasks. |
 
 The Blender pin is intentionally the 5.2 LTS line, not the newest non-LTS series. Re-check the official release references in `docs/FREE_RESOURCE_RESEARCH.md` before changing it.
 
@@ -43,6 +44,27 @@ ruff check factory tests tools notebooks
 PowerShell setup: `scripts/setup_dev.ps1`
 
 Linux/macOS setup: `bash scripts/setup_dev.sh`
+
+## CPU procedural generation
+
+The generator creates project-authored starter geometry without AI inference or GPU use. Supported model/category pairs:
+
+| Category | Models |
+|---|---|
+| Prop | rock, crate, marker |
+| Vegetation | tree, bush, grass |
+| Building | building_module |
+| Environment | terrain_chunk |
+
+Run the sample rock:
+
+```bash
+python -m factory.cli generate-procedural examples/manifests/demo_rock.json --blender /path/to/blender
+```
+
+A manifest selects its model, seed, scale, and detail under metadata.procedural. Generated GLBs pass through raw preservation, SHA-256 registration, automatic inspection, and evidence capture. A successful inspection moves the asset only to passed; it never auto-approves. Human visual review and Godot import remain mandatory.
+
+The automatic Blender workflow generates every supported starter model and renders four evidence views with Cycles CPU. This smoke test verifies the pipeline; it does not certify that blockout geometry is final game art.
 
 ## Asset lifecycle
 
@@ -134,13 +156,13 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 
 ## Important limitations — not yet production generation
 
-1. No model/generator is bundled or enabled. Adapter interfaces and license gates exist, but actual character, creature, environment, animation, VFX, and audio generation still needs a separately reviewed implementation.
-2. Blender capture/export/validation tools are real, but weighted character auto-rigging, skinning, retargeting, and animation synthesis are not implemented.
+1. The procedural generator creates simple static starter geometry for eight model variants, not final high-quality game art. It does not generate humanoids, animals, complex creatures, finished modular worlds, or production-ready environments.
+2. Automatic character rigging, skinning, retargeting, animation synthesis, foot-contact correction, and deformation QA are not implemented.
 3. Godot 4.8 import/runtime checks are not executed by the Python inspection command. They require the game engine and representative scenes, and remain a separate release gate.
 4. Non-GLB extensions are checked against a category allowlist; their full native file semantics are not yet deeply validated by the Python inspector.
 5. No permanent remote archive is configured. A hosted/distributed production run must wait for a verified storage choice and recovery test.
 6. The numeric quality profiles define review dimensions and weights, but scores must be entered from real inspections; the system does not invent quality scores.
-7. This environment does not include Blender or Godot, so their binaries and actual renders/import tests have not been executed as part of this local package build.
+7. Blender is exercised by a dedicated public GitHub Actions CPU smoke workflow. This does not replace testing on the actual target workstation or full game-world rendering.
 
 ## Repository policy
 

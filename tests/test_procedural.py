@@ -45,3 +45,13 @@ def test_cpu_generator_supports_static_categories_only():
     manifest = _manifest({"procedural": {"model": "tree"}}, AssetKind.CHARACTER)
     with pytest.raises(ValueError, match="no CPU procedural model"):
         validate_procedural_spec(manifest)
+
+
+def test_all_cpu_demo_manifests_match_supported_model_contract():
+    root = Path(__file__).parents[1]
+    paths = sorted((root / "examples/manifests").glob("cpu_*.json"))
+    assert len(paths) == 7
+    for path in paths:
+        manifest = load_manifest(path)
+        spec = validate_procedural_spec(manifest)
+        assert spec["model"]

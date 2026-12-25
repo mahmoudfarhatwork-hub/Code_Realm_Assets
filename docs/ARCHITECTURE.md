@@ -8,10 +8,10 @@ The asset repository is the source of truth for code, configuration, schemas, ma
 
 - **GitHub Actions:** deterministic CPU checks, Python tests/lint, and opt-in Blender smoke validation.
 - **Development container:** code editing and CLI checks; not a rendering farm.
-- **Blender headless:** GLB export, scene validation, and multi-view 3D evidence capture.
+- **Blender headless:** deterministic CPU-only static starter geometry, GLB export, scene validation, and Cycles CPU multi-view evidence capture.
 - **Pillow:** optional texture preview capture.
 - **FFmpeg:** optional waveform image capture for audio.
-- **Kaggle:** optional manually started GPU environment; the included script is only a readiness probe until an adapter is explicitly reviewed.
+- **Kaggle:** optional manually started GPU environment; currently deferred. The included script is only a readiness probe and does not run generation.
 - **Godot:** separate import/runtime gate against the actual Code Realm game and target device profile.
 
 Compute is distributed by task; CPU, RAM, and GPU from separate services are not pooled into one machine.
@@ -41,7 +41,8 @@ A correction produces a new revision. The original file, failed version, and rev
 - **Registry:** append-only revisions, recorded state transitions, timestamped history.
 - **Storage:** local preservation with hash verification and immutable destination creation. Remote archive adapters remain disabled until free quota, retention, legal terms, and recovery are verified.
 - **Queue:** file-per-job state, checkpoint pointer, attempt ceiling, and validated transitions.
-- **Adapters:** provider-neutral interfaces blocked until source/model/data rights are reviewed.
+- **Procedural generator:** project-authored CPU geometry is enabled for eight static starter models only. It is not an AI generator and does not produce characters, rigged creatures, or finished game environments.
+- **Adapters:** provider-neutral model/provider interfaces remain blocked until source/model/data rights are reviewed.
 - **Inspection:** strict model/schema checks, structural GLB checks, category extension allowlists, checksums, captures, and human review.
 - **Release:** latest approved assets only; generated ZIP includes a release index and SHA256SUMS.
 

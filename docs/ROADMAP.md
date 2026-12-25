@@ -9,9 +9,10 @@
 - [x] Intake → inspect → request human review → approve/reject → approved ZIP export.
 - [x] GLB v2 structural inspection and per-run JSON reports.
 - [x] File-based resumable job state with checkpoint metadata and bounded attempts.
-- [x] Blender headless diagnostics, scene checks, GLB export, and standardized four-view capture script.
-- [x] CI matrix for Python 3.11/3.12/3.13 and CPU-only Kaggle contract check.
-- [ ] Upload this package to `mahmoudfarhatwork-hub/Code_Realm_Assets` and run the workflows on the actual repository.
+- [x] CPU-only procedural static starter generator for eight model variants.
+- [x] Blender headless CPU capture/export/scene-validation scripts.
+- [x] CI matrix for Python 3.11/3.12/3.13 and CPU-only Kaggle contract.
+- [ ] Verify full Python and Blender CPU smoke workflows on the live PR before marking this phase complete.
 - [ ] Configure repository rulesets/branch protection and verify them in GitHub settings.
 
 ## Phase 1 — external environment verification
@@ -28,13 +29,13 @@
 - Implement adapters only after source/model/data licenses and operating requirements are approved.
 - Exit: interrupted jobs resume safely without duplicate publication or overwritten revisions.
 
-## Phase 3 — first deterministic asset production
+## Phase 3 — deterministic static asset production
 
-- Create original Blender procedural test assets across representative categories.
+- Expand original Blender procedural geometry into modular, category-aware static assets and repeatable quality tests.
 - Preserve every input/output, render evidence, record hashes, and run structural/visual checks.
 - Exit: one complete batch passes capture, review, and Godot import on representative assets.
 
-## Phase 4 — characters and animation
+## Phase 4 — characters and animation (GPU/model work deferred)
 
 - Implement separate humanoid, animal, and creature rig profiles; do not force one skeleton onto every character.
 - Add weighted skinning, retargeting, deformation, contact, foot-sliding, and transition tests.

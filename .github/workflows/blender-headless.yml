@@ -90,23 +90,46 @@ jobs:
           assert entry["manifest"]["content_sha256"]
           print("CPU procedural rock passed intake, GLB inspection, and SHA-256 verification.")
           PY
-      - name: Render CPU-only four-view capture
+      - name: Render CPU-only four-view capture for every generated model
+        shell: bash
         run: |
           set -euo pipefail
-          python -m factory.cli capture-blender             --input archive/raw/demo-forest-rock/r0001/demo-forest-rock.glb             --output-dir archive/captures/cpu-smoke             --resolution 384             --blender "$HOME/blender/blender"
-          test -s archive/captures/cpu-smoke/front.png
-          test -s archive/captures/cpu-smoke/front_right.png
-          test -s archive/captures/cpu-smoke/right.png
-          test -s archive/captures/cpu-smoke/back.png
-          python - <<'PY'
+          asset_count=0
+          while IFS= read -r input; do
+            asset_id="$(basename "$(dirname "$(dirname "$input")")")"
+            capture_dir="archive/captures/cpu-smoke-$asset_id"
+            echo "::group::CPU evidence capture: $asset_id"
+            python -m factory.cli capture-blender \
+              --input "$input" \
+              --output-dir "$capture_dir" \
+              --resolution 384 \
+              --blender "$HOME/blender/blender"
+            for view in front.png front_right.png right.png back.png; do
+              test -s "$capture_dir/$view"
+            done
+            python - "$capture_dir/capture.json" "$asset_id" <<'PY'
           import json
+          import sys
           from pathlib import Path
-          report = json.loads(Path("archive/captures/cpu-smoke/capture.json").read_text(encoding="utf-8"))
-          assert report["render_engine"] == "CYCLES"
-          assert report["render_device"] == "CPU"
-          assert len(report["views"]) == 4
-          print("Four evidence views rendered with Cycles CPU.")
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["render_engine"] == "CYCLES", report
+          assert report["render_device"] == "CPU", report
+          assert len(report["views"]) == 4, report
+          print(f"CAPTURE_OK | {sys.argv[2]} | views=4 | resolution=384x384 | engine=Cycles CPU")
           PY
+            asset_count=$((asset_count + 1))
+            echo "::endgroup::"
+          done < <(find archive/raw -type f -path '*/r0001/*.glb' | sort)
+          test "$asset_count" -eq 8
+
+      - name: Upload temporary CPU preview evidence (not a permanent archive)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CRAF-CPU-Preview-Evidence
+          path: archive/captures/cpu-smoke-*/
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Import every generated GLB in Godot 4.8 headless (CPU)
         shell: bash

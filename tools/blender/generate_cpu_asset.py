@@ -43,7 +43,6 @@ def material(name, color, roughness=0.82):
         return existing
     result = bpy.data.materials.new(name=name)
     result.diffuse_color = (*color, 1.0)
-    result.use_nodes = True
     shader = result.node_tree.nodes.get("Principled BSDF")
     if shader:
         shader.inputs["Base Color"].default_value = (*color, 1.0)

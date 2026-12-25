@@ -77,7 +77,7 @@ def inspect_glb_geometry(path: str | Path) -> dict[str, Any]:
             errors.append(f"{label} accessor count must be a positive integer")
             valid = False
         component_type = accessor.get("componentType")
-        if isinstance(component_type, bool) or component_type not in _COMPONENT_TYPES:
+        if isinstance(component_type, bool) or not isinstance(component_type, int) or component_type not in _COMPONENT_TYPES:
             errors.append(f"{label} accessor has an invalid componentType")
             valid = False
         if expected_type is not None and accessor.get("type") != expected_type:

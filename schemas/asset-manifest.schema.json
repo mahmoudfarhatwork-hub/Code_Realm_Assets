@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mahmoudfarhatwork-hub.github.io/Code_Realm_Assets/schemas/asset-manifest.schema.json",
+  "title": "Code Realm Asset Manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "asset_id", "name", "kind", "revision", "primary_file", "source_name",
+    "source_url", "generator_name", "generator_version", "license"
+  ],
+  "properties": {
+    "asset_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{2,79}$"},
+    "name": {"type": "string", "minLength": 1},
+    "kind": {"enum": ["character", "creature", "environment", "building", "vegetation", "prop", "material", "animation", "vfx", "audio"]},
+    "revision": {"type": "integer", "minimum": 1},
+    "primary_file": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?!/)(?!.*\\\\)(?![A-Za-z]:)(?!.*(^|/)\\.\\.?(/|$))(?!.*//).+$"
+    },
+    "source_name": {"type": "string", "minLength": 1},
+    "source_url": {"type": "string", "pattern": "^(https?://|internal://).+"},
+    "generator_name": {"type": "string", "minLength": 1},
+    "generator_version": {"type": "string", "minLength": 1},
+    "content_sha256": {"type": "string", "pattern": "^$|^[a-f0-9]{64}$"},
+    "parent_asset_id": {"type": "string", "pattern": "^$|^[a-z0-9][a-z0-9._-]{2,79}$"},
+    "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "intended_use": {"type": "string"},
+    "godot_target": {"type": "string", "minLength": 1, "default": "4.8"},
+    "metadata": {"type": "object"},
+    "license": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "status", "source_url"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "status": {"enum": ["verified", "unclear", "incompatible", "original"]},
+        "source_url": {"type": "string", "pattern": "^(https?://|internal://).+"},
+        "author": {"type": "string"},
+        "evidence": {"type": "string"},
+        "commercial_use": {"type": ["boolean", "null"]},
+        "redistribution": {"type": ["boolean", "null"]},
+        "modifications": {"type": ["boolean", "null"]}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"status": {"const": "verified"}}, "required": ["status"]},
+          "then": {
+            "required": ["evidence", "commercial_use", "redistribution", "modifications"],
+            "properties": {
+              "evidence": {"minLength": 1},
+              "commercial_use": {"const": true},
+              "redistribution": {"const": true},
+              "modifications": {"const": true}
+            }
+          }
+        },
+        {
+          "if": {"properties": {"status": {"const": "original"}}, "required": ["status"]},
+          "then": {"required": ["evidence"], "properties": {"evidence": {"minLength": 1}}}
+        }
+      ]
+    }
+  }
+}

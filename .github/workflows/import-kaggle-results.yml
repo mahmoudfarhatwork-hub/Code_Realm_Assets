@@ -1,0 +1,111 @@
+name: Import Kaggle Notebook Results
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["setup/**"]
+    paths: [".github/workflows/import-kaggle-results.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  import-results:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+      KAGGLE_KERNEL_REF: ${{ vars.KAGGLE_KERNEL_REF || 'mahmoudgamer929292/notebookb7324d4a74' }}
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: python -m pip install --disable-pip-version-check --no-input "kaggle==2.2.6"
+
+      - name: Resolve Kaggle kernel reference
+        id: kernel
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${KAGGLE_API_TOKEN:-}" ]]; then
+            echo "::error::Missing KAGGLE_API_TOKEN repository secret"
+            exit 1
+          fi
+          ref="${KAGGLE_KERNEL_REF:-}"
+          if [[ -z "$ref" ]]; then
+            owner="${KAGGLE_USERNAME:-}"
+            if [[ -z "$owner" ]]; then
+              owner="$(python - <<'PY'
+          import csv, io, subprocess
+          p = subprocess.run(["kaggle", "kernels", "list", "--mine", "--page-size", "1", "--csv"],
+                             text=True, capture_output=True, check=False)
+          if p.returncode == 0:
+              rows = list(csv.DictReader(io.StringIO(p.stdout)))
+              if rows:
+                  row = rows[0]
+                  ref = next((v for k, v in row.items() if k and k.lower() == "ref" and v), "")
+                  if not ref:
+                      ref = next((v for v in row.values() if v and "/" in v), "")
+                  if "/" in ref:
+                      print(ref.split("/", 1)[0])
+          PY
+          )"
+            fi
+            if [[ -z "$owner" ]]; then
+              echo "::error::Could not discover Kaggle owner; set KAGGLE_USERNAME or KAGGLE_KERNEL_REF"
+              exit 1
+            fi
+            ref="$owner/code-realm-t4-gpu-smoke-test"
+          fi
+          if [[ "$ref" != */* ]]; then
+            echo "::error::KAGGLE_KERNEL_REF must be owner/kernel-slug"
+            exit 1
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "Importing outputs for Kaggle kernel: $ref"
+
+      - name: Download existing Kaggle outputs
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/kaggle-import"
+          kaggle kernels output "${{ steps.kernel.outputs.ref }}" \
+            -p "$RUNNER_TEMP/kaggle-import" --force
+          echo "Downloaded files:"
+          find "$RUNNER_TEMP/kaggle-import" -type f -printf '%P %s bytes\n' | head -200
+          test -n "$(find "$RUNNER_TEMP/kaggle-import" -type f -print -quit)"
+
+      - name: Create import manifest
+        env:
+          KERNEL_REF: ${{ steps.kernel.outputs.ref }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "kaggle-import"
+          files = []
+          for path in sorted(p for p in root.rglob("*") if p.is_file()):
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              files.append({"path": path.relative_to(root).as_posix(),
+                            "size_bytes": path.stat().st_size,
+                            "sha256": digest})
+          manifest = {"source": "Kaggle", "kernel_ref": os.environ["KERNEL_REF"],
+                      "file_count": len(files), "files": files}
+          (root / "github-import-manifest.json").write_text(
+              json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+          print(json.dumps({"kernel_ref": manifest["kernel_ref"],
+                            "file_count": len(files),
+                            "total_bytes": sum(x["size_bytes"] for x in files)}, indent=2))
+          PY
+
+      - name: Upload imported Kaggle results to GitHub Actions
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kaggle-notebook-import
+          path: ${{ runner.temp }}/kaggle-import/
+          if-no-files-found: error
+          retention-days: 30

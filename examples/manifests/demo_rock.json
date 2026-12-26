@@ -1,0 +1,31 @@
+{
+  "asset_id": "demo-forest-rock",
+  "name": "Demo Forest Rock",
+  "kind": "prop",
+  "revision": 1,
+  "primary_file": "archive/raw/demo-forest-rock/r0001/demo-forest-rock.glb",
+  "source_name": "Original CPU procedural test asset",
+  "source_url": "internal://craf-cpu-procedural-demo",
+  "generator_name": "CRAF CPU procedural Blender",
+  "generator_version": "0.3.0",
+  "license": {
+    "name": "Original procedural output",
+    "status": "original",
+    "source_url": "internal://craf-original-procedural-output",
+    "author": "Code Realm Asset Factory",
+    "evidence": "Generated from project-authored procedural geometry code with a recorded deterministic seed."
+  },
+  "parent_asset_id": "",
+  "tags": ["procedural", "rock", "cpu-smoke"],
+  "intended_use": "CPU-only procedural generator smoke test; not a final game asset.",
+  "godot_target": "4.8",
+  "metadata": {
+    "procedural": {
+      "model": "rock",
+      "seed": 42,
+      "scale": 1.0,
+      "detail": 2
+    },
+    "review_note": "Starter blockout geometry. Human review and Godot import are still required."
+  }
+}

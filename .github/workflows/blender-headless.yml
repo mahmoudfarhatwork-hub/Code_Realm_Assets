@@ -1,0 +1,368 @@
+name: Blender CPU Production Smoke Test
+
+on:
+  push:
+    branches: [main, "setup/**", "batch/**", "feature/**", "factory/**"]
+    paths:
+      - ".github/workflows/blender-headless.yml"
+      - "factory/**"
+      - "tools/blender/**"
+      - "examples/manifests/**"
+      - "pyproject.toml"
+  pull_request:
+    branches: [main]
+    paths:
+      - ".github/workflows/blender-headless.yml"
+      - "factory/**"
+      - "tools/blender/**"
+      - "examples/manifests/**"
+      - "pyproject.toml"
+  workflow_dispatch:
+    inputs:
+      blend_path:
+        description: Optional repository-relative .blend file for additional validation
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: blender-cpu-smoke-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  blender-cpu-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 55
+    env:
+      BLENDER_VERSION: "5.2.5"
+      OMP_NUM_THREADS: "2"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install CPU pipeline dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev,images]"
+      - name: Download official Blender LTS archive and verify SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://download.blender.org/release/Blender5.2"
+          archive="blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          curl --fail --location --retry 3 "$base/$archive" --output /tmp/blender.tar.xz
+          curl --fail --location --retry 3 "$base/blender-${BLENDER_VERSION}.sha256" --output /tmp/blender.sha256
+          expected="$(awk -v file="$archive" '$2 ~ file {print $1; exit}' /tmp/blender.sha256)"
+          actual="$(sha256sum /tmp/blender.tar.xz | awk '{print $1}')"
+          test -n "$expected" && test "$expected" = "$actual"
+          mkdir -p "$HOME/blender"
+          tar -xJf /tmp/blender.tar.xz -C "$HOME/blender" --strip-components=1
+          echo "$HOME/blender" >> "$GITHUB_PATH"
+      - name: Verify Blender build and glTF exporter
+        run: blender --background --disable-autoexec --python tools/blender/doctor.py
+      - name: Generate all CPU candidates and continue after item failures
+        shell: bash
+        run: |
+          set -euo pipefail
+          batch_id="cpu-smoke-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          set +e
+          python tools/run_cpu_batch.py \
+            --blender "$HOME/blender/blender" \
+            --batch-id "$batch_id" \
+            --no-capture \
+            --no-archive
+          batch_exit=$?
+          set -e
+          report="reports/batches/$batch_id.json"
+          test -s "$report"
+          raw_count="$(find archive/raw -type f -path '*/r0001/*.glb' | wc -l)"
+          echo "CRAF_BATCH_ID=$batch_id" >> "$GITHUB_ENV"
+          echo "CRAF_BATCH_EXIT_CODE=$batch_exit" >> "$GITHUB_ENV"
+          echo "CRAF_RAW_ASSET_COUNT=$raw_count" >> "$GITHUB_ENV"
+          echo "CPU_BATCH_RESULT | batch=$batch_id | raw_outputs=$raw_count | exit=$batch_exit"
+      - name: Verify generated GLB and registry state
+        run: |
+          set -euo pipefail
+          python -m factory.cli verify-glb archive/raw/demo-forest-rock/r0001/demo-forest-rock.glb
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          registry = json.loads(Path("registry/assets.json").read_text(encoding="utf-8"))
+          entry = registry["assets"]["demo-forest-rock"][0]
+          assert entry["status"] == "passed", entry["status"]
+          assert entry["manifest"]["content_sha256"]
+          print("CPU procedural rock passed intake, GLB inspection, and SHA-256 verification.")
+          PY
+      - name: Render CPU-only four-view capture for every preserved raw model
+        shell: bash
+        run: |
+          set -euo pipefail
+          capture_count=0
+          capture_failures=0
+          while IFS= read -r input; do
+            asset_id="$(basename "$(dirname "$(dirname "$input")")")"
+            capture_dir="archive/captures/cpu-smoke-$asset_id"
+            echo "::group::CPU evidence capture: $asset_id"
+            if python -m factory.cli capture-blender \
+              --input "$input" \
+              --output-dir "$capture_dir" \
+              --resolution 384 \
+              --blender "$HOME/blender/blender" &&
+              test -s "$capture_dir/front.png" &&
+              test -s "$capture_dir/front_right.png" &&
+              test -s "$capture_dir/right.png" &&
+              test -s "$capture_dir/back.png" &&
+              python - "$capture_dir/capture.json" "$asset_id" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+
+          report = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+          assert report["render_engine"] == "CYCLES", report
+          assert report["render_device"] == "CPU", report
+          assert len(report["views"]) == 4, report
+          print(f"CAPTURE_OK | {sys.argv[2]} | views=4 | resolution=384x384 | engine=Cycles CPU")
+          PY
+            then
+              capture_count=$((capture_count + 1))
+            else
+              capture_failures=$((capture_failures + 1))
+              echo "::warning::CAPTURE_FAILED | $asset_id | raw source remains preserved"
+            fi
+            echo "::endgroup::"
+          done < <(find archive/raw -type f -path '*/r0001/*.glb' | sort)
+          echo "CRAF_CAPTURE_COUNT=$capture_count" >> "$GITHUB_ENV"
+          echo "CRAF_CAPTURE_FAILURES=$capture_failures" >> "$GITHUB_ENV"
+          echo "CPU_CAPTURE_RESULT | successful=$capture_count | failures=$capture_failures"
+
+      - name: Create a verified immutable batch snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m factory.cli archive-snapshot \
+            --output "archive/packages/$CRAF_BATCH_ID.zip" \
+            --label "$CRAF_BATCH_ID"
+          test -s "archive/packages/$CRAF_BATCH_ID.zip"
+
+      - name: Upload temporary CPU batch snapshot (not permanent remote retention)
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CRAF-CPU-Batch-Snapshot
+          path: archive/packages/${{ env.CRAF_BATCH_ID }}.zip
+          if-no-files-found: error
+          retention-days: 1
+
+      - name: Upload temporary CPU preview evidence (not a permanent archive)
+        if: ${{ env.CRAF_CAPTURE_COUNT != '0' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: CRAF-CPU-Preview-Evidence
+          path: archive/captures/cpu-smoke-*/
+          if-no-files-found: warn
+          retention-days: 1
+
+      - name: Import every generated GLB in Godot 4.8 headless (CPU)
+        shell: bash
+        run: |
+          set -euo pipefail
+          godot_url="https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          godot_sha256="df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+          curl --fail --location --retry 3 "$godot_url" --output /tmp/godot-4.8.zip
+          printf '%s  %s\n' "$godot_sha256" /tmp/godot-4.8.zip | sha256sum --check -
+          mkdir -p "$HOME/godot-4.8"
+          unzip -q /tmp/godot-4.8.zip -d "$HOME/godot-4.8"
+          godot_bin="$HOME/godot-4.8/Godot_v4.8-stable_linux.x86_64"
+          test -f "$godot_bin"
+          chmod +x "$godot_bin"
+          echo "GODOT_BIN=$godot_bin" >> "$GITHUB_ENV"
+          "$godot_bin" --version
+
+          project_dir="$RUNNER_TEMP/craf-godot-import"
+          mkdir -p "$project_dir/assets"
+          cp archive/raw/*/r0001/*.glb "$project_dir/assets/"
+          asset_count="$(find "$project_dir/assets" -maxdepth 1 -type f -name '*.glb' | wc -l)"
+          test "$asset_count" -eq "$CRAF_RAW_ASSET_COUNT"
+          test "$asset_count" -gt 0
+
+          cat > "$project_dir/project.godot" <<'EOF'
+          config_version=5
+
+          [application]
+          config/name="CRAF Godot Import Smoke"
+
+          [rendering]
+          renderer/rendering_method="gl_compatibility"
+          EOF
+
+          cat > "$project_dir/asset_import_smoke.gd" <<'EOF'
+          extends SceneTree
+
+          func _initialize() -> void:
+              call_deferred("_verify_assets")
+
+          func _verify_assets() -> void:
+              var directory := DirAccess.open("res://assets")
+              if directory == null:
+                  push_error("Could not open res://assets")
+                  quit(1)
+                  return
+
+              var files := directory.get_files()
+              files.sort()
+              var checked := 0
+
+              for file_name in files:
+                  if file_name.get_extension().to_lower() != "glb":
+                      continue
+
+                  var resource_path := "res://assets/" + file_name
+                  var resource := ResourceLoader.load(resource_path)
+                  if resource == null:
+                      push_error("Godot failed to import/load: " + file_name)
+                      quit(1)
+                      return
+
+                  var packed_scene := resource as PackedScene
+                  if packed_scene == null:
+                      push_error("Imported GLB is not a PackedScene: " + file_name)
+                      quit(1)
+                      return
+
+                  var instance := packed_scene.instantiate()
+                  if instance == null:
+                      push_error("Could not instantiate imported GLB: " + file_name)
+                      quit(1)
+                      return
+
+                  var mesh_nodes := instance.find_children("*", "MeshInstance3D", true, false)
+                  if mesh_nodes.is_empty():
+                      push_error("Imported GLB has no MeshInstance3D nodes: " + file_name)
+                      instance.free()
+                      quit(1)
+                      return
+
+                  print("GODOT_ASSET_OK ", file_name, " mesh_nodes=", mesh_nodes.size())
+                  instance.free()
+                  checked += 1
+
+              if checked != 9:
+                  push_error("Expected 9 imported GLBs; found " + str(checked))
+                  quit(1)
+                  return
+
+              print("GODOT_IMPORT_SMOKE_SUCCESS count=", checked)
+              quit(0)
+          EOF
+
+          "$godot_bin" --headless --editor --path "$project_dir" --import --quit
+          "$godot_bin" --headless --path "$project_dir" --script res://asset_import_smoke.gd
+
+      - name: Test generated candidates inside the actual Code Realm project
+        shell: bash
+        run: |
+          set -euo pipefail
+          game_repo="$(python -c 'import json; print(json.load(open("config/game-integration.json", encoding="utf-8"))["repository"])')"
+          game_ref="$(python -c 'import json; print(json.load(open("config/game-integration.json", encoding="utf-8"))["source_commit"])')"
+          test "$game_repo" = "mahmoudfarhatwork-hub/Code_Realm"
+          [[ "$game_ref" =~ ^[0-9a-f]{40,64}$ ]]
+
+          archive="$RUNNER_TEMP/code-realm-project.zip"
+          extract="$RUNNER_TEMP/code-realm-project"
+          mkdir -p "$extract"
+          curl --fail --location --retry 3 "https://codeload.github.com/$game_repo/zip/$game_ref" --output "$archive"
+          unzip -q "$archive" -d "$extract"
+          project_root="$(find "$extract" -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$project_root"
+          test -f "$project_root/project.godot"
+          test -f "$project_root/tests/asset_import_validation.gd"
+
+          candidate_dir="$project_root/assets/models/factory_candidates"
+          mkdir -p "$candidate_dir"
+          cp archive/raw/*/r0001/*.glb "$candidate_dir/"
+          candidate_count="$(find "$candidate_dir" -maxdepth 1 -type f -name '*.glb' | wc -l)"
+          test "$candidate_count" -eq 9
+
+          limbo_archive="$RUNNER_TEMP/limboai-gdextension-4.8.zip"
+          curl --fail --location --retry 3 \
+            "https://github.com/limbonaut/limboai/releases/download/v1.9.0/limboai%2Bv1.9.0.gdextension-4.8.zip" \
+            --output "$limbo_archive"
+          echo "c518d61e2d9e4e8a1224eb2f92181af6ad3f4f407948db5b584e9c1cc435da53  $limbo_archive" | sha256sum --check -
+          python3 - "$limbo_archive" "$project_root" <<'PY'
+          import pathlib
+          import sys
+          import zipfile
+
+          archive_path = pathlib.Path(sys.argv[1])
+          project_root = pathlib.Path(sys.argv[2])
+          required = (
+              "liblimboai.linux.editor.x86_64.so",
+              "liblimboai.linux.template_release.x86_64.so",
+          )
+          destination = project_root / "addons" / "limboai" / "bin"
+          destination.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive_path) as archive:
+              names = archive.namelist()
+              for filename in required:
+                  matches = [name for name in names if pathlib.PurePosixPath(name).name == filename]
+                  if len(matches) != 1:
+                      raise SystemExit(f"Expected exactly one {filename}; found {len(matches)}")
+                  data = archive.read(matches[0])
+                  if not data.startswith(b"\x7fELF"):
+                      raise SystemExit(f"{filename} is not an ELF shared library")
+                  (destination / filename).write_bytes(data)
+          PY
+
+          import_output="$("$GODOT_BIN" --headless --editor --path "$project_root" --import --quit 2>&1)" || {
+            printf '%s\\n' "$import_output"
+            exit 1
+          }
+          printf '%s\\n' "$import_output"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed to load script' <<< "$import_output"; then
+            echo "Actual Code Realm project import reported script/parser errors." >&2
+            exit 1
+          fi
+
+          test_output="$("$GODOT_BIN" --headless --path "$project_root" --script res://tests/asset_import_validation.gd --quit-after 2400 2>&1)" || {
+            printf '%s\\n' "$test_output"
+            exit 1
+          }
+          printf '%s\\n' "$test_output"
+          grep -Eq "ASSET_IMPORT_RESULT \\| files=100 \\| loaded=100 \\| mesh_nodes=[0-9]+ \\| surfaces=[0-9]+ \\| failed=0" <<< "$test_output"
+
+      - name: Enforce aggregate batch, capture, and engine gates after preserving diagnostics
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          failed=0
+          if [[ "${CRAF_BATCH_EXIT_CODE:-1}" != "0" ]]; then
+            echo "::error::One or more CPU asset candidates failed generation or inspection."
+            failed=1
+          fi
+          if [[ "${CRAF_RAW_ASSET_COUNT:-0}" != "9" ]]; then
+            echo "::error::Expected nine starter assets; got ${CRAF_RAW_ASSET_COUNT:-0}."
+            failed=1
+          fi
+          if [[ "${CRAF_CAPTURE_FAILURES:-8}" != "0" ]]; then
+            echo "::error::One or more preview captures failed; see the preserved batch snapshot."
+            failed=1
+          fi
+          if [[ "$failed" -ne 0 ]]; then exit 1; fi
+
+      - name: Validate optional supplied scene
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.blend_path != '' }}
+        shell: bash
+        env:
+          BLEND_PATH: ${{ inputs.blend_path }}
+        run: |
+          set -euo pipefail
+          test -f "$BLEND_PATH"
+          blender --background --disable-autoexec "$BLEND_PATH" --python tools/blender/validate_scene.py

@@ -1,0 +1,172 @@
+name: Kaggle T4 x2 Blender GPU Smoke Test
+
+on:
+  push:
+    branches: ["setup/**"]
+    paths: [".github/workflows/kaggle-t4-gpu.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kaggle-t4-smoke-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  gpu-smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+      KAGGLE_USERNAME: ${{ vars.KAGGLE_USERNAME }}
+
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97
+        with:
+          python-version: "3.12"
+
+      - name: Install Kaggle CLI
+        run: |
+          python -m pip install --disable-pip-version-check --no-input "kaggle==2.2.6"
+          kaggle --version
+
+      - name: Authenticate and discover account
+        id: account
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -z "${KAGGLE_API_TOKEN:-}" ]]; then
+            echo "::error::Missing repository secret KAGGLE_API_TOKEN"
+            exit 1
+          fi
+          python - <<'PY'
+          import csv, io, os, subprocess, sys
+          result = subprocess.run(
+              ["kaggle", "kernels", "list", "--mine", "--page-size", "1", "--csv"],
+              text=True, capture_output=True, check=False,
+          )
+          username = os.environ.get("KAGGLE_USERNAME", "").strip()
+          if result.returncode == 0:
+              rows = list(csv.DictReader(io.StringIO(result.stdout)))
+              if rows:
+                  row = rows[0]
+                  ref = next((v for k, v in row.items() if k and k.lower() == "ref" and v), "")
+                  if not ref:
+                      ref = next((v for v in row.values() if v and "/" in v), "")
+                  if "/" in ref:
+                      username = ref.split("/", 1)[0]
+          if not username:
+              raise SystemExit("Could not discover Kaggle owner. Add repository variable KAGGLE_USERNAME.")
+          if not all(c.isalnum() or c in "-_" for c in username):
+              raise SystemExit("Unexpected Kaggle username format.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+              f.write("username=" + username + "\n")
+          print("Kaggle account authenticated; owner slug discovered:", username)
+          PY
+
+      - name: Prepare private GPU kernel metadata
+        env:
+          KAGGLE_USERNAME: ${{ steps.account.outputs.username }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          data = {
+              "id": os.environ["KAGGLE_USERNAME"] + "/code-realm-t4-gpu-smoke-test",
+              "title": "Code Realm T4 GPU Smoke Test",
+              "code_file": "kaggle_t4_worker.ipynb",
+              "language": "python",
+              "kernel_type": "notebook",
+              "is_private": "true",
+              "enable_gpu": "true",
+              "enable_internet": "true",
+              "machine_shape": "NvidiaTeslaT4",
+              "dataset_sources": [],
+              "competition_sources": [],
+              "kernel_sources": [],
+              "model_sources": [],
+          }
+          Path("notebooks/kaggle_t4_worker/kernel-metadata.json").write_text(
+              json.dumps(data, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
+      - name: Push notebook and request T4 x2
+        run: |
+          set -euo pipefail
+          kaggle kernels push -p notebooks/kaggle_t4_worker --accelerator NvidiaTeslaT4 --timeout 3600
+
+      - name: Wait for Kaggle completion
+        env:
+          KAGGLE_USERNAME: ${{ steps.account.outputs.username }}
+        run: |
+          python - "${KAGGLE_USERNAME}/code-realm-t4-gpu-smoke-test" <<'PY'
+          import subprocess, sys, time
+          ref = sys.argv[1]
+          for attempt in range(90):
+              p = subprocess.run(["kaggle", "kernels", "status", ref], text=True, capture_output=True)
+              text = (p.stdout + "\n" + p.stderr).strip()
+              print(f"[{attempt+1}/90] {text}", flush=True)
+              if p.returncode:
+                  raise SystemExit("Kaggle status request failed.")
+              lowered = text.lower()
+              if any(word in lowered for word in ("failed", "failure", "error", "cancelled", "canceled")):
+                  raise SystemExit("Kaggle run failed.")
+              if any(word in lowered for word in ("complete", "completed", "success", "successful")):
+                  break
+              time.sleep(60)
+          else:
+              raise SystemExit("Kaggle run did not finish within 90 minutes.")
+          PY
+
+      - name: Download Kaggle outputs
+        env:
+          KAGGLE_USERNAME: ${{ steps.account.outputs.username }}
+        run: |
+          mkdir -p "${RUNNER_TEMP}/kaggle-t4-output"
+          kaggle kernels output "${KAGGLE_USERNAME}/code-realm-t4-gpu-smoke-test" \
+            -p "${RUNNER_TEMP}/kaggle-t4-output" --force
+
+      - name: Validate T4 x2 and Blender GPU render
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"]) / "kaggle-t4-output"
+          paths = list(root.rglob("craf_t4_report.json"))
+          if not paths:
+              raise SystemExit("Missing craf_t4_report.json in Kaggle output.")
+          report = json.loads(paths[0].read_text())
+          devices = report.get("gpu_devices", [])
+          assert len(devices) == 2 and all("T4" in x.get("name", "") for x in devices), devices
+          cuda = report.get("torch", {})
+          assert cuda.get("cuda_available") and cuda.get("device_count", 0) >= 2, cuda
+          assert len(cuda.get("devices", [])) == 2, cuda
+          blender = report.get("blender", {}).get("gpu_render", {})
+          assert blender.get("success") and blender.get("render_engine") == "CYCLES", blender
+          assert blender.get("compute_backend") == "CUDA" and blender.get("scene_device") == "GPU", blender
+          assert len(blender.get("cycles_devices", [])) >= 2, blender
+          images = list(root.rglob("craf_t4_blender_gpu.png"))
+          assert images and images[0].stat().st_size > 100, "Missing Blender GPU render"
+          print(json.dumps({
+              "result": "PASS",
+              "GPUs": [x["name"] for x in devices],
+              "Blender": blender.get("blender_version"),
+              "Cycles GPUs": [x["name"] for x in blender["cycles_devices"]],
+              "render_bytes": images[0].stat().st_size,
+          }, indent=2))
+          PY
+
+      - name: Upload smoke-test evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: kaggle-t4-x2-blender-gpu-smoke
+          path: ${{ runner.temp }}/kaggle-t4-output/
+          if-no-files-found: warn
+          retention-days: 3

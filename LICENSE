@@ -1,0 +1,10 @@
+Copyright (c) 2026 Code Realm contributors.
+
+This repository contains project-specific automation, schemas, scripts, and documentation.
+Unless a file states otherwise, all rights are reserved. No license to redistribute, relicense,
+commercially exploit, or create derivative distributions of this repository is granted by this
+notice. This notice does not change the license of third-party tools, libraries, models, datasets,
+or assets referenced by the project. Each third-party component retains its own license.
+
+Before the repository is made private or distributed, the repository owner should review and
+replace this notice with the intended project license policy.

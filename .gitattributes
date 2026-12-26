@@ -1,0 +1,19 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.blend binary
+*.glb binary
+*.gltf text
+*.fbx binary
+*.obj text
+*.mtl text
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.exr binary
+*.wav binary
+*.ogg binary
+*.mp3 binary
+*.mp4 binary

@@ -1,0 +1,11 @@
+{
+  "kind": "audio",
+  "weights": {
+    "clarity": 20,
+    "loop_quality": 15,
+    "normalization": 15,
+    "technical_format": 15,
+    "license_and_provenance": 20,
+    "in_game_fit": 15
+  }
+}

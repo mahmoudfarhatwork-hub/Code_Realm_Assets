@@ -1,0 +1,11 @@
+{
+  "kind": "vfx",
+  "weights": {
+    "visual_quality": 20,
+    "performance": 20,
+    "godot_compatibility": 15,
+    "overdraw": 15,
+    "timing_and_collision": 15,
+    "visual_consistency": 15
+  }
+}

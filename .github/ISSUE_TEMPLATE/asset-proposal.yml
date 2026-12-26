@@ -1,0 +1,34 @@
+name: Asset proposal
+description: Propose a new asset or asset batch.
+title: "[ASSET] "
+labels: ["asset-proposal"]
+body:
+  - type: input
+    id: asset_type
+    attributes:
+      label: Asset category
+      placeholder: character / creature / environment / building / prop / material / animation / VFX / audio
+    validations:
+      required: true
+  - type: textarea
+    id: requirements
+    attributes:
+      label: Requirements and intended in-game use
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Proposed source, generator, or reference URL
+  - type: input
+    id: license
+    attributes:
+      label: Exact license and source evidence
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+    validations:
+      required: true

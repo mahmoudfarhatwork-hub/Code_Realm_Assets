@@ -1,0 +1,31 @@
+{
+  "asset_id": "demo-stone-marker",
+  "name": "Demo Stone Marker",
+  "kind": "prop",
+  "revision": 1,
+  "primary_file": "archive/raw/demo-stone-marker/r0001/stone_marker.glb",
+  "source_name": "Original procedural test asset",
+  "source_url": "internal://original-test-asset",
+  "generator_name": "Blender manual test scene",
+  "generator_version": "5.2.5",
+  "license": {
+    "name": "Original project test content",
+    "status": "original",
+    "source_url": "internal://original-test-asset",
+    "author": "Code Realm contributors",
+    "evidence": "Created from scratch for pipeline testing",
+    "commercial_use": true,
+    "redistribution": false,
+    "modifications": true
+  },
+  "content_sha256": "",
+  "parent_asset_id": "",
+  "tags": ["example", "pipeline-test"],
+  "intended_use": "Validate the asset-manifest pipeline; not a production game asset.",
+  "godot_target": "4.8",
+  "metadata": {
+    "units": "meters",
+    "up_axis": "Y",
+    "forward_axis": "-Z"
+  }
+}

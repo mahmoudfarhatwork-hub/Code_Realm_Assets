@@ -40,7 +40,24 @@ jobs:
           if [[ -z "$ref" ]]; then
             owner="${KAGGLE_USERNAME:-}"
             if [[ -z "$owner" ]]; then
-              echo "::error::Set repository variable KAGGLE_USERNAME or KAGGLE_KERNEL_REF"
+              owner="$(python - <<'PY'
+          import csv, io, subprocess
+          p = subprocess.run(["kaggle", "kernels", "list", "--mine", "--page-size", "1", "--csv"],
+                             text=True, capture_output=True, check=False)
+          if p.returncode == 0:
+              rows = list(csv.DictReader(io.StringIO(p.stdout)))
+              if rows:
+                  row = rows[0]
+                  ref = next((v for k, v in row.items() if k and k.lower() == "ref" and v), "")
+                  if not ref:
+                      ref = next((v for v in row.values() if v and "/" in v), "")
+                  if "/" in ref:
+                      print(ref.split("/", 1)[0])
+          PY
+          )"
+            fi
+            if [[ -z "$owner" ]]; then
+              echo "::error::Could not discover Kaggle owner; set KAGGLE_USERNAME or KAGGLE_KERNEL_REF"
               exit 1
             fi
             ref="$owner/code-realm-t4-gpu-smoke-test"

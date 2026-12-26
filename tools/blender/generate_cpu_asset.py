@@ -20,7 +20,7 @@ def parse_args():
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", required=True, choices=[
-        "rock", "crate", "marker", "tree", "bush", "grass", "building_module", "terrain_chunk",
+        "rock", "crate", "marker", "barrel", "tree", "bush", "grass", "building_module", "terrain_chunk",
     ])
     parser.add_argument("--seed", type=int, default=1)
     parser.add_argument("--scale", type=float, default=1.0)
@@ -127,6 +127,26 @@ def build_crate(rng, scale, mats):
             add_cube("Crate_Side_Rail", (x, 0, z), (beam, size, beam), mats["wood_light"])
     add_cube("Crate_Top_Inset", (0, 0, size + 0.012 * scale),
              (size * 0.72, size * 0.72, 0.025 * scale), mats["wood_dark"])
+
+
+def build_barrel(scale, mats):
+    """Create a compact wooden barrel with two metal hoops and a lid."""
+    s = scale
+    add_cylinder("Barrel_Body", (0, 0, 0.47 * s), 0.42 * s,
+                 0.88 * s, mats["wood"], vertices=16, radius_top=0.36 * s)
+    add_cylinder("Barrel_Lid", (0, 0, 0.93 * s), 0.36 * s,
+                 0.06 * s, mats["wood_light"], vertices=16)
+    for index, z in enumerate((0.24, 0.72)):
+        bpy.ops.mesh.primitive_torus_add(
+            major_segments=24,
+            minor_segments=8,
+            location=(0, 0, z * s),
+            major_radius=0.395 * s,
+            minor_radius=0.028 * s,
+        )
+        hoop = bpy.context.object
+        hoop.name = f"Barrel_Metal_Hoop_{index + 1}"
+        attach_material(hoop, mats["metal"])
 
 
 def build_marker(scale, mats):
@@ -262,6 +282,7 @@ def make_materials():
         "plaster": material("CRAF_Plaster", (0.68, 0.58, 0.43)),
         "glass": material("CRAF_Glass", (0.12, 0.34, 0.46), roughness=0.25),
         "gold": material("CRAF_Gold", (0.62, 0.43, 0.12)),
+        "metal": material("CRAF_Metal", (0.22, 0.24, 0.26), roughness=0.48),
         "rock": material("CRAF_Terrain_Rock", (0.38, 0.37, 0.33)),
     }
 
@@ -284,6 +305,7 @@ def main():
         "rock": lambda: build_rock(rng, args.scale, args.detail, mats),
         "crate": lambda: build_crate(rng, args.scale, mats),
         "marker": lambda: build_marker(args.scale, mats),
+        "barrel": lambda: build_barrel(args.scale, mats),
         "tree": lambda: build_tree(rng, args.scale, args.detail, mats),
         "bush": lambda: build_bush(rng, args.scale, args.detail, mats),
         "grass": lambda: build_grass(rng, args.scale, args.detail, mats),

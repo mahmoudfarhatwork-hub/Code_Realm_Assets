@@ -11,7 +11,7 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 - A working intake → inspect → human review → approved ZIP export flow.
 - Structural GLB v2 inspection plus geometry QA (mesh/primitive counts, vertices, triangles, attribute coverage, material references, and accessor bounds), safe repository path resolution, and failed-output preservation.
 - A persistent file-per-job queue with explicit transitions, checkpoints, and a bounded retry count.
-- CPU-only procedural Blender geometry for eight static starter models: rock, crate, marker, tree, bush, grass clump, building module, and terrain chunk.
+- CPU-only procedural Blender geometry for nine static starter models: rock, crate, marker, tree, bush, grass clump, building module, and terrain chunk.
 - Blender headless diagnostics, GLB export, scene checks, and standardized four-view evidence capture using Cycles CPU.
 - An automated Kaggle T4 x2 smoke-test notebook: verifies both NVIDIA devices, executes CUDA work on each, and tests a Cycles CUDA render in Blender. Production asset-generation adapters remain gated for separate license and quality review.
 - GitHub Actions CI for Python tests, linting, manifest checks, Blender CPU generation/capture, Godot 4.8 headless GLB import, and the Kaggle worker contract.
@@ -64,7 +64,7 @@ python -m factory.cli generate-procedural examples/manifests/demo_rock.json --bl
 
 A manifest selects its model, seed, scale, and detail under metadata.procedural. Generated GLBs pass through raw preservation, SHA-256 registration, automatic inspection, and evidence capture. A successful inspection moves the asset only to passed; it never auto-approves. Human visual review and Godot import remain mandatory.
 
-The automatic Blender/Godot workflow generates every supported starter model, validates the GLBs, renders four evidence views with Cycles CPU, and imports all eight generated GLBs in a clean Godot 4.8 headless project. This smoke test verifies basic engine importability; it does not certify that blockout geometry is final game art or that the assets work in the actual Code Realm scenes.
+The automatic Blender/Godot workflow generates every supported starter model, validates the GLBs, renders four evidence views with Cycles CPU, and imports all nine generated GLBs in a clean Godot 4.8 headless project. This smoke test verifies basic engine importability; it does not certify that blockout geometry is final game art or that the assets work in the actual Code Realm scenes.
 
 ## Asset lifecycle
 
@@ -173,7 +173,7 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 
 ## Important limitations — not yet production generation
 
-1. The procedural generator creates simple static starter geometry for eight model variants, not final high-quality game art. It does not generate humanoids, animals, complex creatures, finished modular worlds, or production-ready environments.
+1. The procedural generator creates simple static starter geometry for nine model variants, not final high-quality game art. It does not generate humanoids, animals, complex creatures, finished modular worlds, or production-ready environments.
 2. Automatic character rigging, skinning, retargeting, animation synthesis, foot-contact correction, and deformation QA are not implemented.
 3. CI confirms basic import/instantiation of the generated static GLBs in a clean Godot 4.8 headless project. Import into the actual Code Realm project, scene/material compatibility, gameplay behavior, navigation/collision, and performance testing remain mandatory release gates.
 4. Non-GLB extensions are checked against a category allowlist; their full native file semantics are not yet deeply validated by the Python inspector.

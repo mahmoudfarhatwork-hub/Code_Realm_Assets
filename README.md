@@ -13,7 +13,7 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 - A persistent file-per-job queue with explicit transitions, checkpoints, and a bounded retry count.
 - CPU-only procedural Blender geometry for eight static starter models: rock, crate, marker, tree, bush, grass clump, building module, and terrain chunk.
 - Blender headless diagnostics, GLB export, scene checks, and standardized four-view evidence capture using Cycles CPU.
-- A manual Kaggle environment probe that does not require a GPU and does not run an unreviewed generator.
+- An automated Kaggle T4 x2 smoke-test notebook: verifies both NVIDIA devices, executes CUDA work on each, and tests a Cycles CUDA render in Blender. Production asset-generation adapters remain gated for separate license and quality review.
 - GitHub Actions CI for Python tests, linting, manifest checks, Blender CPU generation/capture, Godot 4.8 headless GLB import, and the Kaggle worker contract.
 
 ## Verified target versions
@@ -24,7 +24,7 @@ A free-first, auditable asset-intake, inspection, review, and release foundation
 | Blender | 5.2.5 LTS | Pinned and checksum-verified in the CPU smoke workflow. |
 | Godot | 4.8 stable | Matches the current Code Realm project target. |
 | Interchange | glTF 2.0 / GLB | Primary format for 3D runtime assets. |
-| GPU worker | Deferred / disabled | No GPU quota or accelerator is required for current CPU tasks. |
+| GPU smoke worker | T4 x2 validation enabled | Optional smoke test requests Kaggle's `NvidiaTeslaT4`; runtime availability and account quota are controlled by Kaggle. Production generation remains gated. |
 
 The Blender pin is intentionally the 5.2 LTS line, not the newest non-LTS series. Re-check the official release references in `docs/FREE_RESOURCE_RESEARCH.md` before changing it.
 
@@ -169,7 +169,7 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 - Large `.blend`, GLB, texture, render, and video files should not be placed in ordinary Git history. The current package does not select a permanent remote storage provider; do not pretend Actions artifacts are permanent storage.
 - Raw, failed, rejected, revision, and capture archives are ignored by Git by default. They remain in the working storage location until an external archive provider is selected and verified.
 - CI artifacts are temporary handoff/debugging outputs only.
-- No Hugging Face, paid service, trial, card, or GPU quota is required by this package.
+- No Hugging Face, paid service, trial, or card is required by the CPU pipeline. The optional Kaggle T4 x2 smoke test uses Kaggle's account-level free GPU availability/quota and may queue or fail when capacity is unavailable.
 
 ## Important limitations — not yet production generation
 
@@ -200,6 +200,6 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 - `docs/SECURITY.md` — repository and worker security rules.
 - `docs/RESOURCE_POLICY.md` — free-only compute boundaries.
 - `docs/GODOT_INTEGRATION.md` — game import/runtime contract.
-- `docs/KAGGLE_WORKER.md` — optional GPU worker contract.
+- `docs/KAGGLE_WORKER.md` — automated Kaggle T4 x2 smoke test, GPU verification, artifact handoff, and production-worker limitations.
 - `docs/FREE_RESOURCE_RESEARCH.md` — official version/resource links and verification date.
 - `docs/UPLOAD_AND_REVIEW.md` — initial upload, repository protection, first-run, and later audit checklist.

@@ -17,7 +17,7 @@ from .storage import preserve_revision
 
 
 CPU_MODELS: dict[AssetKind, set[str]] = {
-    AssetKind.PROP: {"rock", "crate", "marker"},
+    AssetKind.PROP: {"rock", "crate", "marker", "barrel"},
     AssetKind.VEGETATION: {"tree", "bush", "grass"},
     AssetKind.BUILDING: {"building_module"},
     AssetKind.ENVIRONMENT: {"terrain_chunk"},

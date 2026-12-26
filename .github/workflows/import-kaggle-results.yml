@@ -59,7 +59,7 @@ jobs:
           kaggle kernels output "${{ steps.kernel.outputs.ref }}" \
             -p "$RUNNER_TEMP/kaggle-import" --force
           echo "Downloaded files:"
-          find "$RUNNER_TEMP/kaggle-import" -type f -printf '%P %s bytes\\n' | head -200
+          find "$RUNNER_TEMP/kaggle-import" -type f -printf '%P %s bytes\n' | head -200
           test -n "$(find "$RUNNER_TEMP/kaggle-import" -type f -print -quit)"
 
       - name: Create import manifest
@@ -79,7 +79,7 @@ jobs:
           manifest = {"source": "Kaggle", "kernel_ref": os.environ["KERNEL_REF"],
                       "file_count": len(files), "files": files}
           (root / "github-import-manifest.json").write_text(
-              json.dumps(manifest, indent=2) + "\\n", encoding="utf-8")
+              json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
           print(json.dumps({"kernel_ref": manifest["kernel_ref"],
                             "file_count": len(files),
                             "total_bytes": sum(x["size_bytes"] for x in files)}, indent=2))

@@ -41,7 +41,7 @@ A correction produces a new revision. The original file, failed version, and rev
 - **Registry:** append-only revisions, recorded state transitions, timestamped history.
 - **Storage:** local preservation with hash verification and immutable destination creation. Remote archive adapters remain disabled until free quota, retention, legal terms, and recovery are verified.
 - **Queue:** file-per-job state, checkpoint pointer, attempt ceiling, and validated transitions.
-- **Procedural generator:** project-authored CPU geometry is enabled for eight static starter models only. It is not an AI generator and does not produce characters, rigged creatures, or finished game environments.
+- **Procedural generator:** project-authored CPU geometry is enabled for nine static starter models only. It is not an AI generator and does not produce characters, rigged creatures, or finished game environments.
 - **Adapters:** provider-neutral model/provider interfaces remain blocked until source/model/data rights are reviewed.
 - **Inspection:** strict model/schema checks, structural GLB checks, category extension allowlists, checksums, captures, and human review.
 - **Release:** latest approved assets only; generated ZIP includes a release index and SHA256SUMS.

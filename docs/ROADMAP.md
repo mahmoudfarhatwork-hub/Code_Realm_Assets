@@ -9,9 +9,9 @@
 - [x] Intake → inspect → request human review → approve/reject → approved ZIP export.
 - [x] GLB v2 structural inspection and per-run JSON reports.
 - [x] File-based resumable job state with checkpoint metadata and bounded attempts.
-- [x] CPU-only procedural static starter generator for eight model variants.
+- [x] CPU-only procedural static starter generator for nine model variants.
 - [x] Blender headless CPU capture/export/scene-validation scripts.
-- [x] Godot 4.8 headless smoke import and instantiation test for all eight generated GLBs.
+- [x] Godot 4.8 headless smoke import and instantiation test for all nine generated GLBs.
 - [x] CI matrix for Python 3.11/3.12/3.13 and CPU-only Kaggle contract.
 - [x] Verify Python 3.11/3.12/3.13, Blender CPU generation/capture, Godot 4.8 headless import, and Kaggle CPU contract workflows on the live PR.
 - [ ] Configure repository rulesets/branch protection and verify them in GitHub settings.

@@ -1,0 +1,189 @@
+name: Audit Kaggle Output
+
+on:
+  push:
+    branches: ["setup/import-foundation-v0.2.0"]
+    paths: [".github/workflows/audit-kaggle-output.yml"]
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+
+      - name: Download the completed Kaggle artifact
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: code-realm-t4-kaggle-output
+          path: ${{ runner.temp }}/kaggle-import
+          repository: ${{ github.repository }}
+          run-id: 52116033846
+          github-token: ${{ github.token }}
+
+      - name: Verify manifest, checksums, and asset formats
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import hashlib, json, math, struct
+          from collections import Counter
+          from pathlib import Path
+
+          root = Path(__import__("os").environ["RUNNER_TEMP"]) / "kaggle-import"
+          report_dir = Path("audit-report")
+          report_dir.mkdir(exist_ok=True)
+          manifest_path = root / "github-import-manifest.json"
+          if not manifest_path.is_file():
+              raise SystemExit("FAIL: github-import-manifest.json is missing")
+
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          entries = manifest.get("files")
+          if not isinstance(entries, list):
+              raise SystemExit("FAIL: manifest files field is not a list")
+
+          ext_counts = Counter()
+          type_counts = Counter()
+          failures = []
+          total = 0
+          verified = 0
+          glb_checked = gltf_checked = blend_checked = obj_checked = 0
+
+          for item in entries:
+              rel = Path(item["path"])
+              if rel.is_absolute() or ".." in rel.parts:
+                  failures.append(f"Unsafe path in manifest: {item['path']}")
+                  continue
+              path = root / rel
+              if not path.is_file():
+                  failures.append(f"Missing file: {item['path']}")
+                  continue
+              size = path.stat().st_size
+              total += size
+              if size != item.get("size_bytes"):
+                  failures.append(f"Size mismatch: {item['path']}")
+                  continue
+              digest = hashlib.sha256()
+              with path.open("rb") as stream:
+                  for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+                      digest.update(chunk)
+              if digest.hexdigest() != item.get("sha256"):
+                  failures.append(f"SHA-256 mismatch: {item['path']}")
+                  continue
+              verified += 1
+              ext = path.suffix.lower() or "[no extension]"
+              ext_counts[ext] += 1
+              head = path.open("rb")
+              magic = head.read(32)
+              head.close()
+
+              if ext == ".glb":
+                  glb_checked += 1
+                  try:
+                      if len(magic) < 12 or magic[:4] != b"glTF":
+                          raise ValueError("invalid GLB header")
+                      version, declared = struct.unpack("<II", magic[4:12])
+                      if version != 2 or declared != size:
+                          raise ValueError("invalid GLB version or declared length")
+                      with path.open("rb") as f:
+                          f.seek(12)
+                          chunk_len = struct.unpack("<I", f.read(4))[0]
+                          chunk_type = f.read(4)
+                          if chunk_type != b"JSON" or chunk_len > size - 20:
+                              raise ValueError("missing or invalid JSON chunk")
+                          json.loads(f.read(chunk_len).decode("utf-8"))
+                  except Exception as exc:
+                      failures.append(f"GLB invalid {item['path']}: {exc}")
+              elif ext == ".gltf":
+                  gltf_checked += 1
+                  try:
+                      data = json.loads(path.read_text(encoding="utf-8"))
+                      for ref in data.get("buffers", []) + data.get("images", []):
+                          uri = ref.get("uri")
+                          if not uri or uri.startswith("data:"):
+                              continue
+                          target = (path.parent / uri).resolve()
+                          if root.resolve() not in target.parents and target != root.resolve():
+                              raise ValueError(f"external path escapes artifact: {uri}")
+                          if not target.is_file():
+                              raise ValueError(f"missing referenced file: {uri}")
+                  except Exception as exc:
+                      failures.append(f"glTF invalid {item['path']}: {exc}")
+              elif ext == ".blend":
+                  blend_checked += 1
+                  if len(magic) < 12 or magic[:7] != b"BLENDER":
+                      failures.append(f"Invalid Blender file header: {item['path']}")
+              elif ext == ".obj":
+                  obj_checked += 1
+                  try:
+                      vertices = faces = 0
+                      with path.open("r", encoding="utf-8", errors="replace") as f:
+                          for line in f:
+                              s = line.strip()
+                              if s.startswith("v "):
+                                  vals = [float(x) for x in s.split()[1:4]]
+                                  if len(vals) != 3 or not all(math.isfinite(x) for x in vals):
+                                      raise ValueError("invalid vertex")
+                                  vertices += 1
+                              elif s.startswith("f "):
+                                  if len(s.split()) < 4:
+                                      raise ValueError("face has fewer than 3 vertices")
+                                  faces += 1
+                      if vertices == 0 or faces == 0:
+                          raise ValueError(f"no usable geometry (vertices={vertices}, faces={faces})")
+                  except Exception as exc:
+                      failures.append(f"OBJ invalid {item['path']}: {exc}")
+
+          if verified != manifest.get("file_count"):
+              failures.append(f"Manifest count mismatch: verified {verified}, expected {manifest.get('file_count')}")
+          if total != manifest.get("total_bytes"):
+              failures.append(f"Manifest byte total mismatch: {total}, expected {manifest.get('total_bytes')}")
+
+          actual_files = [p for p in root.rglob("*") if p.is_file() and p != manifest_path]
+          if len(actual_files) != len(entries):
+              failures.append(f"Unexpected/missing files: disk={len(actual_files)}, manifest={len(entries)}")
+
+          summary = {
+              "source": manifest.get("source"),
+              "kernel_ref": manifest.get("kernel_ref"),
+              "manifest_file_count": manifest.get("file_count"),
+              "verified_file_count": verified,
+              "total_bytes_verified": total,
+              "extensions": dict(sorted(ext_counts.items())),
+              "glb_checked": glb_checked,
+              "gltf_checked": gltf_checked,
+              "blend_headers_checked": blend_checked,
+              "obj_geometry_checked": obj_checked,
+              "failures": failures,
+              "status": "PASS" if not failures else "FAIL",
+          }
+          (report_dir / "audit-report.json").write_text(json.dumps(summary, indent=2) + "\\n", encoding="utf-8")
+          lines = ["# Kaggle Output Audit", "", f"**Status: {summary['status']}**", "",
+                   f"- Files hash-verified: {verified}/{manifest.get('file_count')}",
+                   f"- Verified bytes: {total}",
+                   f"- GLB checked: {glb_checked}",
+                   f"- glTF checked: {gltf_checked}",
+                   f"- Blender headers checked: {blend_checked}",
+                   f"- OBJ geometry checked: {obj_checked}", "",
+                   "## File extensions"]
+          lines += [f"- {k}: {v}" for k, v in sorted(ext_counts.items())]
+          lines += ["", "## Failures"] + ([f"- {x}" for x in failures] or ["- None"])
+          (report_dir / "audit-report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          print(json.dumps(summary, indent=2))
+          if failures:
+              raise SystemExit(1)
+          PY
+
+      - name: Upload audit report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: code-realm-kaggle-audit-report
+          path: audit-report/
+          if-no-files-found: ignore
+          retention-days: 30

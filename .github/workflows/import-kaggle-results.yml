@@ -90,7 +90,7 @@ jobs:
           kaggle kernels output "$KERNEL_REF" -p "$RUNNER_TEMP/kaggle-import" --force
           echo "Downloaded files:"
           find "$RUNNER_TEMP/kaggle-import" -type f -printf '%P %s bytes\n' > "$RUNNER_TEMP/kaggle-files-list.txt"
-sed -n '1,200p' "$RUNNER_TEMP/kaggle-files-list.txt"
+          sed -n '1,200p' "$RUNNER_TEMP/kaggle-files-list.txt"
           test -n "$(find "$RUNNER_TEMP/kaggle-import" -type f -print -quit)"
 
       - name: Create import manifest

@@ -179,6 +179,51 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Run Blender headless startup and render smoke test
+        shell: bash
+        run: |
+          set -euo pipefail
+          root="$RUNNER_TEMP/kaggle-import"
+          blender_bin="$root/blender-5.2.5/blender"
+          test -f "$blender_bin" || { echo "::error::Blender executable not found at $blender_bin"; exit 1; }
+          chmod +x "$blender_bin"
+          file "$blender_bin"
+          missing="$(ldd "$blender_bin" 2>/dev/null | grep 'not found' || true)"
+          if [[ -n "$missing" ]]; then
+            echo "$missing"
+            echo "::error::Blender is missing shared libraries"
+            exit 1
+          fi
+          "$blender_bin" --version
+          "$blender_bin" --background --factory-startup --disable-autoexec --python-expr '
+          import bpy
+          from mathutils import Vector
+          bpy.ops.wm.read_factory_settings(use_empty=True)
+          bpy.ops.mesh.primitive_cube_add(size=2, location=(0, 0, 0))
+          camera_data = bpy.data.cameras.new("SmokeCamera")
+          camera = bpy.data.objects.new("SmokeCamera", camera_data)
+          bpy.context.scene.collection.objects.link(camera)
+          camera.location = (4, -6, 4)
+          camera.rotation_euler = (Vector((0, 0, 0)) - camera.location).to_track_quat("-Z", "Y").to_euler()
+          bpy.context.scene.camera = camera
+          light_data = bpy.data.lights.new("SmokeLight", type="AREA")
+          light = bpy.data.objects.new("SmokeLight", light_data)
+          bpy.context.scene.collection.objects.link(light)
+          light.location = (2, -3, 5)
+          light_data.energy = 500
+          scene = bpy.context.scene
+          scene.render.engine = "BLENDER_EEVEE_NEXT"
+          scene.render.resolution_x = 128
+          scene.render.resolution_y = 128
+          scene.render.resolution_percentage = 100
+          scene.render.image_settings.file_format = "PNG"
+          scene.render.filepath = "/tmp/blender-smoke.png"
+          bpy.ops.render.render(write_still=True)
+          print("BLENDER_SMOKE_RENDER_OK /tmp/blender-smoke.png")
+          '
+          test -s /tmp/blender-smoke.png
+          file /tmp/blender-smoke.png
+
       - name: Upload audit report
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9

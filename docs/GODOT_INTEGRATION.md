@@ -17,15 +17,15 @@ The public CPU workflow downloads the official Godot 4.8 Linux x86_64 binary, ve
 
 The CPU workflow also creates a disposable checkout of the exact Code Realm commit pinned in
 `config/game-integration.json`, installs the checksum-verified Linux LimboAI runtime, copies
-the eight generated candidate GLBs under `assets/models/factory_candidates/`, imports the
+the nine generated candidate GLBs under `assets/models/factory_candidates/`, imports the
 real game project with the same Godot 4.8 binary, and runs
 `tests/asset_import_validation.gd`. This validates engine import and mesh surface presence
 inside the actual game project; it does not certify appearance, scale/orientation, materials
 in live scenes, collisions, navigation, animation, or performance.
 
-The current pin is Code Realm PR #14's draft integration commit. Update this pin only after
-the corresponding test is merged or deliberately superseded; do not silently follow a moving
-branch name in production CI.
+The current pin is the merged Code Realm main commit that introduced the actual-project GLB
+import audit. Update this pin only when the main-branch audit is intentionally superseded;
+do not silently follow a moving branch name in production CI.
 
 ## Required checks by category
 

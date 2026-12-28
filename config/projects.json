@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "policy": "The shared asset library is canonical. Each consuming project has an independent engine pin, integration test, platform profile, and verified commit.",
+  "default_engine_policy": {
+    "engine": "Godot",
+    "channel": "latest-stable",
+    "prerelease_allowed_for_release_gate": false,
+    "verified_latest_stable_as_of": "2026-12-28",
+    "verified_version": "4.8-stable",
+    "official_release_url": "https://godotengine.org/download/archive/"
+  },
+  "projects": [
+    {
+      "project_id": "code_realm",
+      "display_name": "Code Realm",
+      "repository": "mahmoudfarhatwork-hub/Code_Realm",
+      "status": "registered",
+      "engine_policy": "latest-stable",
+      "integration_config": "config/game-integration.json",
+      "integration_test": "tests/asset_import_validation.gd",
+      "target_platforms": ["Windows", "Android"],
+      "notes": "Existing verified consumer pin is maintained separately in config/game-integration.json."
+    },
+    {
+      "project_id": "asharaya",
+      "display_name": "Asharaya",
+      "repository": null,
+      "status": "catalogue-scope-pending-repository-verification",
+      "engine_policy": "latest-stable",
+      "integration_config": null,
+      "integration_test": null,
+      "target_platforms": ["Windows", "Android"],
+      "notes": "The Asharaya catalogue is included in docs/UNIVERSAL_ASSET_CATALOGUE.md. Do not claim project import compatibility or source-repository reconciliation until its authoritative repository and commit are confirmed."
+    }
+  ]
+}

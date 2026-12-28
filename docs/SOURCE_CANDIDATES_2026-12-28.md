@@ -6,8 +6,8 @@ This register records source-level licence checks only. It does not mean any arc
 
 | Source | Verified scope | Licence evidence | Intake status |
 |---|---|---|---|
-| Quaternius Universal Animation Library | 120+ humanoid animations; GLB/FBX/Blend; includes root-motion and non-root-motion variants | CC0 stated on official pack page | Candidate; validate exact downloaded archive and contents |
-| Quaternius Universal Animation Library 2 | 130+ animations; GLB/FBX/Blend; farming, fishing, parkour, combat and other sets | CC0 stated on official pack page | Candidate; validate exact downloaded archive and contents |
+| Quaternius Universal Animation Library | 120+ humanoid animations; GLB/FBX/Blend; assess only neutral locomotion, traversal, swimming, sitting, and interaction tracks | CC0 stated on official pack page | Candidate; validate exact downloaded archive and contents |
+| Quaternius Universal Animation Library 2 | 130+ animations; GLB/FBX/Blend; only non-combat locomotion, traversal, farming, fishing, and interaction tracks are in scope | CC0 stated on official pack page | Candidate; validate exact downloaded archive and contents |
 | KayKit Character Animations | Official page currently states 133 humanoid animations; FBX/GLTF; Rig_Medium and Rig_Large | CC0 stated on creator page | Candidate; use verified count 133, not 150–161 |
 | KayKit Dungeon Remastered | 200+ modular dungeon assets; FBX/GLTF/OBJ | CC0 stated in project repository | Candidate; validate archive and licence file |
 | MPFB2 / MakeHuman bundled assets | Base meshes, proxies, targets, textures, clothing, rigs, poses and expressions | Bundled assets CC0; MPFB code GPLv3 (separate licence) | Candidate; keep code and assets licence records separate |
@@ -53,3 +53,8 @@ The consumer project uses the latest stable Godot release as its default compati
 - Mint free Godot models: https://mint.gg/free-3d-models/for/godot
 - Rokoko free resources: https://www.rokoko.com/free-resources
 - Anderson Rohr free mocap: https://andersonrohr.gumroad.com/l/mocap_pack1
+
+
+## Content-safety filter
+
+Only non-combat, non-weapon animation tracks are eligible for review and import. Combat, firearm, and weapon-use tracks are excluded from this project's acquisition scope.

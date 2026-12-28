@@ -11,7 +11,7 @@ MANIFEST_PATH = ASSET_ROOT / "manifest.json"
 
 
 def _git_blob_sha256(payload: bytes) -> str:
-    header = f"blob {len(payload)}\\0".encode("ascii")
+    header = f"blob {len(payload)}\0".encode("ascii")
     return hashlib.sha256(header + payload).hexdigest()
 
 
@@ -33,7 +33,7 @@ def _read_glb_json(payload: bytes, relative_path: str) -> dict:
         assert chunk_end <= len(payload), f"{relative_path}: chunk exceeds file length"
         if chunk_type == 0x4E4F534A:
             assert json_document is None, f"{relative_path}: multiple JSON chunks"
-            raw_json = payload[chunk_start:chunk_end].rstrip(b"\\x00 ")
+            raw_json = payload[chunk_start:chunk_end].rstrip(b"\x00 ")
             json_document = json.loads(raw_json.decode("utf-8"))
         offset = chunk_end
         chunk_count += 1

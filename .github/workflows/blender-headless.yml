@@ -344,7 +344,7 @@ jobs:
           expected = int(expected_text)
           candidates = int(candidates_text)
           match = re.search(
-              r"ASSET_IMPORT_RESULT \\| files=(\\d+) \\| loaded=(\\d+) \\| mesh_nodes=(\\d+) \\| surfaces=(\\d+) \\| failed=(\\d+)",
+              r"ASSET_IMPORT_RESULT \| files=(\d+) \| loaded=(\d+) \| mesh_nodes=(\d+) \| surfaces=(\d+) \| failed=(\d+)",
               output,
           )
           if match is None:

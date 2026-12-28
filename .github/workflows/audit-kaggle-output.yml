@@ -161,7 +161,7 @@ jobs:
               "failures": failures,
               "status": "PASS" if not failures else "FAIL",
           }
-          (report_dir / "audit-report.json").write_text(json.dumps(summary, indent=2) + "\\n", encoding="utf-8")
+          (report_dir / "audit-report.json").write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
           lines = ["# Kaggle Output Audit", "", f"**Status: {summary['status']}**", "",
                    f"- Files hash-verified: {verified}/{manifest.get('file_count')}",
                    f"- Verified bytes: {total}",
@@ -172,7 +172,7 @@ jobs:
                    "## File extensions"]
           lines += [f"- {k}: {v}" for k, v in sorted(ext_counts.items())]
           lines += ["", "## Failures"] + ([f"- {x}" for x in failures] or ["- None"])
-          (report_dir / "audit-report.md").write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+          (report_dir / "audit-report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
           print(json.dumps(summary, indent=2))
           if failures:
               raise SystemExit(1)
@@ -205,16 +205,8 @@ jobs:
         run: |
           set -euo pipefail
           sudo apt-get update
-          sudo apt-get install -y libegl1 libgl1 libglx-mesa0 libxkbcommon0 libxrender1 libxi6 libxfixes3 libxext6 libx11-6 libsm6 libice6
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libglx-mesa0 libgl1-mesa-dri libgbm1 libxkbcommon0 libxrender1 libxi6 libxfixes3 libxext6 libx11-6 libsm6 libice6
           ldconfig -p | grep -F 'libEGL.so.1'
-
-      - name: Install headless OpenGL runtime dependencies
-        shell: bash
-        run: |
-          set -euo pipefail
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgbm1 libxkbcommon0
-          sudo rm -rf /var/lib/apt/lists/*
 
       - name: Run Blender headless startup and render smoke test
         shell: bash

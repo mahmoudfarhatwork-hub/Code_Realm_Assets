@@ -79,3 +79,17 @@ The canonical repository is `mahmoudfarhatwork-hub/Asharaya`; `Asharaya_V1` is t
 Official source evidence: [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) labels the pack CC0. The repository does not preserve the exact original archive licence file, so the library's provenance rule still requires it to be retained before a raw-file transfer. The creator's page is not a substitute for retaining the licence supplied with the actual downloaded archive.
 
 The project is still pinned to Godot 4.7.2 in its documentation. The shared library's current stable target is Godot 4.8; Asharaya therefore needs a separate engine-upgrade and revalidation pass before being marked release-ready.
+
+
+## Completed safe audio intake — Kenney UI SFX Set (28 Dec 2026)
+
+- **Status:** ingested into the shared library feature branch.
+- **Pack:** Kenney UI SFX Set, credited to Kenney Vleugels.
+- **Licence evidence:** the exact original `LICENSE.txt` from the Asharaya source folder is preserved byte-for-byte beside the ingested files. It explicitly states Creative Commons Zero (CC0).
+- **Files:** 151 OGG/WAV UI sound files; 3,409,889 bytes.
+- **Source:** `mahmoudfarhatwork-hub/Asharaya`, commit `a15820917983ec94b426051e3178f097212af1b7`.
+- **Destination:** `assets/third_party/kenney_ui_sfx_set/`.
+- **Provenance:** `assets/third_party/kenney_ui_sfx_set/PROVENANCE.md`; pack manifest `manifests/third_party/kenney_ui_sfx_set/pack.json`; file inventory `reports/validation/kenney_ui_sfx_set_inventory_2026-12-28.json`.
+- **Integrity:** the source file bytes were sent directly to destination Git blob creation. Three sampled source/destination files (`back_001.ogg`, `click1.wav`, `switch38.wav`) were re-fetched and their Base64 content matched byte-for-byte. Git object IDs are stored per file; source Git SHA-1 and destination Git SHA-256 are not raw-file SHA-256 values.
+- **Engine:** Asharaya's older Godot 4.7.2 CI had loaded the complete 151-file UI folder. Fresh Godot 4.8 reimport in each consuming project remains required.
+- **Distribution:** central library PR #2 remains open; do not infer that Code Realm has consumed the pack until its runtime project adds and tests it.

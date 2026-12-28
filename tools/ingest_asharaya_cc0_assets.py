@@ -51,7 +51,7 @@ QUATERNIUS_FILES = {
 }
 
 def api_request(method: str, path: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
-    url = API_ROOT + path
+    url = path if path.startswith("https://api.github.com/") else API_ROOT + path
     body = None if payload is None else json.dumps(payload).encode("utf-8")
     headers = {
         "Accept": "application/vnd.github+json",
@@ -156,7 +156,7 @@ def manifest(
 
 def main() -> None:
     # Read the destination branch and its current base tree.
-    encoded_branch = urllib.parse.quote(TARGET_BRANCH, safe="")
+    encoded_branch = urllib.parse.quote(TARGET_BRANCH, safe="/")
     branch_info = api_request("GET", f"/git/ref/heads/{encoded_branch}")
     head_sha = branch_info["object"]["sha"]
     head_commit = api_request("GET", f"/git/commits/{head_sha}")
@@ -181,8 +181,7 @@ def main() -> None:
     source_listing = api_request(
         "GET",
         f"https://api.github.com/repos/{SOURCE_REPOSITORY}/contents/"
-        f"{encoded_directory}?ref={encoded_commit}"
-        .replace("https://api.github.com", ""),
+        f"{encoded_directory}?ref={encoded_commit}",
     )
     audio_paths = sorted(
         item["path"] for item in source_listing
@@ -218,7 +217,7 @@ def main() -> None:
             destination_path, record = future.result()
             uploaded[destination_path] = record
 
-    for filename in QUATERNIUS_FILES:
+    for filename in sorted(QUATERNIUS_FILES):
         target_path = f"assets/third_party/quaternius_universal_base_characters/{filename}"
         quaternius_records[filename] = uploaded[target_path]
 
@@ -355,7 +354,7 @@ def main() -> None:
         kenney_manifests.append((manifest_path, item))
 
     # Validate manifests with the repository's own JSON Schema before creating the tree.
-    schema_encoded_branch = urllib.parse.quote(TARGET_BRANCH, safe="")
+    schema_encoded_branch = urllib.parse.quote(TARGET_BRANCH, safe="/")
     schema_payload = api_request(
         "GET",
         f"/contents/schemas/asset-manifest.schema.json?ref={schema_encoded_branch}",

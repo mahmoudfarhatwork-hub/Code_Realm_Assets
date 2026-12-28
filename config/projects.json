@@ -61,16 +61,67 @@
     {
       "project_id": "asharaya",
       "display_name": "Asharaya",
-      "repository": null,
-      "status": "catalogue-scope-pending-repository-verification",
+      "repository": "mahmoudfarhatwork-hub/Asharaya",
+      "legacy_repository": "mahmoudfarhatwork-hub/Asharaya_V1",
+      "status": "registered_asset_audit_in_progress",
+      "source_commit": "a15820917983ec94b426051e3178f097212af1b7",
+      "source_commit_date": "2026-10-12",
+      "project_engine_version": "Godot 4.7.2-stable",
       "engine_policy": "latest-stable",
-      "integration_config": null,
-      "integration_test": null,
+      "target_engine_version": "Godot 4.8-stable",
+      "upgrade_required": true,
+      "integration_test": "godot_project_FINAL/tests/character_selftest.gd",
+      "asset_loader": "godot_project_FINAL/scripts/AssetAutoLoader.gd",
       "target_platforms": [
         "Windows",
+        "Linux",
         "Android"
       ],
-      "notes": "The Asharaya catalogue is included in docs/UNIVERSAL_ASSET_CATALOGUE.md. Do not claim project import compatibility or source-repository reconciliation until its authoritative repository and commit are confirmed."
+      "asset_library": {
+        "repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
+        "distribution_status": "registered_pending_provenance_and_archive_license_review",
+        "verified_project_local_assets": {
+          "humanoid_base_models": {
+            "count": 2,
+            "format": "glTF 2.0",
+            "presence_verified": true
+          },
+          "animation_bundles": {
+            "count": 2,
+            "format": "GLB 2.0",
+            "presence_verified": true,
+            "shared_distribution": "held_pending_content_and_archive_review"
+          },
+          "environment_model_example": {
+            "count": 1,
+            "format": "glTF 2.0 plus BIN buffer",
+            "presence_verified": true,
+            "source_license": "unknown_hold"
+          }
+        },
+        "validation": {
+          "workflow_run": 38304798873,
+          "tested_commit": "a15820917983ec94b426051e3178f097212af1b7",
+          "validation_date": "2026-10-12",
+          "character_selftest": "60 passed; 0 failed",
+          "imported_model_count": 22,
+          "imported_audio_count": 519,
+          "imported_music_count": 0,
+          "windows_export": "passed",
+          "linux_export": "passed",
+          "android_export": "failed_missing_java_sdk_path",
+          "visual_asset_review": "not_verified"
+        },
+        "rights_review": {
+          "quaternius_universal_base_characters": "official_creator_page_labels_CC0; exact downloaded archive license file not retained in repository; preserve archive license before shared-library ingestion",
+          "quaternius_animation_bundles": "project-local files verified; no raw transfer to shared library pending exact archive evidence and content filtering",
+          "mixamo_references": "presence and current licence not verified; do not redistribute",
+          "modular_character_outfits_drive_archive": "download script exists; archive/inventory/licence evidence not found in tracked repository",
+          "kaggle_asset_generation": "generator scripts exist; no matching completed asset-output artifact was found in the reviewed GitHub Actions run",
+          "common_tree_gltf": "file presence verified; creator and licence provenance not verified; hold from redistribution"
+        }
+      },
+      "notes": "Asharaya_V1 is treated as a legacy copy, not a separate canonical consumer. The current Asharaya main repository is the canonical source. The reviewed GitHub Actions run is dated 2026-10-12 and is not a current 4.8 validation."
     }
   ]
 }

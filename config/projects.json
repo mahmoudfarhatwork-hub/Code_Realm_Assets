@@ -55,7 +55,18 @@
             "passed": 567,
             "failed": 0
           }
-        }
+        },
+        "shared_available_packages": [
+          {
+            "asset_id": "kenney-ui-sfx-set-v1",
+            "path": "assets/third_party/kenney_ui_sfx_set",
+            "manifest": "manifests/third_party/kenney_ui_sfx_set/pack.json",
+            "license": "CC0-1.0",
+            "files": 151,
+            "total_bytes": 3409889,
+            "integration_status": "available_in_shared_library_not_yet_copied_or_integrated_into_Code_Realm_runtime"
+          }
+        ]
       }
     },
     {
@@ -79,7 +90,7 @@
       ],
       "asset_library": {
         "repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
-        "distribution_status": "registered_pending_provenance_and_archive_license_review",
+        "distribution_status": "Kenney UI SFX CC0 pack ingested into shared library; source project already contains the 151-file set; runtime sync verified by 3-file byte-for-byte spot checks; full 4.8 reimport pending",
         "verified_project_local_assets": {
           "humanoid_base_models": {
             "count": 2,
@@ -119,7 +130,28 @@
           "modular_character_outfits_drive_archive": "download script exists; archive/inventory/licence evidence not found in tracked repository",
           "kaggle_asset_generation": "generator scripts exist; no matching completed asset-output artifact was found in the reviewed GitHub Actions run",
           "common_tree_gltf": "file presence verified; creator and licence provenance not verified; hold from redistribution"
-        }
+        },
+        "verified_shared_packages": [
+          {
+            "asset_id": "kenney-ui-sfx-set-v1",
+            "path": "assets/third_party/kenney_ui_sfx_set",
+            "manifest": "manifests/third_party/kenney_ui_sfx_set/pack.json",
+            "license": "CC0-1.0",
+            "files": 151,
+            "total_bytes": 3409889,
+            "source_license_file": "godot_project_FINAL/assets/sounds/ui/LICENSE.txt",
+            "source_commit": "a15820917983ec94b426051e3178f097212af1b7",
+            "ingestion_commit": "a2f686ca0b42eb8998498fc3711b3baf93383130f5668a5fb2a75250aa4d9f71",
+            "source_runtime_status": "already present and imported in source project's Godot 4.7.2 run",
+            "destination_status": "committed in feature branch, PR open",
+            "spot_checks_byte_equal": [
+              "back_001.ogg",
+              "click1.wav",
+              "switch38.wav"
+            ],
+            "runtime_reimport_on_Godot_4_8": "pending"
+          }
+        ]
       },
       "notes": "Asharaya_V1 is treated as a legacy copy, not a separate canonical consumer. The current Asharaya main repository is the canonical source. The reviewed GitHub Actions run is dated 2026-10-12 and is not a current 4.8 validation."
     }

@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.cars.taxi",
+  "content_sha256": "619ba68a03d3d14322529bbfbdb6f41932ad8b07ea03cab5ccd95e56c53dd055",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static prop candidate for Code Realm scenery and educational environments.",
+  "kind": "prop",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/cars.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/cars__Taxi/cars__Taxi.glb",
+    "catalog_id": "cars/Taxi",
+    "catalog_pack": "Cars Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "cars",
+    "catalog_triangle_count": 3278,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 178108,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Taxi",
+  "primary_file": "assets/candidates/quaternius/expanded/cars/taxi.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Cars Pack",
+  "source_url": "https://quaternius.com/packs/cars.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "cars",
+    "prop"
+  ]
+}

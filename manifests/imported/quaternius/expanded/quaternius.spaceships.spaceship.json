@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.spaceships.spaceship",
+  "content_sha256": "2b28bbf350206d95b25934cd81eccfd680f825b5858cd3b313b98a00a2a5e140",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static prop candidate for Code Realm scenery and educational environments.",
+  "kind": "prop",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/spaceships.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/spaceships__Spaceship/spaceships__Spaceship.glb",
+    "catalog_id": "spaceships/Spaceship",
+    "catalog_pack": "Spaceships Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "spaceships",
+    "catalog_triangle_count": 540,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 28928,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Spaceship",
+  "primary_file": "assets/candidates/quaternius/expanded/spaceships/spaceship.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Spaceships Pack",
+  "source_url": "https://quaternius.com/packs/spaceships.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "spaceships",
+    "prop"
+  ]
+}

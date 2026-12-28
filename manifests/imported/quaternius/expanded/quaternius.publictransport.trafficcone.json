@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.publictransport.trafficcone",
+  "content_sha256": "96e69f64d67ac334fb87a73095b1cb347c044d7a35dde6f5c23730c3d4432482",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static prop candidate for Code Realm scenery and educational environments.",
+  "kind": "prop",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/publictransport.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/publictransport__TrafficCone/publictransport__TrafficCone.glb",
+    "catalog_id": "publictransport/TrafficCone",
+    "catalog_pack": "Public Transport Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "publictransport",
+    "catalog_triangle_count": 140,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 8272,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "TrafficCone",
+  "primary_file": "assets/candidates/quaternius/expanded/publictransport/trafficcone.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Public Transport Pack",
+  "source_url": "https://quaternius.com/packs/publictransport.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "publictransport",
+    "prop"
+  ]
+}

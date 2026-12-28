@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.simplenature.rock1",
+  "content_sha256": "e7714c15183d8d98a31d6fa019ee1fce0915a4cbc518a3b92757904f75818317",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static environment candidate for Code Realm scenery and educational environments.",
+  "kind": "environment",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/simplenature.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/simplenature__Rock1/simplenature__Rock1.glb",
+    "catalog_id": "simplenature/Rock1",
+    "catalog_pack": "Simple Nature Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "simplenature",
+    "catalog_triangle_count": 34,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 3728,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Rock1",
+  "primary_file": "assets/candidates/quaternius/expanded/simplenature/rock1.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Simple Nature Pack",
+  "source_url": "https://quaternius.com/packs/simplenature.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "simplenature",
+    "environment"
+  ]
+}

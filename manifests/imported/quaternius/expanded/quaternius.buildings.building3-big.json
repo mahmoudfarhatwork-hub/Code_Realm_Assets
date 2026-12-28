@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.buildings.building3-big",
+  "content_sha256": "e476bb39a917986c3a72e98bfe67ba486f155d0db293f4b9dd2e93bd22ac185c",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static building candidate for Code Realm scenery and educational environments.",
+  "kind": "building",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/buildings.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/buildings__Building3_Big/buildings__Building3_Big.glb",
+    "catalog_id": "buildings/Building3_Big",
+    "catalog_pack": "Buildings Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "buildings",
+    "catalog_triangle_count": 7004,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 338184,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Building3 Big",
+  "primary_file": "assets/candidates/quaternius/expanded/buildings/building3-big.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Buildings Pack",
+  "source_url": "https://quaternius.com/packs/buildings.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "buildings",
+    "building"
+  ]
+}

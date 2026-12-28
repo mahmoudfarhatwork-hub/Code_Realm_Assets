@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.modularstreets.street-bridge-ramp",
+  "content_sha256": "b5832d4c284953519aaa7e0a4f47f2a769aad6294f0899c51247ca395b24067b",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static environment candidate for Code Realm scenery and educational environments.",
+  "kind": "environment",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/modularstreets.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/modularstreets__Street_Bridge_Ramp/modularstreets__Street_Bridge_Ramp.glb",
+    "catalog_id": "modularstreets/Street_Bridge_Ramp",
+    "catalog_pack": "Modular Streets Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "modularstreets",
+    "catalog_triangle_count": 1618,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 54512,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Street Bridge Ramp",
+  "primary_file": "assets/candidates/quaternius/expanded/modularstreets/street-bridge-ramp.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Modular Streets Pack",
+  "source_url": "https://quaternius.com/packs/modularstreets.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "modularstreets",
+    "environment"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "asset_id": "quaternius.furniture.closet",
+  "content_sha256": "79ce93a22db993f21d0aa04ded5d41c0997106da6b7683a8547cb591f09925b6",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+  "godot_target": "4.8",
+  "intended_use": "Static prop candidate for Code Realm scenery and educational environments.",
+  "kind": "prop",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Quaternius source pack: https://quaternius.com/packs/furniture.html. Pinned catalog revision 4f4ad38960aafc5918fd039e32b081953d956dcd identifies this item as authored by Quaternius and licensed CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. The catalog row's license field was checked individually.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-safe-static-expanded-2026-12-28",
+    "catalog_animated": false,
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_dataset_revision": "4f4ad38960aafc5918fd039e32b081953d956dcd",
+    "catalog_engine_file": "engine/furniture__Closet/furniture__Closet.glb",
+    "catalog_id": "furniture/Closet",
+    "catalog_pack": "Furniture Pack",
+    "catalog_rigged": false,
+    "catalog_slug": "furniture",
+    "catalog_triangle_count": 208,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 11720,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Closet",
+  "primary_file": "assets/candidates/quaternius/expanded/furniture/closet.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Furniture Pack",
+  "source_url": "https://quaternius.com/packs/furniture.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "expanded",
+    "furniture",
+    "prop"
+  ]
+}

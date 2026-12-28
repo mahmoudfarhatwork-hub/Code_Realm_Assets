@@ -1,6 +1,6 @@
-# Code Realm Asset Factory
+# Universal Game Asset Library & Asset Factory
 
-A free-first, auditable asset-intake, inspection, review, and release foundation for the **Code Realm** Godot game.
+A free-first, project-agnostic, auditable asset library and production pipeline. This repository is the canonical shared source for reusable assets consumed by **all current and future projects** under the owner's portfolio; individual games keep their own integration manifests and runtime copies.
 
 > **Scope:** this package includes a deterministic CPU-only Blender generator for a small set of original static starter assets. It is not a production AI generator, character/creature rigging system, animation generator, permanent remote archive, or hosted distributed worker. GPU/model adapters remain disabled until their exact model/code/data licenses and compute requirements have been reviewed.
 
@@ -64,7 +64,7 @@ python -m factory.cli generate-procedural examples/manifests/demo_rock.json --bl
 
 A manifest selects its model, seed, scale, and detail under metadata.procedural. Generated GLBs pass through raw preservation, SHA-256 registration, automatic inspection, and evidence capture. A successful inspection moves the asset only to passed; it never auto-approves. Human visual review and Godot import remain mandatory.
 
-The automatic Blender/Godot workflow generates every supported starter model, validates the GLBs, renders four evidence views with Cycles CPU, and imports all nine generated GLBs in a clean Godot 4.8 headless project. This smoke test verifies basic engine importability; it does not certify that blockout geometry is final game art or that the assets work in the actual Code Realm scenes.
+The automatic Blender/Godot workflow generates every supported starter model, validates the GLBs, renders four evidence views with Cycles CPU, and imports all nine generated GLBs in a clean Godot 4.8 headless project. This smoke test verifies basic engine importability; it does not certify that blockout geometry is final game art or that the assets work in the each consuming project's actual scenes.
 
 ## Asset lifecycle
 
@@ -175,7 +175,7 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 
 1. The procedural generator creates simple static starter geometry for nine model variants, not final high-quality game art. It does not generate humanoids, animals, complex creatures, finished modular worlds, or production-ready environments.
 2. Automatic character rigging, skinning, retargeting, animation synthesis, foot-contact correction, and deformation QA are not implemented.
-3. CI confirms basic import/instantiation of the generated static GLBs in a clean Godot 4.8 headless project. Import into the actual Code Realm project, scene/material compatibility, gameplay behavior, navigation/collision, and performance testing remain mandatory release gates.
+3. CI confirms basic import/instantiation of the generated static GLBs in a clean Godot 4.8 headless project. Import into the actual consuming game project, scene/material compatibility, gameplay behavior, navigation/collision, and performance testing remain mandatory release gates.
 4. Non-GLB extensions are checked against a category allowlist; their full native file semantics are not yet deeply validated by the Python inspector.
 5. No permanent remote archive is configured. A hosted/distributed production run must wait for a verified storage choice and recovery test.
 6. The numeric quality profiles define review dimensions and weights, but scores must be entered from real inspections; the system does not invent quality scores.
@@ -189,6 +189,13 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 - Never put credentials in code, manifests, notebook outputs, issues, or logs.
 - Review `docs/` before turning on any generator, remote storage, or GPU worker.
 
+## Shared-library use by projects
+
+- `config/projects.json` is the consumer registry. Each game must declare its repository, engine version policy, integration test, target platforms, and last verified commit.
+- `config/game-integration.json` remains the Code Realm-specific integration pin; it is not a global setting for other games.
+- Every project imports only approved, versioned packages from this library. Do not copy raw source archives into game repositories.
+- Godot baseline: use the newest **stable** Godot 4 release for new compatibility checks; never use a dev/beta/RC build as the release gate. As of 28 Dec 2026, the official latest stable is Godot 4.8; 4.9-dev1 is pre-release. Recheck the official archive when starting a new batch.
+
 ## Documentation map
 
 - `docs/ARCHITECTURE.md` — control plane, workers, and lifecycle.
@@ -199,7 +206,8 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 - `docs/WORKFLOWS.md` — CI, batch, and review flow.
 - `docs/SECURITY.md` — repository and worker security rules.
 - `docs/RESOURCE_POLICY.md` — free-only compute boundaries.
-- `docs/GODOT_INTEGRATION.md` — game import/runtime contract.
+- `docs/GODOT_INTEGRATION.md` — per-project import/runtime contract.
+- `docs/UNIVERSAL_ASSET_CATALOGUE.md` — full shared asset scope and acquisition priorities.
 - `docs/KAGGLE_WORKER.md` — automated Kaggle T4 x2 smoke test, GPU verification, artifact handoff, and production-worker limitations.
 - `docs/FREE_RESOURCE_RESEARCH.md` — official version/resource links and verification date.
 - `docs/UPLOAD_AND_REVIEW.md` — initial upload, repository protection, first-run, and later audit checklist.

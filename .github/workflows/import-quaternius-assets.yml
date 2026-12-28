@@ -1,0 +1,228 @@
+name: Import Quaternius CC0 Starter Assets
+
+on:
+  push:
+    branches: ["setup/import-foundation-v0.2.0"]
+    paths:
+      - ".github/workflows/import-quaternius-assets.yml"
+      - "scripts/import_quaternius_assets.py"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: quaternius-cc0-import-setup-import-foundation-v0-2-0
+  cancel-in-progress: false
+
+jobs:
+  import-and-validate:
+    if: github.ref == 'refs/heads/setup/import-foundation-v0.2.0'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      IMPORT_BRANCH: "setup/import-foundation-v0.2.0"
+
+    steps:
+      - name: Checkout the asset work branch
+        uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          ref: setup/import-foundation-v0.2.0
+          persist-credentials: true
+
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install validation dependencies
+        run: python -m pip install -e ".[dev]"
+
+      - name: Download the allow-listed CC0 models and create manifests
+        run: python scripts/import_quaternius_assets.py
+
+      - name: Validate manifests and run Python tests
+        run: |
+          set -euo pipefail
+          python scripts/validate_manifests.py
+          python -m pytest -q
+
+      - name: Download checksum-pinned Godot 4.8
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_linux.x86_64.zip"
+          expected="df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+          curl --fail --location --retry 3 "$url" --output "$RUNNER_TEMP/godot-4.8.zip"
+          printf '%s  %s\n' "$expected" "$RUNNER_TEMP/godot-4.8.zip" | sha256sum --check -
+          mkdir -p "$RUNNER_TEMP/godot-4.8"
+          unzip -q "$RUNNER_TEMP/godot-4.8.zip" -d "$RUNNER_TEMP/godot-4.8"
+          godot_bin="$RUNNER_TEMP/godot-4.8/Godot_v4.8-stable_linux.x86_64"
+          test -f "$godot_bin"
+          chmod +x "$godot_bin"
+          echo "GODOT_BIN=$godot_bin" >> "$GITHUB_ENV"
+          "$godot_bin" --version
+
+      - name: Import candidates into a disposable copy of the pinned Code Realm game
+        shell: bash
+        run: |
+          set -euo pipefail
+          game_repo="$(python -c 'import json; print(json.load(open("config/game-integration.json", encoding="utf-8"))["repository"])')"
+          game_ref="$(python -c 'import json; print(json.load(open("config/game-integration.json", encoding="utf-8"))["source_commit"])')"
+          test "$game_repo" = "mahmoudfarhatwork-hub/Code_Realm"
+          [[ "$game_ref" =~ ^[0-9a-f]{40,64}$ ]]
+
+          archive="$RUNNER_TEMP/code-realm-project.zip"
+          extract="$RUNNER_TEMP/code-realm-project"
+          mkdir -p "$extract"
+          curl --fail --location --retry 3 "https://codeload.github.com/$game_repo/zip/$game_ref" --output "$archive"
+          unzip -q "$archive" -d "$extract"
+          project_root="$(find "$extract" -mindepth 1 -maxdepth 1 -type d -print -quit)"
+          test -n "$project_root"
+          test -f "$project_root/project.godot"
+          test -f "$project_root/tests/asset_import_validation.gd"
+
+          candidate_dir="$project_root/assets/models/factory_candidates/external/quaternius"
+          mkdir -p "$candidate_dir"
+          python - "$candidate_dir" <<'PY'
+          import pathlib
+          import shutil
+          import sys
+
+          repo = pathlib.Path.cwd()
+          destination = pathlib.Path(sys.argv[1])
+          source_root = repo / "assets/candidates/quaternius"
+          for source in source_root.rglob("*.glb"):
+              relative = source.relative_to(source_root)
+              target = destination / relative
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(source, target)
+          count = len(list(destination.rglob("*.glb")))
+          if count != 13:
+              raise SystemExit(f"Expected 13 imported candidates; found {count}")
+          print(f"PINNED_GAME_CANDIDATES | count={count}")
+          PY
+
+          limbo_archive="$RUNNER_TEMP/limboai-gdextension-4.8.zip"
+          curl --fail --location --retry 3 \
+            "https://github.com/limbonaut/limboai/releases/download/v1.9.0/limboai%2Bv1.9.0.gdextension-4.8.zip" \
+            --output "$limbo_archive"
+          echo "c518d61e2d9e4e8a1224eb2f92181af6ad3f4f407948db5b584e9c1cc435da53  $limbo_archive" | sha256sum --check -
+          python3 - "$limbo_archive" "$project_root" <<'PY'
+          import pathlib
+          import sys
+          import zipfile
+
+          archive_path = pathlib.Path(sys.argv[1])
+          project_root = pathlib.Path(sys.argv[2])
+          required = (
+              "liblimboai.linux.editor.x86_64.so",
+              "liblimboai.linux.template_release.x86_64.so",
+          )
+          destination = project_root / "addons" / "limboai" / "bin"
+          destination.mkdir(parents=True, exist_ok=True)
+          with zipfile.ZipFile(archive_path) as archive:
+              names = archive.namelist()
+              for filename in required:
+                  matches = [name for name in names if pathlib.PurePosixPath(name).name == filename]
+                  if len(matches) != 1:
+                      raise SystemExit(f"Expected exactly one {filename}; found {len(matches)}")
+                  data = archive.read(matches[0])
+                  if not data.startswith(b"\x7fELF"):
+                      raise SystemExit(f"{filename} is not an ELF shared library")
+                  (destination / filename).write_bytes(data)
+          PY
+
+          import_output="$("$GODOT_BIN" --headless --editor --path "$project_root" --import --quit 2>&1)" || {
+            printf '%s\n' "$import_output"
+            exit 1
+          }
+          printf '%s\n' "$import_output"
+          if grep -Eq 'SCRIPT ERROR:|Parse Error:|Failed to load script' <<< "$import_output"; then
+            echo "Actual Code Realm import reported script/parser errors." >&2
+            exit 1
+          fi
+
+          test_output="$("$GODOT_BIN" --headless --path "$project_root" --script res://tests/asset_import_validation.gd --quit-after 2400 2>&1)" || {
+            printf '%s\n' "$test_output"
+            exit 1
+          }
+          printf '%s\n' "$test_output"
+          expected_asset_count="$(find "$project_root/assets/models" -type f -iname '*.glb' | wc -l | tr -d ' ')"
+          python3 - "$test_output" "$expected_asset_count" <<'PY'
+          import re
+          import sys
+
+          output, expected_text = sys.argv[1:]
+          expected = int(expected_text)
+          match = re.search(
+              r"ASSET_IMPORT_RESULT \| files=(\d+) \| loaded=(\d+) \| mesh_nodes=(\d+) \| surfaces=(\d+) \| failed=(\d+)",
+              output,
+          )
+          if match is None:
+              raise SystemExit("Missing actual-project GLB audit summary")
+          files, loaded, mesh_nodes, surfaces, failed = map(int, match.groups())
+          if files != expected or loaded != expected or failed != 0:
+              raise SystemExit(
+                  f"Actual project GLB audit mismatch: files={files}, loaded={loaded}, expected={expected}, failed={failed}"
+              )
+          if mesh_nodes <= 0 or surfaces <= 0:
+              raise SystemExit(f"Invalid geometry evidence: mesh_nodes={mesh_nodes}, surfaces={surfaces}")
+          print(
+              f"ACTUAL_GAME_GLBS_PASS | project_glbs={files} | mesh_nodes={mesh_nodes} | "
+              f"surfaces={surfaces} | failed={failed}"
+          )
+          PY
+
+      - name: Record Godot import evidence
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("reports/imports/quaternius-cc0-starter.json")
+          report = json.loads(path.read_text(encoding="utf-8"))
+          report["godot_import"] = {
+              "engine": "Godot 4.8",
+              "actual_code_realm_project": "passed",
+              "scope": "Every candidate GLB loaded, instantiated, and contained non-empty mesh surfaces.",
+              "visual_gameplay_review": "pending_human_review",
+              "tested_game_commit": json.loads(
+                  Path("config/game-integration.json").read_text(encoding="utf-8")
+              )["source_commit"],
+          }
+          report["status"] = "godot_import_passed_pending_human_visual_review"
+          path.write_text(
+              json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+              encoding="utf-8",
+          )
+          PY
+
+      - name: Commit candidates to the asset work branch only
+        id: commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            assets/candidates/quaternius \
+            manifests/imported/quaternius \
+            reports/imports/quaternius-cc0-starter.json \
+            docs/third_party/quaternius-cc0-starter.md
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "No candidate changes to commit."
+            exit 0
+          fi
+          git commit -m "Import validated Quaternius CC0 starter assets"
+          git push origin "HEAD:$IMPORT_BRANCH"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      - name: Trigger normal Asset Factory CI
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run ci.yml --repo "$GITHUB_REPOSITORY" --ref "$IMPORT_BRANCH"

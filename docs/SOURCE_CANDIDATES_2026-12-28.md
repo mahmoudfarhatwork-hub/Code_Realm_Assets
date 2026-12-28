@@ -58,3 +58,24 @@ The consumer project uses the latest stable Godot release as its default compati
 ## Content-safety filter
 
 Only non-combat, non-weapon animation tracks are eligible for review and import. Combat, firearm, and weapon-use tracks are excluded from this project's acquisition scope.
+
+
+## Repository audit — Asharaya (28 Dec 2026)
+
+The canonical repository is `mahmoudfarhatwork-hub/Asharaya`; `Asharaya_V1` is treated as a legacy copy. Audit source commit: `a15820917983ec94b426051e3178f097212af1b7` (12 Oct 2026).
+
+| Finding | Evidence | Intake decision |
+|---|---|---|
+| Two Quaternius humanoid base-model GLTF files are present in the project | Exact files were retrieved from the repository; the official Universal Base Characters page labels the pack CC0 | Project-local; preserve the exact downloaded archive and included licence file before copying raw files into the shared library |
+| Two animation GLB bundles are present | Exact binary files were retrieved; Asharaya CI reimported both and the character self-test passed 60/60 | Not copied to the shared repository in this batch; content filtering and exact archive evidence remain required |
+| One environment GLTF plus binary buffer was verified | Exact GLTF and companion buffer were retrieved | Hold; no reliable creator/licence provenance was found |
+| Character integration test | GitHub Actions run 38304798873: 60 passed, 0 failed | Technical pass only; not visual approval |
+| Project asset loader | Same run logged 22 models and 519 audio assets; music count was 0 | Existing content is not a complete world asset set; music and several environment categories remain missing |
+| Platform export | Windows and Linux succeeded; Android export failed because a valid Java SDK path was missing | Android packaging blocker is environment configuration, not an asset-import failure |
+| Modular outfit archive | A script can obtain an archive from an external Drive location, but no archive, inventory, or licence file was found in tracked repository contents | Acquisition unconfirmed; do not count it as downloaded |
+| Kaggle generation | Generation scripts exist, but no corresponding completed generated-asset output was evidenced in the reviewed Actions run | Script-only evidence; do not count outputs as acquired |
+| Other legacy animation references | Referenced by scripts, but file presence and current licence were not established in this audit | Blocked from distribution |
+
+Official source evidence: [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) labels the pack CC0. The repository does not preserve the exact original archive licence file, so the library's provenance rule still requires it to be retained before a raw-file transfer. The creator's page is not a substitute for retaining the licence supplied with the actual downloaded archive.
+
+The project is still pinned to Godot 4.7.2 in its documentation. The shared library's current stable target is Godot 4.8; Asharaya therefore needs a separate engine-upgrade and revalidation pass before being marked release-ready.

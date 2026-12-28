@@ -1,0 +1,32 @@
+name: Kaggle Worker Contract (CPU only)
+
+on:
+  push:
+    paths:
+      - "notebooks/kaggle_worker.py"
+  pull_request:
+    paths:
+      - "notebooks/kaggle_worker.py"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  contract:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Run worker without GPU (must not require CUDA)
+        run: |
+          python notebooks/kaggle_worker.py \
+            --manifest examples/manifests/demo_prop.json \
+            --checkpoint-dir /tmp/craf-checkpoints \
+            --output-dir /tmp/craf-worker-output
+          test -s /tmp/craf-worker-output/worker-environment.json

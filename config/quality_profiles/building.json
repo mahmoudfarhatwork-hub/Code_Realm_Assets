@@ -1,0 +1,10 @@
+{
+  "kind": "building",
+  "weights": {
+    "geometry": 25,
+    "materials": 20,
+    "godot_compatibility": 15,
+    "performance": 15,
+    "visual_consistency": 25
+  }
+}

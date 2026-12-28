@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "repository": "mahmoudfarhatwork-hub/Code_Realm",
+  "source_commit": "45f5ced32757ac4e37364d15583f6406401d01aedcd2d265b6f3a36c396aebb0",
+  "integration_test": "tests/asset_import_validation.gd",
+  "purpose": "Pinned Code Realm main commit containing the merged actual-project GLB import audit.",
+  "temporary_draft_pin": false
+}

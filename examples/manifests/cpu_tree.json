@@ -1,0 +1,35 @@
+{
+  "asset_id": "cpu-forest-tree",
+  "name": "Forest Starter Tree",
+  "kind": "vegetation",
+  "revision": 1,
+  "primary_file": "archive/raw/cpu-forest-tree/r0001/cpu-forest-tree.glb",
+  "source_name": "Original CPU procedural test asset",
+  "source_url": "internal://craf-cpu-procedural-smoke",
+  "generator_name": "CRAF CPU procedural Blender",
+  "generator_version": "0.3.0",
+  "license": {
+    "name": "Original procedural output",
+    "status": "original",
+    "source_url": "internal://craf-original-procedural-output",
+    "author": "Code Realm Asset Factory",
+    "evidence": "Generated from project-authored procedural geometry code with a recorded deterministic seed."
+  },
+  "parent_asset_id": "",
+  "tags": [
+    "procedural",
+    "cpu-smoke",
+    "tree"
+  ],
+  "intended_use": "CPU-only procedural starter geometry smoke test; not a final game asset.",
+  "godot_target": "4.8",
+  "metadata": {
+    "procedural": {
+      "model": "tree",
+      "seed": 43,
+      "scale": 1,
+      "detail": 2
+    },
+    "review_note": "Blockout-quality smoke output. Human visual review and Godot import remain required."
+  }
+}

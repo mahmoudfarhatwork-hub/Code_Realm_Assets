@@ -1,0 +1,11 @@
+{
+  "kind": "vegetation",
+  "weights": {
+    "geometry": 15,
+    "materials": 20,
+    "collision": 10,
+    "godot_compatibility": 15,
+    "performance_lod": 20,
+    "visual_consistency": 20
+  }
+}

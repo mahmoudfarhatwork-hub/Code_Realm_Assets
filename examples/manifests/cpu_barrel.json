@@ -1,0 +1,35 @@
+{
+  "asset_id": "cpu-forest-barrel",
+  "name": "Forest Barrel",
+  "kind": "prop",
+  "revision": 1,
+  "primary_file": "archive/raw/cpu-forest-barrel/r0001/cpu-forest-barrel.glb",
+  "source_name": "Original CPU procedural test asset",
+  "source_url": "internal://craf-cpu-procedural-smoke",
+  "generator_name": "CRAF CPU procedural Blender",
+  "generator_version": "0.3.0",
+  "license": {
+    "name": "Original procedural output",
+    "status": "original",
+    "source_url": "internal://craf-original-procedural-output",
+    "author": "Code Realm Asset Factory",
+    "evidence": "Generated from project-authored procedural geometry code with a recorded deterministic seed."
+  },
+  "parent_asset_id": "",
+  "tags": [
+    "procedural",
+    "cpu-smoke",
+    "barrel"
+  ],
+  "intended_use": "CPU-only procedural prop blockout for pipeline validation; not a final game asset.",
+  "godot_target": "4.8",
+  "metadata": {
+    "procedural": {
+      "model": "barrel",
+      "seed": 23,
+      "scale": 1,
+      "detail": 2
+    },
+    "review_note": "Blockout-quality smoke output. Human visual review and Godot import remain required."
+  }
+}

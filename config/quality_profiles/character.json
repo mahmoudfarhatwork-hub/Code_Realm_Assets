@@ -1,0 +1,12 @@
+{
+  "kind": "character",
+  "weights": {
+    "geometry": 15,
+    "materials": 10,
+    "rigging": 15,
+    "animation": 20,
+    "godot_compatibility": 15,
+    "performance": 10,
+    "visual_consistency": 15
+  }
+}

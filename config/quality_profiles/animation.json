@@ -1,0 +1,12 @@
+{
+  "kind": "animation",
+  "weights": {
+    "rig_integrity": 15,
+    "motion_quality": 25,
+    "foot_sliding_and_contacts": 15,
+    "root_motion": 10,
+    "transitions": 10,
+    "godot_compatibility": 15,
+    "performance": 10
+  }
+}

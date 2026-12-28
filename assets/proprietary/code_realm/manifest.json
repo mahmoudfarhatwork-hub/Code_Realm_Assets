@@ -986,5 +986,38 @@
       "rights_status": "owner_asserted_proprietary",
       "release_status": "excluded_from_open_license_exports"
     }
-  ]
+  ],
+  "validation": {
+    "status": "passed",
+    "recorded_at": "2026-12-28",
+    "library_ci": {
+      "workflow_run_id": 52357178790,
+      "tested_commit": "28ff226de612463a106a25843efa01cfbde6e6b92ff17f276537552eb48e798f",
+      "python_versions": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ],
+      "pytest": "81 passed",
+      "lint": "passed"
+    },
+    "consumer_project": {
+      "repository": "mahmoudfarhatwork-hub/Code_Realm",
+      "tested_commit": "23efaa7db2338427272e3e079431be3244a452bfbdb8c41c7fbf3ba1e6401fd5",
+      "workflow_run_id": 52237113130,
+      "engine": "Godot 4.8 stable",
+      "asset_import": {
+        "files": 92,
+        "loaded": 92,
+        "mesh_nodes": 2215,
+        "surfaces": 2215,
+        "failed": 0
+      },
+      "gameplay_logic_tests": {
+        "passed": 567,
+        "failed": 0
+      }
+    },
+    "note": "Library CI verifies all 92 binary files against their recorded Git object SHA-256 and parses their GLB v2 structure. The Code Realm integration workflow separately imports all 92 consumer copies in Godot 4.8."
+  }
 }

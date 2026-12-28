@@ -28,9 +28,34 @@
         "asset_namespace": "assets/proprietary/code_realm/models",
         "manifest": "assets/proprietary/code_realm/manifest.json",
         "rights_status": "owner_asserted_proprietary_all_rights_reserved",
-        "distribution_status": "copied_to_library_branch_pending_ci_and_pr",
+        "distribution_status": "copied_ci_passed_pr_open_pending_merge",
         "runtime_copy_path": "Code_Realm/assets/models",
-        "sync_policy": "preserve consumer paths; require per-file Git object SHA-256 equality before updates"
+        "sync_policy": "preserve consumer paths; require per-file Git object SHA-256 equality before updates",
+        "validation": {
+          "library_workflow_run": 52357178790,
+          "library_tested_commit": "28ff226de612463a106a25843efa01cfbde6e6b92ff17f276537552eb48e798f",
+          "python_versions": [
+            "3.11",
+            "3.12",
+            "3.13"
+          ],
+          "pytest_result": "81 passed",
+          "lint_result": "passed",
+          "project_workflow_run": 52237113130,
+          "project_tested_commit": "23efaa7db2338427272e3e079431be3244a452bfbdb8c41c7fbf3ba1e6401fd5",
+          "godot_version": "4.8.stable",
+          "godot_asset_import": {
+            "files": 92,
+            "loaded": 92,
+            "mesh_nodes": 2215,
+            "surfaces": 2215,
+            "failed": 0
+          },
+          "gameplay_logic_tests": {
+            "passed": 567,
+            "failed": 0
+          }
+        }
       }
     },
     {

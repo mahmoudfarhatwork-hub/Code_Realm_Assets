@@ -22,7 +22,7 @@
     "licence_verified": 0,
     "release_accepted": 0
   },
-  "migration_status": "copied_to_canonical_library_pending_ci_validation",
+  "migration_status": "copied_and_ci_validated_pr_open_pending_merge",
   "note": "All 92 assets were copied as byte-identical Git blobs into Code_Realm_Assets on the catalogue branch. CI integrity and Godot import tests remain required. Owner assertion is recorded; independent original authorship and embedded component review are not claimed.",
   "assets": [
     {
@@ -1039,5 +1039,31 @@
     }
   ],
   "owner_rights_status": "owner_asserted_proprietary",
-  "independently_verified_authorship": false
+  "independently_verified_authorship": false,
+  "validation": {
+    "library_workflow_run": 52357178790,
+    "library_tested_commit": "28ff226de612463a106a25843efa01cfbde6e6b92ff17f276537552eb48e798f",
+    "python_versions": [
+      "3.11",
+      "3.12",
+      "3.13"
+    ],
+    "pytest_result": "81 passed",
+    "lint_result": "passed",
+    "consumer_project": "mahmoudfarhatwork-hub/Code_Realm",
+    "project_workflow_run": 52237113130,
+    "project_tested_commit": "23efaa7db2338427272e3e079431be3244a452bfbdb8c41c7fbf3ba1e6401fd5",
+    "godot_version": "4.8.stable",
+    "godot_asset_import": {
+      "files": 92,
+      "loaded": 92,
+      "mesh_nodes": 2215,
+      "surfaces": 2215,
+      "failed": 0
+    },
+    "gameplay_logic_tests": {
+      "passed": 567,
+      "failed": 0
+    }
+  }
 }

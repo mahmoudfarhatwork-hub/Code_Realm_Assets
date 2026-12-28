@@ -178,29 +178,33 @@ jobs:
               raise SystemExit(1)
           PY
 
+      - name: Install verified official Blender runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP"
+          archive="blender-5.2.5-linux-x64.tar.xz"
+          base="https://download.blender.org/release/Blender5.2"
+          curl --retry 3 --retry-delay 2 -fsSL "$base/$archive" -o "$archive"
+          curl --retry 3 --retry-delay 2 -fsSL "$base/blender-5.2.5.sha256" -o blender-5.2.5.sha256
+          expected="$(awk -v f="$archive" '$2 == f || $2 == "*" f {print $1; exit}' blender-5.2.5.sha256)"
+          if [[ ! "$expected" =~ ^[[:xdigit:]]{64}$ ]]; then
+            echo "::error::Official Blender SHA-256 sidecar did not contain the expected archive entry"
+            cat blender-5.2.5.sha256
+            exit 1
+          fi
+          actual="$(sha256sum "$archive" | awk '{print $1}')"
+          [[ "$actual" == "$expected" ]] || { echo "::error::Blender archive SHA-256 mismatch"; exit 1; }
+          mkdir -p "$RUNNER_TEMP/blender-runtime"
+          tar -xJf "$archive" -C "$RUNNER_TEMP/blender-runtime"
+          test -x "$RUNNER_TEMP/blender-runtime/blender-5.2.5-linux-x64/blender"
+          echo "Verified official Blender archive SHA-256: $actual"
+
       - name: Run Blender headless startup and render smoke test
         shell: bash
         run: |
           set -euo pipefail
-          root="$RUNNER_TEMP/kaggle-import"
-          blender_bin="$root/blender-5.2.5/blender"
-          test -f "$blender_bin" || { echo "::error::Blender executable not found at $blender_bin"; exit 1; }
-          chmod +x "$blender_bin"
-          file "$blender_bin"
-          lib_path="$(find -L "$root/blender-5.2.5" -type f \( -name '*.so' -o -name '*.so.*' \) -printf '%h\n' | sort -u | paste -sd: -)"
-          if [[ -z "$lib_path" ]]; then
-            echo "::error::No bundled shared libraries found in Blender distribution"
-            find "$root/blender-5.2.5" -maxdepth 4 -type d | head -80
-            exit 1
-          fi
-          export LD_LIBRARY_PATH="$lib_path:${LD_LIBRARY_PATH:-}"
-          echo "Bundled library directories: $(printf '%s' "$lib_path" | tr ':' '\n' | wc -l)"
-          missing="$(ldd "$blender_bin" 2>/dev/null | grep 'not found' || true)"
-          if [[ -n "$missing" ]]; then
-            echo "$missing"
-            echo "::error::Blender is missing shared libraries"
-            exit 1
-          fi
+          blender_bin="$RUNNER_TEMP/blender-runtime/blender-5.2.5-linux-x64/blender"
           "$blender_bin" --version
           "$blender_bin" --background --factory-startup --disable-autoexec --python-expr '
           import bpy

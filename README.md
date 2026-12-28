@@ -189,6 +189,11 @@ The current JSON registry and file queue are single-coordinator tools. They are 
 - Never put credentials in code, manifests, notebook outputs, issues, or logs.
 - Review `docs/` before turning on any generator, remote storage, or GPU worker.
 
+## Verified third-party packs
+
+- `kenney-ui-sfx-set-v1`: 151 Kenney UI SFX files (OGG/WAV, 3,409,889 bytes), licensed CC0-1.0. The original folder `LICENSE.txt` is preserved at `assets/third_party/kenney_ui_sfx_set/LICENSE.txt`; see `PROVENANCE.md`, `manifests/third_party/kenney_ui_sfx_set/pack.json`, and `reports/validation/kenney_ui_sfx_set_inventory_2026-12-28.json`. The files were present in Asharaya's source UI folder and the original project CI logged 151 loaded UI sounds. Three selected files were re-fetched from source and library and compared byte-for-byte. A fresh Godot 4.8 consumer import is still required before marking each project integrated.
+- Code Realm may consume this package through the central library, but its runtime has not yet been updated to use these sounds.
+
 ## Shared-library use by projects
 
 - `config/projects.json` is the consumer registry. Each game must declare its repository, engine version policy, integration test, target platforms, and last verified commit.

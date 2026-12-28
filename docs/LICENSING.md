@@ -13,4 +13,6 @@ Statuses:
 
 A site's general terms do not automatically license every asset hosted there. A permissive code license does not automatically license model weights or training data. Never assume open weights means unrestricted commercial use.
 
+Because this repository is a public, reusable asset library, distinguish two rights: (1) permission to include an asset in a finished game/product, and (2) permission to redistribute the asset itself through this shared repository to project collaborators and the public. Both must be explicitly compatible with the intended use. A licence such as Quaternius QAL may permit commercial game use while prohibiting standalone asset redistribution; such files must not be committed to this public shared library. Keep only provenance metadata and a blocked/external-use status here, or use a separately controlled project-local acquisition workflow that complies with the licence.
+
 The repository is public during initial development. Do not upload private or non-redistributable files to it. License approval for use inside the game is distinct from permission to publish raw source files in this public repository. Obtain the separate rights needed for each type of redistribution.

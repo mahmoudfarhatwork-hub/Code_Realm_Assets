@@ -204,7 +204,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          blender_bin="$RUNNER_TEMP/blender-runtime/blender-5.2.5-linux-x64/blender"
+          blender_root="$RUNNER_TEMP/blender-runtime/blender-5.2.5-linux-x64"
+          blender_bin="$blender_root/blender"
+          test -x "$blender_bin" || { echo "::error::Verified Blender executable is missing"; exit 1; }
+          lib_path="$(find -L "$blender_root" -type f \( -name '*.so' -o -name '*.so.*' \) -printf '%h\n' | sort -u | paste -sd: -)"
+          if [[ -n "$lib_path" ]]; then
+            export LD_LIBRARY_PATH="$lib_path:\${LD_LIBRARY_PATH:-}"
+          fi
+          missing="$(ldd "$blender_bin" 2>/dev/null | grep 'not found' || true)"
+          if [[ -n "$missing" ]]; then
+            printf '%s\n' "$missing"
+            echo "::error::Official Blender runtime has unresolved shared libraries"
+            exit 1
+          fi
+          mkdir -p audit-report
           "$blender_bin" --version
           "$blender_bin" --background --factory-startup --disable-autoexec --python-expr '
           import bpy
@@ -228,12 +241,12 @@ jobs:
           scene.render.resolution_y = 128
           scene.render.resolution_percentage = 100
           scene.render.image_settings.file_format = "PNG"
-          scene.render.filepath = "/tmp/blender-smoke.png"
+          scene.render.filepath = "audit-report/blender-smoke.png"
           bpy.ops.render.render(write_still=True)
           print("BLENDER_SMOKE_RENDER_OK /tmp/blender-smoke.png")
           '
-          test -s /tmp/blender-smoke.png
-          file /tmp/blender-smoke.png
+          test -s audit-report/blender-smoke.png
+          file audit-report/blender-smoke.png
 
       - name: Upload audit report
         if: always()

@@ -1,0 +1,46 @@
+{
+  "asset_id": "quaternius.building2-small",
+  "content_sha256": "ea2a7c4119c230fadb190ab064e0112aedf92bfa649a5dfcd66f29d653e2ef0f",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "not-published",
+  "godot_target": "4.8",
+  "intended_use": "Small modular building.",
+  "kind": "building",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Official Quaternius pack page marks the pack CC0 and says free for personal/commercial use: https://quaternius.com/packs/buildings.html. Catalog record identifies the author as Quaternius and the item license as CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. Catalog: https://huggingface.co/datasets/codepawl/quaternius-glb. Rights checked for modification and redistribution.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-cc0-starter-2026-12-28",
+    "catalog_animated": false,
+    "catalog_animation_clips": [],
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_engine_file": "engine/buildings__Building2_Small/buildings__Building2_Small.glb",
+    "catalog_id": "buildings/Building2_Small",
+    "catalog_rigged": false,
+    "catalog_triangle_count": 5160,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 208768,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Building2 Small",
+  "primary_file": "assets/candidates/quaternius/buildings/building2-small.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Buildings Pack",
+  "source_url": "https://quaternius.com/packs/buildings.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "building"
+  ]
+}

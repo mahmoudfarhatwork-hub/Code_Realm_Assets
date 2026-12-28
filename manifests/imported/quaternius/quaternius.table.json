@@ -1,0 +1,46 @@
+{
+  "asset_id": "quaternius.table",
+  "content_sha256": "5faedd20344648f93e396365edac8a8a714e9c5138d808cc1b3e93d83f16f7b2",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "not-published",
+  "godot_target": "4.8",
+  "intended_use": "Table for classroom/workspace scenes.",
+  "kind": "prop",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Official Quaternius pack page marks the pack CC0 and says free for personal/commercial use: https://quaternius.com/packs/furniture.html. Catalog record identifies the author as Quaternius and the item license as CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. Catalog: https://huggingface.co/datasets/codepawl/quaternius-glb. Rights checked for modification and redistribution.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-cc0-starter-2026-12-28",
+    "catalog_animated": false,
+    "catalog_animation_clips": [],
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_engine_file": "engine/furniture__Table/furniture__Table.glb",
+    "catalog_id": "furniture/Table",
+    "catalog_rigged": false,
+    "catalog_triangle_count": 144,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 7612,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Table",
+  "primary_file": "assets/candidates/quaternius/props/table.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Furniture Pack",
+  "source_url": "https://quaternius.com/packs/furniture.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "prop"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "asset_id": "quaternius.flower-1",
+  "content_sha256": "e0cc1bf907af09d532362ae860529de7d6296cd4112e73fcc6e57f6edb4e31da",
+  "generator_name": "Quaternius original model; engine-ready GLB from CodePawl catalog",
+  "generator_version": "not-published",
+  "godot_target": "4.8",
+  "intended_use": "Decorative vegetation.",
+  "kind": "vegetation",
+  "license": {
+    "author": "Quaternius",
+    "commercial_use": true,
+    "evidence": "Official Quaternius pack page marks the pack CC0 and says free for personal/commercial use: https://quaternius.com/packs/ultimatecrops.html. Catalog record identifies the author as Quaternius and the item license as CC0-1.0. CC0 deed: https://creativecommons.org/publicdomain/zero/1.0/. Catalog: https://huggingface.co/datasets/codepawl/quaternius-glb. Rights checked for modification and redistribution.",
+    "modifications": true,
+    "name": "CC0-1.0",
+    "redistribution": true,
+    "source_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "status": "verified"
+  },
+  "metadata": {
+    "batch_id": "quaternius-cc0-starter-2026-12-28",
+    "catalog_animated": false,
+    "catalog_animation_clips": [],
+    "catalog_dataset": "codepawl/quaternius-glb",
+    "catalog_engine_file": "engine/ultimatecrops__Flower_1/ultimatecrops__Flower_1.glb",
+    "catalog_id": "ultimatecrops/Flower_1",
+    "catalog_rigged": false,
+    "catalog_triangle_count": 80,
+    "catalog_url": "https://huggingface.co/datasets/codepawl/quaternius-glb",
+    "file_size_bytes": 5508,
+    "godot_import_test": "pending",
+    "release_status": "blocked_until_human_approval",
+    "review_status": "pending_human_review"
+  },
+  "name": "Flower 1",
+  "primary_file": "assets/candidates/quaternius/vegetation/flower-1.glb",
+  "revision": 1,
+  "source_name": "Quaternius — Ultimate Crops Pack",
+  "source_url": "https://quaternius.com/packs/ultimatecrops.html",
+  "tags": [
+    "candidate",
+    "cc0-1.0",
+    "godot-4.8",
+    "quaternius",
+    "vegetation"
+  ]
+}

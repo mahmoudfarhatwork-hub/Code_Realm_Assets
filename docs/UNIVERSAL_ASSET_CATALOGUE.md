@@ -22,7 +22,7 @@ Do not accept assets based only on a page saying “free”. Review the licence 
 
 **Animation:** locomotion, idle variations, turns, jumps/landings, climbing/swimming/mount transitions where implemented; social emotes; work loops (farming, crafting, smithing, cooking, fishing, mining, woodcutting, carrying); merchant interactions; animal and creature behaviour; facial/lip-sync only if dialogue voice is implemented. Retargeted clips require skeleton mapping, root-motion, foot-contact/slide, and transition checks.
 
-Candidate sources: Quaternius Fantasy Races, Universal Base Characters, RPG Character Pack, Ultimate Animated Character Pack; Kenney only after per-pack licence and format review. Use bundled clips with their matching rigs whenever possible.
+Candidate sources: Quaternius Fantasy Races, Universal Base Characters, RPG Character Pack, Ultimate Animated Character Pack; Kenney only after per-pack licence and format review. Use bundled clips with their matching rigs whenever possible. Important: the official Fantasy Races page currently identifies QAL, not CC0. QAL allows commercial product use but prohibits standalone redistribution of the asset files; therefore it is blocked from this public shared asset repository unless the exact pack's included licence grants broader rights. Keep it as an external-use candidate only, not a centrally stored asset.
 
 ## 2. Animals, pets, and mounts
 

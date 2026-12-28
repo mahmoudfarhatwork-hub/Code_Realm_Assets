@@ -18,8 +18,20 @@
       "engine_policy": "latest-stable",
       "integration_config": "config/game-integration.json",
       "integration_test": "tests/asset_import_validation.gd",
-      "target_platforms": ["Windows", "Android"],
-      "notes": "Existing verified consumer pin is maintained separately in config/game-integration.json."
+      "target_platforms": [
+        "Windows",
+        "Android"
+      ],
+      "notes": "Existing verified consumer pin is maintained separately in config/game-integration.json.",
+      "asset_library": {
+        "repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
+        "asset_namespace": "assets/proprietary/code_realm/models",
+        "manifest": "assets/proprietary/code_realm/manifest.json",
+        "rights_status": "owner_asserted_proprietary_all_rights_reserved",
+        "distribution_status": "copied_to_library_branch_pending_ci_and_pr",
+        "runtime_copy_path": "Code_Realm/assets/models",
+        "sync_policy": "preserve consumer paths; require per-file Git object SHA-256 equality before updates"
+      }
     },
     {
       "project_id": "asharaya",
@@ -29,7 +41,10 @@
       "engine_policy": "latest-stable",
       "integration_config": null,
       "integration_test": null,
-      "target_platforms": ["Windows", "Android"],
+      "target_platforms": [
+        "Windows",
+        "Android"
+      ],
       "notes": "The Asharaya catalogue is included in docs/UNIVERSAL_ASSET_CATALOGUE.md. Do not claim project import compatibility or source-repository reconciliation until its authoritative repository and commit are confirmed."
     }
   ]

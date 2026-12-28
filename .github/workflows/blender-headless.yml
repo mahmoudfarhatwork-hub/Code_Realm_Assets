@@ -335,7 +335,34 @@ jobs:
             exit 1
           }
           printf '%s\\n' "$test_output"
-          grep -Eq "ASSET_IMPORT_RESULT \\| files=100 \\| loaded=100 \\| mesh_nodes=[0-9]+ \\| surfaces=[0-9]+ \\| failed=0" <<< "$test_output"
+          expected_asset_count="$(find "$project_root/assets/models" -type f -iname '*.glb' | wc -l | tr -d ' ')"
+          python3 - "$test_output" "$expected_asset_count" "$candidate_count" <<'PY'
+          import re
+          import sys
+
+          output, expected_text, candidates_text = sys.argv[1:]
+          expected = int(expected_text)
+          candidates = int(candidates_text)
+          match = re.search(
+              r"ASSET_IMPORT_RESULT \\| files=(\\d+) \\| loaded=(\\d+) \\| mesh_nodes=(\\d+) \\| surfaces=(\\d+) \\| failed=(\\d+)",
+              output,
+          )
+          if match is None:
+              raise SystemExit("Missing machine-readable actual-project GLB audit summary")
+          files, loaded, mesh_nodes, surfaces, failed = map(int, match.groups())
+          if files != expected or loaded != expected or failed != 0:
+              raise SystemExit(
+                  f"Actual project GLB audit mismatch: files={files}, loaded={loaded}, expected={expected}, failed={failed}"
+              )
+          if candidates != 9 or mesh_nodes <= 0 or surfaces <= 0:
+              raise SystemExit(
+                  f"Invalid asset evidence: candidates={candidates}, mesh_nodes={mesh_nodes}, surfaces={surfaces}"
+              )
+          print(
+              f"ACTUAL_GAME_GLBS_PASS | project_glbs={files} | generated_candidates={candidates} | "
+              f"mesh_nodes={mesh_nodes} | surfaces={surfaces} | failed={failed}"
+          )
+          PY
 
       - name: Enforce aggregate batch, capture, and engine gates after preserving diagnostics
         if: always()

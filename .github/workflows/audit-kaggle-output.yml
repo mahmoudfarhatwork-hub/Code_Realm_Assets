@@ -208,6 +208,14 @@ jobs:
           sudo apt-get install -y libegl1 libgl1 libglx-mesa0 libxkbcommon0 libxrender1 libxi6 libxfixes3 libxext6 libx11-6 libsm6 libice6
           ldconfig -p | grep -F 'libEGL.so.1'
 
+      - name: Install headless OpenGL runtime dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libgl1-mesa-dri libgbm1 libxkbcommon0
+          sudo rm -rf /var/lib/apt/lists/*
+
       - name: Run Blender headless startup and render smoke test
         shell: bash
         run: |
@@ -225,6 +233,8 @@ jobs:
             echo "::error::Official Blender runtime has unresolved shared libraries"
             exit 1
           fi
+          export EGL_PLATFORM=surfaceless
+          export LIBGL_ALWAYS_SOFTWARE=1
           mkdir -p audit-report
           "$blender_bin" --version
           "$blender_bin" --background --factory-startup --disable-autoexec --python-expr '

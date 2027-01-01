@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "policy": "The shared asset library is canonical. Each consuming project has an independent engine pin, integration test, platform profile, and verified commit.",
+  "default_engine_policy": {
+    "engine": "Godot",
+    "channel": "latest-stable",
+    "prerelease_allowed_for_release_gate": false,
+    "verified_latest_stable_as_of": "2026-12-28",
+    "verified_version": "4.8-stable",
+    "official_release_url": "https://godotengine.org/download/archive/"
+  },
+  "projects": [
+    {
+      "project_id": "code_realm",
+      "display_name": "Code Realm",
+      "repository": "mahmoudfarhatwork-hub/Code_Realm",
+      "status": "registered",
+      "engine_policy": "latest-stable",
+      "integration_config": "config/game-integration.json",
+      "integration_test": "tests/asset_import_validation.gd",
+      "target_platforms": [
+        "Windows",
+        "Android"
+      ],
+      "notes": "Existing verified consumer pin is maintained separately in config/game-integration.json.",
+      "asset_library": {
+        "repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
+        "asset_namespace": "assets/proprietary/code_realm/models",
+        "manifest": "assets/proprietary/code_realm/manifest.json",
+        "rights_status": "owner_asserted_proprietary_all_rights_reserved",
+        "distribution_status": "copied_ci_passed_pr_open_pending_merge",
+        "runtime_copy_path": "Code_Realm/assets/models",
+        "sync_policy": "preserve consumer paths; require per-file Git object SHA-256 equality before updates",
+        "validation": {
+          "library_workflow_run": 52357178790,
+          "library_tested_commit": "28ff226de612463a106a25843efa01cfbde6e6b92ff17f276537552eb48e798f",
+          "python_versions": [
+            "3.11",
+            "3.12",
+            "3.13"
+          ],
+          "pytest_result": "81 passed",
+          "lint_result": "passed",
+          "project_workflow_run": 52237113130,
+          "project_tested_commit": "23efaa7db2338427272e3e079431be3244a452bfbdb8c41c7fbf3ba1e6401fd5",
+          "godot_version": "4.8.stable",
+          "godot_asset_import": {
+            "files": 92,
+            "loaded": 92,
+            "mesh_nodes": 2215,
+            "surfaces": 2215,
+            "failed": 0
+          },
+          "gameplay_logic_tests": {
+            "passed": 567,
+            "failed": 0
+          }
+        },
+        "shared_available_packages": [
+          {
+            "asset_id": "kenney-ui-sfx-set-v1",
+            "path": "assets/third_party/kenney_ui_sfx_set",
+            "manifest": "manifests/third_party/kenney_ui_sfx_set/pack.json",
+            "license": "CC0-1.0",
+            "files": 151,
+            "total_bytes": 3409889,
+            "integration_status": "available_in_shared_library_not_yet_copied_or_integrated_into_Code_Realm_runtime"
+          }
+        ]
+      }
+    },
+    {
+      "project_id": "asharaya",
+      "display_name": "Asharaya",
+      "repository": "mahmoudfarhatwork-hub/Asharaya",
+      "legacy_repository": "mahmoudfarhatwork-hub/Asharaya_V1",
+      "status": "registered_asset_audit_in_progress",
+      "source_commit": "a15820917983ec94b426051e3178f097212af1b7",
+      "source_commit_date": "2026-10-12",
+      "project_engine_version": "Godot 4.7.2-stable",
+      "engine_policy": "latest-stable",
+      "target_engine_version": "Godot 4.8-stable",
+      "upgrade_required": true,
+      "integration_test": "godot_project_FINAL/tests/character_selftest.gd",
+      "asset_loader": "godot_project_FINAL/scripts/AssetAutoLoader.gd",
+      "target_platforms": [
+        "Windows",
+        "Linux",
+        "Android"
+      ],
+      "asset_library": {
+        "repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
+        "distribution_status": "Kenney UI SFX CC0 pack ingested into shared library; source project already contains the 151-file set; runtime sync verified by 3-file byte-for-byte spot checks; full 4.8 reimport pending",
+        "verified_project_local_assets": {
+          "humanoid_base_models": {
+            "count": 2,
+            "format": "glTF 2.0",
+            "presence_verified": true
+          },
+          "animation_bundles": {
+            "count": 2,
+            "format": "GLB 2.0",
+            "presence_verified": true,
+            "shared_distribution": "held_pending_content_and_archive_review"
+          },
+          "environment_model_example": {
+            "count": 1,
+            "format": "glTF 2.0 plus BIN buffer",
+            "presence_verified": true,
+            "source_license": "unknown_hold"
+          }
+        },
+        "validation": {
+          "workflow_run": 38304798873,
+          "tested_commit": "a15820917983ec94b426051e3178f097212af1b7",
+          "validation_date": "2026-10-12",
+          "character_selftest": "60 passed; 0 failed",
+          "imported_model_count": 22,
+          "imported_audio_count": 519,
+          "imported_music_count": 0,
+          "windows_export": "passed",
+          "linux_export": "passed",
+          "android_export": "failed_missing_java_sdk_path",
+          "visual_asset_review": "not_verified"
+        },
+        "rights_review": {
+          "quaternius_universal_base_characters": "official_creator_page_labels_CC0; exact downloaded archive license file not retained in repository; preserve archive license before shared-library ingestion",
+          "quaternius_animation_bundles": "project-local files verified; no raw transfer to shared library pending exact archive evidence and content filtering",
+          "mixamo_references": "presence and current licence not verified; do not redistribute",
+          "modular_character_outfits_drive_archive": "download script exists; archive/inventory/licence evidence not found in tracked repository",
+          "kaggle_asset_generation": "generator scripts exist; no matching completed asset-output artifact was found in the reviewed GitHub Actions run",
+          "common_tree_gltf": "file presence verified; creator and licence provenance not verified; hold from redistribution"
+        },
+        "verified_shared_packages": [
+          {
+            "asset_id": "kenney-ui-sfx-set-v1",
+            "path": "assets/third_party/kenney_ui_sfx_set",
+            "manifest": "manifests/third_party/kenney_ui_sfx_set/pack.json",
+            "license": "CC0-1.0",
+            "files": 151,
+            "total_bytes": 3409889,
+            "source_license_file": "godot_project_FINAL/assets/sounds/ui/LICENSE.txt",
+            "source_commit": "a15820917983ec94b426051e3178f097212af1b7",
+            "ingestion_commit": "a2f686ca0b42eb8998498fc3711b3baf93383130f5668a5fb2a75250aa4d9f71",
+            "source_runtime_status": "already present and imported in source project's Godot 4.7.2 run",
+            "destination_status": "committed in feature branch, PR open",
+            "spot_checks_byte_equal": [
+              "back_001.ogg",
+              "click1.wav",
+              "switch38.wav"
+            ],
+            "runtime_reimport_on_Godot_4_8": "pending"
+          }
+        ]
+      },
+      "notes": "Asharaya_V1 is treated as a legacy copy, not a separate canonical consumer. The current Asharaya main repository is the canonical source. The reviewed GitHub Actions run is dated 2026-10-12 and is not a current 4.8 validation."
+    }
+  ]
+}

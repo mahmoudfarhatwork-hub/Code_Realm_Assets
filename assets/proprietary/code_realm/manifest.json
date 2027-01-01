@@ -1,0 +1,1023 @@
+{
+  "schema_version": 1,
+  "asset_set_id": "code_realm_owner_proprietary_glb_v1",
+  "name": "Code Realm owner-proprietary GLB collection",
+  "created_at": "2026-12-28",
+  "owner_rights_record": {
+    "status": "owner_asserted_proprietary",
+    "confirmation_date": "2026-12-28",
+    "basis": "The repository owner confirmed these assets should be treated as their own proprietary work and explicitly instructed storage in the public shared asset repository.",
+    "independently_verified_authorship": false,
+    "note": "Git history records repository introduction/consolidation but cannot independently prove original authorship or exclude embedded third-party components."
+  },
+  "license": {
+    "identifier": "LicenseRef-Proprietary-Code-Realm-Assets",
+    "display_name": "Proprietary — All Rights Reserved",
+    "open_source_license": false,
+    "public_reuse_granted": false,
+    "commercial_reuse_granted": false,
+    "modification_granted": false,
+    "redistribution_granted": false,
+    "ai_training_granted": false,
+    "note": "No public reuse license is granted. Obtain separate written permission from the owner before using, modifying, redistributing, reselling, sublicensing, or training AI on these raw assets."
+  },
+  "repository_visibility": {
+    "repository": "mahmoudfarhatwork-hub/Code_Realm_Assets",
+    "visibility": "public",
+    "warning": "The repository is public, so files in this branch are publicly downloadable. All-rights-reserved means no reuse permission is granted; it does not make the files confidential or access-controlled."
+  },
+  "source": {
+    "repository": "mahmoudfarhatwork-hub/Code_Realm",
+    "branch": "main",
+    "source_snapshot_commit": "23efaa7db2338427272e3e079431be3244a452bfbdb8c41c7fbf3ba1e6401fd5",
+    "original_asset_introduction_commit": "4e6a043cc304d42da30eded8dbc2b371577bd11354355a9940697c8a132e6c33",
+    "source_scope": "assets/models/**/*.glb"
+  },
+  "totals": {
+    "files": 92,
+    "total_bytes": 3052684,
+    "unique_git_objects": 91,
+    "categories": {
+      "enemies_obstacles": 30,
+      "mentors": 10,
+      "npcs": 40,
+      "player": 2,
+      "worlds": 10
+    },
+    "duplicate_groups": [
+      {
+        "git_object_sha256": "26d69c208f305f773be1d7b12918dad918ce3faa06e82ea40b6d11c3a2b76e7f",
+        "paths": [
+          "assets/models/player/player_character_v1.glb",
+          "assets/models/player/player_character_v1_standalone.glb"
+        ]
+      }
+    ]
+  },
+  "integrity": {
+    "verification": "destination Git blob object SHA-256 matched source Git blob object SHA-256 for every copied file",
+    "note": "The recorded value is the SHA-256 Git object ID (hash of Git blob header plus content), not the raw-file SHA-256."
+  },
+  "destination_policy": {
+    "canonical_asset_root": "assets/proprietary/code_realm/",
+    "consuming_project_runtime_copy": "mahmoudfarhatwork-hub/Code_Realm/assets/models",
+    "preserve_consumer_paths": true,
+    "sync_rule": "Consumer project copies must match the corresponding library Git object SHA-256. Never move or rename a runtime path without updating the consumer project and tests.",
+    "included_in_open_asset_exports": false
+  },
+  "assets": [
+    {
+      "asset_id": "models_enemies_obstacles_enemy_01_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_01.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_01.glb",
+      "size_bytes": 10312,
+      "git_object_sha256": "772cb4513d0268371814e546dd346b7a1790c3c940dc7133146fdcd31b8982d2",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_02_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_02.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_02.glb",
+      "size_bytes": 16672,
+      "git_object_sha256": "5cdfa3576e27a5337e134cfec9ff83da577519cbaa7212649718362236417c48",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_03_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_03.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_03.glb",
+      "size_bytes": 15328,
+      "git_object_sha256": "33bf65b40b7d12715acaa513ff2b6d3b5df251d0a6d0ab34db8a93819f6c8105",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_04_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_04.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_04.glb",
+      "size_bytes": 5440,
+      "git_object_sha256": "800aca548ef7a4336fe7e2f0bb2dc12bd394de3a666ec19a732c1de2ca21c776",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_05_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_05.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_05.glb",
+      "size_bytes": 10312,
+      "git_object_sha256": "4cc171f67e5c8baa9cad4bfa4ccbf8ca5fce77d3bcc6182aeec017ee7e9c1551",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_06_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_06.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_06.glb",
+      "size_bytes": 16672,
+      "git_object_sha256": "e08dbb317d79bf9fc4f5a84218772e39f1461a2773003b82b46122907f3dfd21",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_07_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_07.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_07.glb",
+      "size_bytes": 15328,
+      "git_object_sha256": "62a44db84ee59b385b486001ed73dd3a39268da814e1863c74d14663ae2e3dc2",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_08_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_08.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_08.glb",
+      "size_bytes": 5440,
+      "git_object_sha256": "5640738ed362f620f3cb377f9bed4a031d6295450bdbbdcdcba9d890ddafdc0c",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_09_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_09.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_09.glb",
+      "size_bytes": 10312,
+      "git_object_sha256": "e406443e0c89c9e84790274d322555ef3ce7deaf70905b708527891be0751f79",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_10_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_10.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_10.glb",
+      "size_bytes": 16672,
+      "git_object_sha256": "603f506852979c57dbfdae0b075e3938eb5a243a5812128bd1582366b4b45b38",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_11_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_11.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_11.glb",
+      "size_bytes": 15328,
+      "git_object_sha256": "3a999e0c367f8ce56e98f8b95ee2a510c04dab0e202a57048f9e298ae3a386ab",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_enemy_12_glb",
+      "source_path": "assets/models/enemies_obstacles/enemy_12.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/enemy_12.glb",
+      "size_bytes": 5440,
+      "git_object_sha256": "2ba998453e00ecfaff9a8c0c5b51bd0630e5540acd60907050b32c401f597f88",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_01_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_01.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_01.glb",
+      "size_bytes": 9280,
+      "git_object_sha256": "52a112ebc107e1309fc1befc821fef5407c01c84632d3312a57146d60ab2a79c",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_02_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_02.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_02.glb",
+      "size_bytes": 11848,
+      "git_object_sha256": "2946933e5b49012c112e31c98e26d782bae8f7b988abc9db9357b7b1deb63685",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_03_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_03.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_03.glb",
+      "size_bytes": 7904,
+      "git_object_sha256": "0a2e09d8a8dd287b6dcbc3753ebba6fd7a69b475885958eb1d824c1a4ff47840",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_04_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_04.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_04.glb",
+      "size_bytes": 8140,
+      "git_object_sha256": "bd63f5bdd10e1e9c97e94d4128deed03d31a34b9c30413fcc70e5a66ee6b8487",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_05_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_05.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_05.glb",
+      "size_bytes": 9280,
+      "git_object_sha256": "2f3f528726ff9bd3905adcd5c90b142535f84ebe10643961a21f133e12776b3e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_06_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_06.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_06.glb",
+      "size_bytes": 11848,
+      "git_object_sha256": "7aa64c080f3d547399321d2f66c63a2714645e267f5284407ba93fa6dfecd7ae",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_07_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_07.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_07.glb",
+      "size_bytes": 7904,
+      "git_object_sha256": "7ef2500787e03bbd4b16f3c4cd05218fe8e79bf3fc6687c2a00e45cacc1a6c62",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_hazard_prop_08_glb",
+      "source_path": "assets/models/enemies_obstacles/hazard_prop_08.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/hazard_prop_08.glb",
+      "size_bytes": 8140,
+      "git_object_sha256": "1861a1808b60ff95e573ea48419b31276c506083d91779304df5a8e22e6d992b",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_01_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_01.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_01.glb",
+      "size_bytes": 3428,
+      "git_object_sha256": "3b0fa01a5c3cdeabf1953b831d8cd1118d1186b55620b2956960e4db24c0cd6e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_02_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_02.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_02.glb",
+      "size_bytes": 2768,
+      "git_object_sha256": "8a62d67e3a30efcee91d0d2c1e05a4771107956c7bfcd85ce6ea8028a390b075",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_03_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_03.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_03.glb",
+      "size_bytes": 4336,
+      "git_object_sha256": "466d434f5af564df74a86eadcab2ea86e0756a8aa0b35d8eb05075fc92ffaf58",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_04_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_04.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_04.glb",
+      "size_bytes": 4324,
+      "git_object_sha256": "9f550303e5ca5bcf770afd5394231fb1f970c0d7465ce5c6524414ead851b003",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_05_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_05.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_05.glb",
+      "size_bytes": 5728,
+      "git_object_sha256": "7c5dc8a5b0e4e9bde28df0665272d4f7896ae80275bb7c3836e0b39688ed98fc",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_06_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_06.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_06.glb",
+      "size_bytes": 3428,
+      "git_object_sha256": "f44ab92af68aed8f0894e5e9e27c27198b3c983a31c429115c05c93421b91b35",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_07_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_07.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_07.glb",
+      "size_bytes": 2768,
+      "git_object_sha256": "853e79292ea3ab5dc78d26d87bb19f1eb9d424d9e8d2f578aea259c48698fbff",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_08_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_08.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_08.glb",
+      "size_bytes": 4336,
+      "git_object_sha256": "8f992f42150d38a553e6eedb9b4449c9986f26dd1023accc764194ef0c516a88",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_09_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_09.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_09.glb",
+      "size_bytes": 4324,
+      "git_object_sha256": "61cb7193b3692e5d78819a5ab2250f57bb1593e0ee38f764b5f945b647cfd530",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_enemies_obstacles_obstacle_10_glb",
+      "source_path": "assets/models/enemies_obstacles/obstacle_10.glb",
+      "library_path": "assets/proprietary/code_realm/models/enemies_obstacles/obstacle_10.glb",
+      "size_bytes": 5728,
+      "git_object_sha256": "f28f2334a7d339aa44ff5dde61526c37e7f161e6970a5369542f41cd9011456e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_01_foundations_logic_glb",
+      "source_path": "assets/models/mentors/01_foundations_logic.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/01_foundations_logic.glb",
+      "size_bytes": 77240,
+      "git_object_sha256": "c5193b1b18d1edbf9f8caad20c204758f5ce95d7ba0d947b894b8f79e113197e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_02_programming_languages_glb",
+      "source_path": "assets/models/mentors/02_programming_languages.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/02_programming_languages.glb",
+      "size_bytes": 78704,
+      "git_object_sha256": "1002638c5b69778f97ab1dcb842d3a85dc0d1f63625f8c02708965f91628f990",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_03_web_kingdom_glb",
+      "source_path": "assets/models/mentors/03_web_kingdom.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/03_web_kingdom.glb",
+      "size_bytes": 76496,
+      "git_object_sha256": "4bf2174c118c1500cdf4d182567c160d25f5f543e2c205275a66dc6ac4d33c02",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_04_mobile_city_glb",
+      "source_path": "assets/models/mentors/04_mobile_city.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/04_mobile_city.glb",
+      "size_bytes": 76388,
+      "git_object_sha256": "85193fc7b1a55be5a422726b601fc527906317d0b89f9e8828aaa3aeaec91c97",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_05_desktop_empire_glb",
+      "source_path": "assets/models/mentors/05_desktop_empire.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/05_desktop_empire.glb",
+      "size_bytes": 76484,
+      "git_object_sha256": "b393457d81cb4f82df1cf534fe7f34e77b28461a841ebe5a96aed970a1b45672",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_06_automation_frontier_glb",
+      "source_path": "assets/models/mentors/06_automation_frontier.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/06_automation_frontier.glb",
+      "size_bytes": 79100,
+      "git_object_sha256": "ca67fda636f4207e45cc733553bcc330419e16cbbe54be2d1c7577fe0a8cdd4b",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_07_gamecraft_realms_glb",
+      "source_path": "assets/models/mentors/07_gamecraft_realms.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/07_gamecraft_realms.glb",
+      "size_bytes": 81360,
+      "git_object_sha256": "57e1c0006d319db0f93ef9cf6cb7d8c3169d96591ed201792da2f30f6f09ddd9",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_08_data_ai_lands_glb",
+      "source_path": "assets/models/mentors/08_data_ai_lands.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/08_data_ai_lands.glb",
+      "size_bytes": 77084,
+      "git_object_sha256": "f8c6148b013568836b3f2c38d7b9f6f61a971daddaed267891f9bc1b99379801",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_09_systems_infrastructure_glb",
+      "source_path": "assets/models/mentors/09_systems_infrastructure.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/09_systems_infrastructure.glb",
+      "size_bytes": 79108,
+      "git_object_sha256": "5f26938085413941524ea10ae4353f7c894ddb2d9595eeed1196a2654d5cd46e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_mentors_10_software_engineering_glb",
+      "source_path": "assets/models/mentors/10_software_engineering.glb",
+      "library_path": "assets/proprietary/code_realm/models/mentors/10_software_engineering.glb",
+      "size_bytes": 77248,
+      "git_object_sha256": "9d196c99e77ba59c4996ab3bbc06bfcdbd97c88ef0a5eb525f98951677e89105",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_01_guide_glb",
+      "source_path": "assets/models/npcs/npc_01_guide.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_01_guide.glb",
+      "size_bytes": 28612,
+      "git_object_sha256": "0c38228f4c2bd18d96accf7246e91b991750cf885bd2293adc25cd61f470503c",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_02_merchant_glb",
+      "source_path": "assets/models/npcs/npc_02_merchant.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_02_merchant.glb",
+      "size_bytes": 26676,
+      "git_object_sha256": "7e4ba2303ee5fadbe64077060c5136e2eb5c9f810dfe026fbf8dbf3caaff42a4",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_03_engineer_glb",
+      "source_path": "assets/models/npcs/npc_03_engineer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_03_engineer.glb",
+      "size_bytes": 27808,
+      "git_object_sha256": "6f6fe4e779c39d689cd5f3d390ae5c39305e5f7c4f851b9b1502a88138534433",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_04_researcher_glb",
+      "source_path": "assets/models/npcs/npc_04_researcher.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_04_researcher.glb",
+      "size_bytes": 27436,
+      "git_object_sha256": "764fd3270f1827b6450e343a328e6ebdd346b9ce0cc7341541f9e494e387054e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_05_guard_glb",
+      "source_path": "assets/models/npcs/npc_05_guard.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_05_guard.glb",
+      "size_bytes": 29300,
+      "git_object_sha256": "7bfa944ba367f629422891b0e5892c4cf720716e8e3000a87f988e0deeb24668",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_06_explorer_glb",
+      "source_path": "assets/models/npcs/npc_06_explorer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_06_explorer.glb",
+      "size_bytes": 26688,
+      "git_object_sha256": "02168c23a47c6ad29a2f3a491864aca578a2b058ae0c4d710bb3367ddaa1f361",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_07_archivist_glb",
+      "source_path": "assets/models/npcs/npc_07_archivist.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_07_archivist.glb",
+      "size_bytes": 27432,
+      "git_object_sha256": "7ce5cbf4bfc9271fc6220fbcbcc93b7200bf5412ad8a0934232dbb902f0b1ff6",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_08_mechanic_glb",
+      "source_path": "assets/models/npcs/npc_08_mechanic.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_08_mechanic.glb",
+      "size_bytes": 27436,
+      "git_object_sha256": "5fd0241122a19d4e51ad708c2bc765cb65952530acbd7ec1d44e885e2f80f353",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_09_guide_glb",
+      "source_path": "assets/models/npcs/npc_09_guide.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_09_guide.glb",
+      "size_bytes": 28612,
+      "git_object_sha256": "c75ebe16d5b3454a7807afe32de57c09bee49b18b47d46c1fc2bf965b125b939",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_10_merchant_glb",
+      "source_path": "assets/models/npcs/npc_10_merchant.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_10_merchant.glb",
+      "size_bytes": 26688,
+      "git_object_sha256": "d5f02196ceb72e98fcb17b1bb3f2f8ad0e347555a55de289cdb0c8d5f22d0da8",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_11_engineer_glb",
+      "source_path": "assets/models/npcs/npc_11_engineer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_11_engineer.glb",
+      "size_bytes": 27820,
+      "git_object_sha256": "dc730f4e4dd644528d7181f473bcf8e93beb7eed9cb195343ed4e37c17c5625c",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_12_researcher_glb",
+      "source_path": "assets/models/npcs/npc_12_researcher.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_12_researcher.glb",
+      "size_bytes": 27440,
+      "git_object_sha256": "b1a8576f2d5a0183cd2ee5c8d8d016b088adc6e9b1579df514bd0159b9b1d3f4",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_13_guard_glb",
+      "source_path": "assets/models/npcs/npc_13_guard.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_13_guard.glb",
+      "size_bytes": 29408,
+      "git_object_sha256": "baff55636bd800900f5f786acf46cb7932fc7c0ec4cbabb881a0eeda9c914ce7",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_14_explorer_glb",
+      "source_path": "assets/models/npcs/npc_14_explorer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_14_explorer.glb",
+      "size_bytes": 26684,
+      "git_object_sha256": "f48b2d39a7249415124811c4975c29807214e7c3496a7ba5692a3c7ca09bad21",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_15_archivist_glb",
+      "source_path": "assets/models/npcs/npc_15_archivist.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_15_archivist.glb",
+      "size_bytes": 27440,
+      "git_object_sha256": "7f65faf66a8cce000a9af91bfbdf9dbf22943cfc6cc07599db9ec6aa1c4cba1d",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_16_mechanic_glb",
+      "source_path": "assets/models/npcs/npc_16_mechanic.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_16_mechanic.glb",
+      "size_bytes": 27344,
+      "git_object_sha256": "69c7f69a74aa16e5bbe700c7622ebc5e39884cd40a5accd841c1f68972559ad8",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_17_guide_glb",
+      "source_path": "assets/models/npcs/npc_17_guide.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_17_guide.glb",
+      "size_bytes": 28536,
+      "git_object_sha256": "98f037f50d218625bd09ca4d9d975da071f38795351c1d08b7e9feb5357ea16e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_18_merchant_glb",
+      "source_path": "assets/models/npcs/npc_18_merchant.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_18_merchant.glb",
+      "size_bytes": 26668,
+      "git_object_sha256": "08406592463c03ff0fb711ac2538d1a1fdf5670d7011f20a70c4bb8517b5538d",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_19_engineer_glb",
+      "source_path": "assets/models/npcs/npc_19_engineer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_19_engineer.glb",
+      "size_bytes": 27624,
+      "git_object_sha256": "0d5ee1e92bde53d0447c39ebd40abfc711f41ff279e9c07bdda83baf0b3f68c5",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_20_researcher_glb",
+      "source_path": "assets/models/npcs/npc_20_researcher.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_20_researcher.glb",
+      "size_bytes": 27452,
+      "git_object_sha256": "dd0a3161abee09cbbe43d5589cb918afd7a72f80c804911af8f342f3014f53b2",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_21_guard_glb",
+      "source_path": "assets/models/npcs/npc_21_guard.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_21_guard.glb",
+      "size_bytes": 29404,
+      "git_object_sha256": "645d5b2415adfcf5912abaed0800a374a2a92b144da6587f6d9ae20e434e2e3b",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_22_explorer_glb",
+      "source_path": "assets/models/npcs/npc_22_explorer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_22_explorer.glb",
+      "size_bytes": 26572,
+      "git_object_sha256": "3d3396e0aaf76e630ff1777869397441a893849f01b398f9764d4501f3a5745d",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_23_archivist_glb",
+      "source_path": "assets/models/npcs/npc_23_archivist.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_23_archivist.glb",
+      "size_bytes": 27444,
+      "git_object_sha256": "d635998dc41b2341bd35731e92198a7ea7956c9fd435b0a9fc62b284422e978d",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_24_mechanic_glb",
+      "source_path": "assets/models/npcs/npc_24_mechanic.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_24_mechanic.glb",
+      "size_bytes": 27440,
+      "git_object_sha256": "bd1c14d7824ab932de0ec0528ef1709881a29df3e1dbc9805c27178e502cb4f6",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_25_guide_glb",
+      "source_path": "assets/models/npcs/npc_25_guide.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_25_guide.glb",
+      "size_bytes": 28624,
+      "git_object_sha256": "916e6eb60fc1547ded29a7ffc008170039c3f3933657a6a0a4d981e68d7f3f28",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_26_merchant_glb",
+      "source_path": "assets/models/npcs/npc_26_merchant.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_26_merchant.glb",
+      "size_bytes": 26684,
+      "git_object_sha256": "aa9dcbac849d42f92e99fe923da4354c33860b40de8cde665ffd87346ae0c11b",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_27_engineer_glb",
+      "source_path": "assets/models/npcs/npc_27_engineer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_27_engineer.glb",
+      "size_bytes": 27820,
+      "git_object_sha256": "5791429dbb661fa8eb02b6cb77265e6043dcf0d177e0687298310ff9f21aafa2",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_28_researcher_glb",
+      "source_path": "assets/models/npcs/npc_28_researcher.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_28_researcher.glb",
+      "size_bytes": 27440,
+      "git_object_sha256": "0b8f4c5e751099eaee5d7acdc72659b80d865ff8eded43cd92339a0ffed717a1",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_29_guard_glb",
+      "source_path": "assets/models/npcs/npc_29_guard.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_29_guard.glb",
+      "size_bytes": 29304,
+      "git_object_sha256": "1e9a4672cd1ff83e8bd3968059c4adc5744d2c73b15c73ec7aa27f357334a06c",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_30_explorer_glb",
+      "source_path": "assets/models/npcs/npc_30_explorer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_30_explorer.glb",
+      "size_bytes": 26672,
+      "git_object_sha256": "2003fd269a66a85a1da487ee747d7555d8f6f73ed7044ce08609a4d4e28fb41a",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_31_archivist_glb",
+      "source_path": "assets/models/npcs/npc_31_archivist.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_31_archivist.glb",
+      "size_bytes": 27440,
+      "git_object_sha256": "02844c073a23b8a0bde4212ccab51171f6a30ed75fa1cdc68e18709f996b35f5",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_32_mechanic_glb",
+      "source_path": "assets/models/npcs/npc_32_mechanic.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_32_mechanic.glb",
+      "size_bytes": 27432,
+      "git_object_sha256": "bd9422d4f41d624c98f41e20470767b62768753022870817e47add907c3841be",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_33_guide_glb",
+      "source_path": "assets/models/npcs/npc_33_guide.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_33_guide.glb",
+      "size_bytes": 28620,
+      "git_object_sha256": "fbf12fbdd252ab6fb51f956a92f4d072384a7027ecae3896e28c9712f193e372",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_34_merchant_glb",
+      "source_path": "assets/models/npcs/npc_34_merchant.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_34_merchant.glb",
+      "size_bytes": 26672,
+      "git_object_sha256": "d43631ab40e3ac4ceabad781700c474c576de7617f143a329de36d3629423f18",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_35_engineer_glb",
+      "source_path": "assets/models/npcs/npc_35_engineer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_35_engineer.glb",
+      "size_bytes": 27732,
+      "git_object_sha256": "49628eabb1f94f19c7ae72141e82151b8d82db93853a2f12d08c26b923a18602",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_36_researcher_glb",
+      "source_path": "assets/models/npcs/npc_36_researcher.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_36_researcher.glb",
+      "size_bytes": 27448,
+      "git_object_sha256": "4dcc5302122616449d092a6d4a0eb682b7d6d059eab56136ecc233be09e79080",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_37_guard_glb",
+      "source_path": "assets/models/npcs/npc_37_guard.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_37_guard.glb",
+      "size_bytes": 29408,
+      "git_object_sha256": "fce7a226f217b79405d8db4beab6202faee066d30cfed178ff7a18a20f1e6df8",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_38_explorer_glb",
+      "source_path": "assets/models/npcs/npc_38_explorer.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_38_explorer.glb",
+      "size_bytes": 26684,
+      "git_object_sha256": "59048e25b17d538c847fb52fc1ad323d5c8de9af1c1c2862ca0160d740bb6f9a",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_39_archivist_glb",
+      "source_path": "assets/models/npcs/npc_39_archivist.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_39_archivist.glb",
+      "size_bytes": 27444,
+      "git_object_sha256": "6144b2dfd85c3d0de04b1c1950818a5c77bfb033e844941dc45ff4580efd262d",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_npcs_npc_40_mechanic_glb",
+      "source_path": "assets/models/npcs/npc_40_mechanic.glb",
+      "library_path": "assets/proprietary/code_realm/models/npcs/npc_40_mechanic.glb",
+      "size_bytes": 27444,
+      "git_object_sha256": "7eec560a56cb69e2d9ee6346912a9d54a21bf1f8ba767ea30189445057c6db7f",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_player_player_character_v1_glb",
+      "source_path": "assets/models/player/player_character_v1.glb",
+      "library_path": "assets/proprietary/code_realm/models/player/player_character_v1.glb",
+      "size_bytes": 93496,
+      "git_object_sha256": "26d69c208f305f773be1d7b12918dad918ce3faa06e82ea40b6d11c3a2b76e7f",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_player_player_character_v1_standalone_glb",
+      "source_path": "assets/models/player/player_character_v1_standalone.glb",
+      "library_path": "assets/proprietary/code_realm/models/player/player_character_v1_standalone.glb",
+      "size_bytes": 93496,
+      "git_object_sha256": "26d69c208f305f773be1d7b12918dad918ce3faa06e82ea40b6d11c3a2b76e7f",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_01_foundations_glb",
+      "source_path": "assets/models/worlds/01_foundations.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/01_foundations.glb",
+      "size_bytes": 58720,
+      "git_object_sha256": "b0f2d66105a9c42200b99b2a4aad4d53887e5c566b9457b4531aeaeab9c60da7",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_02_languages_glb",
+      "source_path": "assets/models/worlds/02_languages.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/02_languages.glb",
+      "size_bytes": 68692,
+      "git_object_sha256": "d9139b052d39675fc24139f3d0d6de9ca0286bbec2583a21b670e02ded6d0b22",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_03_web_kingdom_glb",
+      "source_path": "assets/models/worlds/03_web_kingdom.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/03_web_kingdom.glb",
+      "size_bytes": 77604,
+      "git_object_sha256": "3268960027df16d3750e1d11f835db5c8dedfe96a931de5dd66b4cb9d138d3fb",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_04_mobile_city_glb",
+      "source_path": "assets/models/worlds/04_mobile_city.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/04_mobile_city.glb",
+      "size_bytes": 77124,
+      "git_object_sha256": "67966c068573932e56a6a24ed1aac852f2637bec1cbe8d407b720691a287c803",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_05_desktop_empire_glb",
+      "source_path": "assets/models/worlds/05_desktop_empire.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/05_desktop_empire.glb",
+      "size_bytes": 69792,
+      "git_object_sha256": "1efbea608691372f1d738d63f008e83dea2b56f64ba9fe4d6cf5e9c3830c072e",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_06_automation_glb",
+      "source_path": "assets/models/worlds/06_automation.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/06_automation.glb",
+      "size_bytes": 58588,
+      "git_object_sha256": "d5aef4c13d59e27d126056e9bc69727a952e4a257df461446b0e3d4d0b6d11ee",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_07_gamecraft_glb",
+      "source_path": "assets/models/worlds/07_gamecraft.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/07_gamecraft.glb",
+      "size_bytes": 79808,
+      "git_object_sha256": "803c06903f6f100d676bc009781ad541eaa0bcc763dd3e085514a715915cbe40",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_08_data_ai_glb",
+      "source_path": "assets/models/worlds/08_data_ai.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/08_data_ai.glb",
+      "size_bytes": 67864,
+      "git_object_sha256": "64e1af3421d213f0e97bc4205dcb171a45c020d7a0dca828ebae54f6ceb02112",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_09_systems_glb",
+      "source_path": "assets/models/worlds/09_systems.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/09_systems.glb",
+      "size_bytes": 68304,
+      "git_object_sha256": "f77c64bca500c1658bbef7161aebea0e63286d75ec3e71dbe6fd29b7440e6735",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    },
+    {
+      "asset_id": "models_worlds_10_software_citadel_glb",
+      "source_path": "assets/models/worlds/10_software_citadel.glb",
+      "library_path": "assets/proprietary/code_realm/models/worlds/10_software_citadel.glb",
+      "size_bytes": 94384,
+      "git_object_sha256": "6b24478c021b16d61f7fb1baf4e94f3bcd7b86a812fa94b0343651de22e58270",
+      "format": "glTF Binary (GLB 2.0)",
+      "rights_status": "owner_asserted_proprietary",
+      "release_status": "excluded_from_open_license_exports"
+    }
+  ],
+  "validation": {
+    "status": "passed",
+    "recorded_at": "2026-12-28",
+    "library_ci": {
+      "workflow_run_id": 52357178790,
+      "tested_commit": "28ff226de612463a106a25843efa01cfbde6e6b92ff17f276537552eb48e798f",
+      "python_versions": [
+        "3.11",
+        "3.12",
+        "3.13"
+      ],
+      "pytest": "81 passed",
+      "lint": "passed"
+    },
+    "consumer_project": {
+      "repository": "mahmoudfarhatwork-hub/Code_Realm",
+      "tested_commit": "23efaa7db2338427272e3e079431be3244a452bfbdb8c41c7fbf3ba1e6401fd5",
+      "workflow_run_id": 52237113130,
+      "engine": "Godot 4.8 stable",
+      "asset_import": {
+        "files": 92,
+        "loaded": 92,
+        "mesh_nodes": 2215,
+        "surfaces": 2215,
+        "failed": 0
+      },
+      "gameplay_logic_tests": {
+        "passed": 567,
+        "failed": 0
+      }
+    },
+    "note": "Library CI verifies all 92 binary files against their recorded Git object SHA-256 and parses their GLB v2 structure. The Code Realm integration workflow separately imports all 92 consumer copies in Godot 4.8."
+  }
+}

@@ -1,0 +1,13 @@
+# Code Realm proprietary asset notice
+
+Copyright (c) 2026 Owner of the Code_Realm repository. All rights reserved.
+
+This notice applies only to the raw GLB assets inside this directory and its descendants.
+
+No license or permission is granted to the public to copy, reuse, modify, redistribute, resell, sublicense, publish, or use these raw assets for AI training. A separate written permission from the rights holder is required for any such use.
+
+The assets are stored in this public GitHub repository at the repository owner's explicit direction. Because this repository is public, the files are publicly downloadable. Public visibility does not grant a reuse license and does not make the files confidential.
+
+The owner has asserted that this collection is proprietary work. That assertion has not been independently verified, and the repository history alone does not prove original authorship or exclude third-party embedded components. If any embedded third-party component is later identified, its own license and provenance takes precedence for that component and it must be separated from this proprietary notice.
+
+These files are not CC0, not public domain, and must not be included in open-license asset packages or automatic approved-asset exports.

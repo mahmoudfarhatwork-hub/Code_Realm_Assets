@@ -1,0 +1,37 @@
+name: Ingest approved Asharaya CC0 assets
+
+on:
+  push:
+    branches:
+      - catalogue/universal-asset-library
+    paths:
+      - tools/ingest_asharaya_cc0_assets.trigger
+
+permissions:
+  contents: write
+
+jobs:
+  ingest-approved-assets:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TARGET_REPOSITORY: ${{ github.repository }}
+      TARGET_BRANCH: catalogue/universal-asset-library
+      SOURCE_COMMIT: a15820917983ec94b426051e3178f097212af1b7
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install manifest validation dependency
+        run: python -m pip install --disable-pip-version-check jsonschema
+
+      - name: Fetch pinned ingestion script without Git checkout
+        run: |
+          curl --fail --location --silent --show-error \
+            "https://raw.githubusercontent.com/mahmoudfarhatwork-hub/Code_Realm_Assets/$GITHUB_SHA/tools/ingest_asharaya_cc0_assets.py" \
+            --output "$RUNNER_TEMP/ingest_asharaya_cc0_assets.py"
+
+      - name: Build assets and commit using GitHub REST API
+        run: python "$RUNNER_TEMP/ingest_asharaya_cc0_assets.py"

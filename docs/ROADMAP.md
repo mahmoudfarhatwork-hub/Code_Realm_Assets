@@ -1,4 +1,4 @@
-# Roadmap and exit criteria
+# Shared asset library roadmap and exit criteria
 
 ## Phase 0 — local pipeline foundation
 
@@ -53,3 +53,21 @@
 - First real batch includes multiple asset categories.
 - Rejected/failed items remain archived and reviewable; only approved latest revisions enter release packages.
 - Every batch uses a dedicated branch and PR. No automatic merge.
+
+
+## Phase 7 — portfolio-wide shared library
+
+- [ ] Register every consuming project in `config/projects.json`; keep engine pins and import tests project-specific.
+- [ ] Import the existing assets from each project only after source inventory, duplicate detection, licence evidence, and SHA-256 capture.
+- [ ] Add Asharaya's full catalogue as a target scope, not as an assumption that its listed assets are already present in this repository.
+- [ ] Use one canonical asset ID and immutable source record; project-specific variants are separate revisions or derived assets with parent provenance.
+- [ ] Build approved runtime bundles per project/platform from the same canonical library.
+- Exit: at least two consuming projects can independently resolve, import, and validate approved assets without duplicating the source archive.
+
+## Phase 8 — full-world asset acquisition
+
+- [ ] Follow `docs/UNIVERSAL_ASSET_CATALOGUE.md` in priority order: inventory first, then core environment kits, character bases, animals, interiors, crops, creatures, audio, UI, and biome-specific gaps.
+- [ ] Acquire only after the exact pack's included licence and redistribution rights have been verified.
+- [ ] Keep large source archives outside ordinary Git history; commit manifests, provenance, compact previews, and approved small runtime assets only.
+- [ ] Each batch ends with Godot import, visual review, platform profiling, and a human approval record.
+- Exit: all catalogue targets have a measured state (present/verified/missing/rejected), not a claimed completion percentage based on downloads.

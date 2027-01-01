@@ -1,0 +1,38 @@
+name: Ingest Quaternius Stylized Nature Standard (verified CC0)
+
+on:
+  push:
+    branches:
+      - catalogue/universal-asset-library
+    paths:
+      - tools/ingest_stylized_nature_pack.trigger
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stylized-nature-ingestion
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      TARGET_REPOSITORY: ${{ github.repository }}
+      TARGET_BRANCH: catalogue/universal-asset-library
+    steps:
+      - name: Set up Python
+        uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Install manifest validation dependency
+        run: python -m pip install --disable-pip-version-check jsonschema
+      - name: Fetch ingestion script without Git checkout
+        run: |
+          curl --fail --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}/tools/ingest_stylized_nature_pack.py" \
+            --output "$RUNNER_TEMP/ingest_stylized_nature_pack.py"
+      - name: Verify archive licence, import dependencies, and commit via GitHub REST
+        run: python "$RUNNER_TEMP/ingest_stylized_nature_pack.py"
